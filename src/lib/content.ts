@@ -2,6 +2,9 @@
 import { z } from "astro/zod";
 import siteJson from "../content/site.json";
 import experienceJson from "../content/experience.json";
+import siteViJson from "../content/vi/site.json";
+import experienceViJson from "../content/vi/experience.json";
+import type { Locale } from "../i18n";
 
 const text = z.string().nullish().transform((v) => (v && v.trim() ? v.trim() : ""));
 
@@ -89,11 +92,49 @@ const entrySchema = z.object({
   url: text,
 });
 
+const experienceSchema = z.object({ entries: z.array(entrySchema) });
+
+/** English site text and experience. Search files (llms.txt, sitemap) and the defaults use these. */
 export const site = siteSchema.parse(siteJson);
-export const experience = z.object({ entries: z.array(entrySchema) }).parse(experienceJson).entries;
+export const experience = experienceSchema.parse(experienceJson).entries;
+
+// The Vietnamese copy (src/content/vi) only translates text. Links, booking slots and other
+// settings always come from the English file, so the two versions can't drift apart.
+const parsedVi = siteSchema.parse(siteViJson);
+const siteVi: Site = {
+  ...parsedVi,
+  profile: {
+    ...parsedVi.profile,
+    name: site.profile.name,
+    nativeName: site.profile.nativeName,
+    initials: site.profile.initials,
+    timezone: site.profile.timezone,
+    github: site.profile.github,
+    email: site.profile.email,
+    linkedin: site.profile.linkedin,
+    cv: site.profile.cv,
+    calLink: site.profile.calLink,
+    available: site.profile.available,
+  },
+  seo: { ...parsedVi.seo, url: site.seo.url },
+  hero: { ...parsedVi.hero, nowDate: parsedVi.hero.nowDate || site.hero.nowDate, llmProviders: site.hero.llmProviders },
+  booking: {
+    ...parsedVi.booking,
+    durations: site.booking.durations,
+    defaultDuration: site.booking.defaultDuration,
+    times: site.booking.times,
+    workdays: site.booking.workdays,
+  },
+};
+const experienceVi = experienceSchema.parse(experienceViJson).entries;
+
+export const getSite = (locale: Locale = "en"): Site => (locale === "vi" ? siteVi : site);
+export const getExperience = (locale: Locale = "en"): ExperienceEntry[] =>
+  locale === "vi" && experienceVi.length ? experienceVi : experience;
 
 export type Site = z.infer<typeof siteSchema>;
 export type ExperienceEntry = z.infer<typeof entrySchema>;
 
 /** Download CV: the file set in Keystatic, else the PDF generated at build time. */
 export const cvHref = site.profile.cv || "/cv.pdf";
+export const cvHrefFor = (locale: Locale = "en") => site.profile.cv || (locale === "vi" ? "/vi/cv.pdf" : "/cv.pdf");

@@ -16,14 +16,20 @@ import WorkCard from "../components/WorkCard.astro";
 import ExperienceList from "../components/ExperienceList.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import BookingWidget from "../components/BookingWidget.tsx";
-import { site, cvHref } from "../lib/content";
+import { getSite, cvHrefFor } from "../lib/content";
 import { getProjects, landingMetrics, monthYear, gmtLabel, CURRENT_YEAR } from "../lib/derive";
 import { homeGraph } from "../lib/seo";
+import { localeFromPath, localeMeta, ui } from "../i18n";
 
+// Also rendered at /vi/ by src/pages/vi/index.astro; the language comes from the URL.
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].home;
+const site = getSite(locale);
+const cvHref = cvHrefFor(locale);
 const { profile, hero, process, works, booking } = site;
-const projects = await getProjects();
+const projects = await getProjects(locale);
 const [featured, ...rest] = projects;
-const metrics = await landingMetrics();
+const metrics = await landingMetrics(locale);
 const gmt = gmtLabel(profile.timezone);
 const stepIcons = ["file-text", "nodes-right", "code", "rocket"];
 const steps = process.steps.map((s, i) => ({ ...s, step: String(i + 1).padStart(2, "0"), icon: stepIcons[i] }));
@@ -31,11 +37,11 @@ const firstStepDate = (() => {
   // A sample date for the Discover visual: the next Tuesday in the site's time zone.
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + ((2 - d.getUTCDay() + 7) % 7 || 7));
-  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  return d.toLocaleDateString(localeMeta[locale].intl, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 })();
 ---
 
-<Base type="profile" jsonLd={homeGraph(projects)} imageAlt={`${profile.name}, ${profile.role}`}>
+<Base type="profile" jsonLd={homeGraph(projects, locale)} imageAlt={`${profile.name}, ${profile.role}`}>
   <Nav />
 
   <main>
@@ -50,7 +56,7 @@ const firstStepDate = (() => {
           </span>
         </div>
         <h1 class="hero__title" id="hero-title" data-reveal="lead" style="--reveal-delay:0ms">
-          <span class="sr-only">{profile.name}, {profile.role.toLowerCase()} in {profile.location}: </span>
+          <span class="sr-only">{t.srIntro(profile.name, profile.role, profile.location)}</span>
           {hero.headline}
           {hero.headlineMuted && (
             <>
@@ -63,8 +69,8 @@ const firstStepDate = (() => {
       <div>
         <p class="hero__intro" data-reveal style="--reveal-delay:120ms">{hero.intro}</p>
         <div class="hero__actions" data-reveal style="--reveal-delay:200ms">
-          <Button href="#start" size="lg">Book a {booking.defaultDuration}-min intro</Button>
-          <Button href="#works" size="lg" variant="secondary" icon="arrow-down" iconPosition="end">See selected work</Button>
+          <Button href="#start" size="lg">{t.bookIntro(booking.defaultDuration)}</Button>
+          <Button href="#works" size="lg" variant="secondary" icon="arrow-down" iconPosition="end">{t.seeWork}</Button>
         </div>
       </div>
       {
@@ -73,8 +79,8 @@ const firstStepDate = (() => {
             <NestedCard>
               <div class="now">
                 <div class="now__head mono-label">
-                  <span>Now</span>
-                  <span class="now__date">{monthYear(hero.nowDate)}</span>
+                  <span>{t.now}</span>
+                  <span class="now__date">{monthYear(hero.nowDate, locale)}</span>
                 </div>
                 <p class="now__text">{hero.nowText}</p>
                 {profile.github && (
@@ -92,12 +98,12 @@ const firstStepDate = (() => {
       }
     </section>
 
-    <section class="container" aria-label="How a project starts">
+    <section class="container" aria-label={t.showcaseLabel}>
       <div class="showcase" data-reveal="lead">
         <Stage pattern="ascii" scale="lg">
-          <span class="showcase__label showcase__label--tl">Fig. 01 — A project, day three</span>
+          <span class="showcase__label showcase__label--tl">{t.fig01}</span>
           <span class="showcase__label showcase__label--tr">{profile.initials} / {CURRENT_YEAR}</span>
-          <span class="showcase__label showcase__label--bl">Brief → data → build → ship</span>
+          <span class="showcase__label showcase__label--bl">{t.flow}</span>
           <div class="showcase__card">
             <NestedCard elevation="floating">
               <div class="showcase__strip">
@@ -107,20 +113,20 @@ const firstStepDate = (() => {
                       <WindowBar title={`${profile.github || "dev"}@dev — ~/new-project`} meta="zsh" />
                       <div class="term-rows" data-scene="terminal">
                         <StatusRow state="command" icon="terminal" text="jaden start --client you" />
-                        <StatusRow state="done" icon="check" text="Reading your brief…" meta="day 1" />
-                        <StatusRow state="done" icon="check" text="Modelling the data and APIs…" meta="day 2" />
-                        <StatusRow state="active" icon="code" text="Building in React + NestJS…" meta="now" />
-                        <StatusRow state="queued" icon="rocket" text="Shipping v1 to production" meta="wk 6" />
+                        <StatusRow state="done" icon="check" text={t.term.brief} meta={t.term.day(1)} />
+                        <StatusRow state="done" icon="check" text={t.term.data} meta={t.term.day(2)} />
+                        <StatusRow state="active" icon="code" text={t.term.build} meta={t.term.now} />
+                        <StatusRow state="queued" icon="rocket" text={t.term.ship} meta={t.term.week(6)} />
                       </div>
                     </NestedCard>
                   </div>
                 </Stage>
               </div>
               <div class="showcase__body">
-                <h2 class="showcase__title">Start a project</h2>
+                <h2 class="showcase__title">{ui[locale].nav.start}</h2>
                 <p class="showcase__text">{site.caseStudy.ctaBody}</p>
                 <div class="showcase__cta">
-                  <Button href="#start" size="lg" width="full" icon={null}>Book an intro call</Button>
+                  <Button href="#start" size="lg" width="full" icon={null}>{t.bookCall}</Button>
                 </div>
               </div>
             </NestedCard>
@@ -129,14 +135,14 @@ const firstStepDate = (() => {
       </div>
     </section>
 
-    <section class="container metrics" aria-label="In numbers">
+    <section class="container metrics" aria-label={t.inNumbers}>
       {metrics.map((m) => <Metric value={m.value} label={m.label} data-reveal />)}
     </section>
 
     <!-- 02 How it works -->
     <section class="container" id="how" aria-labelledby="how-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="01" eyebrow="How it works" title={process.title} description={process.description} id="how-title" />
+        <SectionHeader index="01" eyebrow={t.howEyebrow} title={process.title} description={process.description} id="how-title" />
       </div>
       <div class="steps">
         {
@@ -151,8 +157,8 @@ const firstStepDate = (() => {
                           <div class="mini mini__row">
                             <Monogram size="sm" />
                             <div>
-                              <div class="mini__name">Intro call</div>
-                              <div class="mini__sub">{booking.defaultDuration} min · {booking.meeting.replace("Google ", "")}</div>
+                              <div class="mini__name">{booking.callTitle}</div>
+                              <div class="mini__sub">{booking.defaultDuration} {t.min} · {booking.meeting.replace("Google ", "")}</div>
                             </div>
                           </div>
                           <div class="mini__foot">
@@ -166,11 +172,11 @@ const firstStepDate = (() => {
                   {i === 1 && (
                     <Stage pattern="ascii">
                       <div class="flow" aria-hidden="true" data-scene="define">
-                        <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">Ingest data</span></span>
+                        <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">{t.flowChips[0]}</span></span>
                         <span class="flow__line" />
-                        <span class="chip" data-state="selected"><span class="chip__led" /><span class="chip__label">AI agent</span></span>
+                        <span class="chip" data-state="selected"><span class="chip__led" /><span class="chip__label">{t.flowChips[1]}</span></span>
                         <span class="flow__line" />
-                        <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">Human review</span></span>
+                        <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">{t.flowChips[2]}</span></span>
                       </div>
                     </Stage>
                   )}
@@ -181,10 +187,10 @@ const firstStepDate = (() => {
                           <div class="mini">
                             <div class="pr__head"><span>Sprint 2</span><span class="mini__accent">PR #14</span></div>
                             <div class="pr__btns">
-                              <span class="btn" data-variant="primary" data-size="sm"><span class="btn__label">Merge</span></span>
-                              <span class="btn" data-variant="secondary" data-size="sm"><span class="btn__label">Preview</span></span>
+                              <span class="btn" data-variant="primary" data-size="sm" data-action="merge"><span class="btn__label">{t.merge}</span></span>
+                              <span class="btn" data-variant="secondary" data-size="sm" data-action="preview"><span class="btn__label">{t.preview}</span></span>
                             </div>
-                            <div style="margin-top:10px"><Badge tone="accent" class="checks"><span data-slot data-on>All checks passed</span><span data-slot></span></Badge></div>
+                            <div style="margin-top:10px"><Badge tone="accent" class="checks"><span data-slot data-on>{t.checksPassed}</span><span data-slot></span></Badge></div>
                           </div>
                         </NestedCard>
                       </div>
@@ -196,8 +202,8 @@ const firstStepDate = (() => {
                         <NestedCard elevation="floating">
                           <WindowBar title="main — deploy" />
                           <div class="scene__rows">
-                            <StatusRow state="done" icon="check" text="Tests passed" meta="CI" />
-                            <StatusRow state="active" icon="rocket" text="Live in production" meta="v1.0" />
+                            <StatusRow state="done" icon="check" text={t.testsPassed} meta="CI" />
+                            <StatusRow state="active" icon="rocket" text={t.live} meta="v1.0" />
                           </div>
                         </NestedCard>
                       </div>
@@ -218,8 +224,8 @@ const firstStepDate = (() => {
               <p class="ways__body">{process.waysBody}</p>
             </div>
             <div class="ways__actions">
-              <Button href={cvHref} download variant="ghost" icon="file-arrow-down">Download my CV</Button>
-              <Button href="#start" size="lg">Book an intro call</Button>
+              <Button href={cvHref} download variant="ghost" icon="file-arrow-down">{t.downloadMyCv}</Button>
+              <Button href="#start" size="lg">{t.bookCall}</Button>
             </div>
           </div>
           <div class="ways__list">
@@ -232,7 +238,7 @@ const firstStepDate = (() => {
     <!-- 03 Works -->
     <section class="container" id="works" aria-labelledby="works-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="02" eyebrow="Selected work" title={works.title} description={works.description} id="works-title" />
+        <SectionHeader index="02" eyebrow={t.worksEyebrow} title={works.title} description={works.description} id="works-title" />
       </div>
       {featured && <WorkCard project={featured} featured data-reveal />}
       <div class="works-grid">
@@ -246,7 +252,7 @@ const firstStepDate = (() => {
     <!-- 04 Start a project -->
     <section class="container" id="start" aria-labelledby="start-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="03" eyebrow="Start a project" title={booking.title} description={booking.description} id="start-title" />
+        <SectionHeader index="03" eyebrow={t.startEyebrow} title={booking.title} description={booking.description} id="start-title" />
       </div>
       <NestedCard data-reveal>
         <div class="booking">
@@ -255,6 +261,7 @@ const firstStepDate = (() => {
               <NestedCard elevation="floating">
                 <BookingWidget
                   client:visible
+                  locale={locale}
                   name={profile.name}
                   role={profile.role}
                   initials={profile.initials}
@@ -279,8 +286,8 @@ const firstStepDate = (() => {
         </div>
       </NestedCard>
       <div class="booking__caption mono-label" data-reveal="fade">
-        <span>Fig. 04 — {profile.calLink ? "Booking, confirmed on Cal.com" : profile.email ? "Booking, confirmed by email" : "Booking"}</span>
-        <span>Times shown in {gmt}</span>
+        <span>{t.bookingFig(profile.calLink ? "cal" : profile.email ? "email" : "none")}</span>
+        <span>{t.timesIn(gmt)}</span>
       </div>
     </section>
   </main>

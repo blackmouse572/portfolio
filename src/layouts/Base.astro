@@ -2,15 +2,18 @@
 import "@fontsource/geist-serif/400.css";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/fira-code";
+import "@fontsource-variable/geist-mono";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/components.css";
 import "../styles/stage.css";
 import "../styles/responsive.css";
 import "../styles/motion.css";
+import "../styles/i18n.css";
 import displayFont from "@fontsource/geist-serif/files/geist-serif-latin-400-normal.woff2?url";
-import { site } from "../lib/content";
+import { getSite } from "../lib/content";
 import { absUrl, ogImagePath, sameAs } from "../lib/seo";
+import { localeFromPath, localeMeta, localePath, locales, stripLocale } from "../i18n";
 
 interface Props {
   title?: string;
@@ -24,7 +27,8 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
-const { profile, seo } = site;
+const locale = localeFromPath(Astro.url.pathname);
+const { profile, seo } = getSite(locale);
 const {
   image = ogImagePath("home"),
   type = "website",
@@ -35,6 +39,9 @@ const {
 const title = Astro.props.title ? `${Astro.props.title} · ${profile.name}` : seo.title;
 const description = (Astro.props.description ?? seo.description).replace(/\s+/g, " ").trim();
 const canonical = absUrl(Astro.url.pathname);
+// Every page exists in English and Vietnamese, at the same path with or without /vi.
+const basePath = stripLocale(Astro.url.pathname);
+const alternates = locales.map((l) => ({ hreflang: localeMeta[l].lang, href: absUrl(localePath(l, basePath)) }));
 const imageUrl = absUrl(image);
 const imageAlt = Astro.props.imageAlt ?? title;
 // Escape "<" so content can never close the script tag early.
@@ -42,7 +49,7 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={localeMeta[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,14 +59,16 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={absUrl(basePath)} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     {sameAs.map((href) => <link rel="me" href={href} />)}
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profile.name} />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="vi_VN" />
+    <meta property="og:locale" content={localeMeta[locale].og} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={localeMeta[l].og} />)}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

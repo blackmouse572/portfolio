@@ -1,0 +1,23 @@
+---
+// Vietnamese case studies. Same page as /work/<slug>/, with the Vietnamese projects.
+import CaseStudy from "../../work/[slug].astro";
+import { getProjects, type Project } from "../../../lib/derive";
+
+export async function getStaticPaths() {
+  const projects = await getProjects("vi");
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, projects, index: i, total: projects.length, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  projects: Project[];
+  index: number;
+  total: number;
+  next: Project;
+}
+---
+
+<CaseStudy {...Astro.props} />

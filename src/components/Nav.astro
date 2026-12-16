@@ -4,19 +4,24 @@ import Monogram from "./Monogram.astro";
 import Badge from "./Badge.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-import { site } from "../lib/content";
+import { getSite } from "../lib/content";
 import { getProjects, pad2 } from "../lib/derive";
+import { localeFromPath, localeMeta, localePath, otherLocale, stripLocale, ui } from "../i18n";
 
 interface Props {
   active?: "works" | "how" | "experience";
 }
 const { active } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].nav;
+const alt = otherLocale(locale);
+const altHref = localePath(alt, stripLocale(Astro.url.pathname));
 const count = (await getProjects()).length;
-const { profile } = site;
+const { profile } = getSite(locale);
 const links = [
-  { key: "how", label: "How it works", href: "/#how" },
-  { key: "works", label: "Works", href: "/#works", count: pad2(count) },
-  { key: "experience", label: "Experience", href: "/#experience" },
+  { key: "how", label: t.how, href: localePath(locale, "/#how") },
+  { key: "works", label: t.works, href: localePath(locale, "/#works"), count: pad2(count) },
+  { key: "experience", label: t.experience, href: localePath(locale, "/#experience") },
   ...(profile.github ? [{ key: "github", label: "GitHub", href: `https://github.com/${profile.github}`, external: true }] : []),
 ];
 ---
@@ -24,11 +29,11 @@ const links = [
 <header class="site-header">
   <NestedCard>
     <div class="nav__bar">
-      <a class="nav__brand" href="/">
+      <a class="nav__brand" href={localePath(locale, "/")}>
         <Monogram size="sm" />
         <span class="nav__who"><span class="nav__name">{profile.name}</span><span class="nav__role">{profile.role}</span></span>
       </a>
-      <nav class="nav__links" aria-label="Main">
+      <nav class="nav__links" aria-label={t.main}>
         {
           links.map((l) => (
             <a
@@ -46,11 +51,12 @@ const links = [
       </nav>
       <div class="nav__right">
         {profile.available && profile.availableLabel && <Badge class="nav__badge">{profile.availableLabel}</Badge>}
-        <button class="theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+        <a class="lang-switch" href={altHref} hreflang={localeMeta[alt].lang} lang={localeMeta[alt].lang} title={t.switchTo} aria-label={t.switchTo}>{localeMeta[alt].short}</a>
+        <button class="theme-toggle" type="button" aria-label={t.theme} data-theme-toggle>
           <Icon name="moon" class="theme-toggle__moon" />
           <Icon name="sun" class="theme-toggle__sun" />
         </button>
-        <Button href="/#start" size="sm">Start a project</Button>
+        <Button href={localePath(locale, "/#start")} size="sm">{t.start}</Button>
       </div>
     </div>
   </NestedCard>

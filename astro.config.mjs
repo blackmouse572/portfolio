@@ -19,6 +19,9 @@ const site = (process.env.SITE_URL || siteContent.seo.url).replace(/\/+$/, "");
 export default defineConfig({
   site,
   trailingSlash: "ignore",
+  // English at /, Vietnamese at /vi/. Pages under src/pages/vi render the same templates;
+  // the language is read from the URL (src/i18n).
+  i18n: { locales: ["en", "vi"], defaultLocale: "en", routing: { prefixDefaultLocale: false } },
   integrations: [react(), ...(isDev ? [keystatic()] : [])],
   markdown: {
     processor: unified({ rehypePlugins: [rehypeFigures] }),

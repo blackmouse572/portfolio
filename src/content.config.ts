@@ -11,9 +11,7 @@ const optText = z
   .nullish()
   .transform((v) => (v && v.trim() ? v : undefined));
 
-const projects = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
-  schema: z.object({
+const projectSchema = z.object({
     title: z.string(),
     order: z.number().default(10),
     featured: z.boolean().default(false),
@@ -58,7 +56,18 @@ const projects = defineCollection({
         }),
       ),
     }),
-  }),
+  });
+
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: projectSchema,
 });
 
-export const collections = { projects };
+// Vietnamese case studies, one file per English project with the same file name.
+// A project without one falls back to English on the /vi/ pages.
+const projectsVi = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/vi/projects" }),
+  schema: projectSchema,
+});
+
+export const collections = { projects, projectsVi };

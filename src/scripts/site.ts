@@ -101,7 +101,7 @@ document.querySelectorAll<HTMLElement>("[data-copy-email]").forEach((btn) => {
     const email = btn.dataset.copyEmail ?? "";
     try {
       await navigator.clipboard.writeText(email);
-      if (label) label.textContent = "Copied";
+      if (label) label.textContent = btn.dataset.copiedLabel || "Copied";
     } catch {
       window.location.href = `mailto:${email}`;
       return;

@@ -90,17 +90,15 @@ const scenes: Record<string, (el: HTMLElement) => Scene> = {
       next.dataset.on = "";
       on = 1 - on;
     };
-    const actions: Record<string, [string, string]> = {
-      Merge: ["Merging into main…", "Merged into main"],
-      Preview: ["Deploying preview…", "Preview is live"],
-    };
+    const text = document.documentElement.lang === "vi" ? SCENE_TEXT.vi : SCENE_TEXT.en;
+    const actions: Record<string, [string, string]> = { merge: text.merge, preview: text.preview };
     return {
-      reset: () => say("Running checks", "running"),
-      steps: [[1500, () => say("All checks passed", "done")]],
+      reset: () => say(text.running, "running"),
+      steps: [[1500, () => say(text.passed, "done")]],
       bind(cancel) {
         let timer = 0;
         el.querySelectorAll<HTMLElement>(".pr__btns .btn").forEach((btn) => {
-          const action = actions[btn.textContent?.trim() ?? ""];
+          const action = actions[btn.dataset.action ?? ""];
           if (!action) return;
           btn.addEventListener("click", () => {
             cancel();
@@ -122,6 +120,22 @@ const scenes: Record<string, (el: HTMLElement) => Scene> = {
         [1100, () => (set(tests, "done"), set(live, "active"))],
       ],
     };
+  },
+};
+
+// Status text in the How it works scenes, per page language.
+const SCENE_TEXT = {
+  en: {
+    running: "Running checks",
+    passed: "All checks passed",
+    merge: ["Merging into main…", "Merged into main"] as [string, string],
+    preview: ["Deploying preview…", "Preview is live"] as [string, string],
+  },
+  vi: {
+    running: "Đang kiểm tra",
+    passed: "Đã qua mọi kiểm tra",
+    merge: ["Đang merge vào main…", "Đã merge vào main"] as [string, string],
+    preview: ["Đang deploy bản xem trước…", "Bản xem trước đã chạy"] as [string, string],
   },
 };
 

@@ -121,6 +121,10 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
       import "../scripts/scenes";
       import "../scripts/nav";
       import "../scripts/zoom";
+
+      // Dev and preview builds only (see astro.config.mjs). In production this is `if (false)`,
+      // so the import and the package never reach the bundle.
+      if (__AGENTATION__) import("../scripts/agentation");
     </script>
   </body>
 </html>

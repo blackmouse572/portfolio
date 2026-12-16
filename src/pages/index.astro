@@ -42,14 +42,14 @@ const firstStepDate = (() => {
     <!-- 01 Landing -->
     <section class="container hero" aria-labelledby="hero-title">
       <div class="hero__top">
-        <div class="hero__tagline">
+        <div class="hero__tagline" data-reveal="fade" style="--reveal-delay:0ms">
           {hero.badge && <Badge tone="accent">{hero.badge}</Badge>}
           <span class="mono-label">
             {profile.nativeName && <span class="sans-inline">{profile.nativeName}</span>}
             {profile.location && <> · {profile.location}</>} · {gmt}
           </span>
         </div>
-        <h1 class="hero__title" id="hero-title">
+        <h1 class="hero__title" id="hero-title" data-reveal="lead" style="--reveal-delay:0ms">
           <span class="sr-only">{profile.name}, {profile.role.toLowerCase()} in {profile.location}: </span>
           {hero.headline}
           {hero.headlineMuted && (
@@ -61,15 +61,15 @@ const firstStepDate = (() => {
         </h1>
       </div>
       <div>
-        <p class="hero__intro">{hero.intro}</p>
-        <div class="hero__actions">
+        <p class="hero__intro" data-reveal style="--reveal-delay:120ms">{hero.intro}</p>
+        <div class="hero__actions" data-reveal style="--reveal-delay:200ms">
           <Button href="#start" size="lg">Book a {booking.defaultDuration}-min intro</Button>
           <Button href="#works" size="lg" variant="secondary" icon="arrow-down" iconPosition="end">See selected work</Button>
         </div>
       </div>
       {
         hero.nowText && (
-          <aside>
+          <aside data-reveal style="--reveal-delay:260ms">
             <NestedCard>
               <div class="now">
                 <div class="now__head mono-label">
@@ -93,7 +93,7 @@ const firstStepDate = (() => {
     </section>
 
     <section class="container" aria-label="How a project starts">
-      <div class="showcase">
+      <div class="showcase" data-reveal="lead">
         <Stage pattern="ascii" scale="lg">
           <span class="showcase__label showcase__label--tl">Fig. 01 — A project, day three</span>
           <span class="showcase__label showcase__label--tr">{profile.initials} / {CURRENT_YEAR}</span>
@@ -105,7 +105,7 @@ const firstStepDate = (() => {
                   <div class="showcase__term">
                     <NestedCard>
                       <WindowBar title={`${profile.github || "dev"}@dev — ~/new-project`} meta="zsh" />
-                      <div class="term-rows">
+                      <div class="term-rows" data-scene="terminal">
                         <StatusRow state="command" icon="terminal" text="jaden start --client you" />
                         <StatusRow state="done" icon="check" text="Reading your brief…" meta="day 1" />
                         <StatusRow state="done" icon="check" text="Modelling the data and APIs…" meta="day 2" />
@@ -130,23 +130,23 @@ const firstStepDate = (() => {
     </section>
 
     <section class="container metrics" aria-label="In numbers">
-      {metrics.map((m) => <Metric value={m.value} label={m.label} />)}
+      {metrics.map((m) => <Metric value={m.value} label={m.label} data-reveal />)}
     </section>
 
     <!-- 02 How it works -->
     <section class="container" id="how" aria-labelledby="how-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal="lead">
         <SectionHeader index="01" eyebrow="How it works" title={process.title} description={process.description} id="how-title" />
       </div>
       <div class="steps">
         {
           steps.map((s, i) => (
-            <div>
+            <div data-reveal>
               <NestedCard height="fill">
                 <StepCard step={s.step} when={s.when} title={s.title} body={s.body} icon={s.icon} output={s.output}>
                   {i === 0 && (
                     <Stage pattern="grid">
-                      <div style="width:216px">
+                      <div style="width:216px" data-scene="discover">
                         <NestedCard elevation="floating">
                           <div class="mini mini__row">
                             <Monogram size="sm" />
@@ -165,7 +165,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 1 && (
                     <Stage pattern="ascii">
-                      <div class="flow" aria-hidden="true">
+                      <div class="flow" aria-hidden="true" data-scene="define">
                         <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">Ingest data</span></span>
                         <span class="flow__line" />
                         <span class="chip" data-state="selected"><span class="chip__led" /><span class="chip__label">AI agent</span></span>
@@ -176,7 +176,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 2 && (
                     <Stage pattern="dither">
-                      <div style="width:212px" aria-hidden="true">
+                      <div style="width:212px" aria-hidden="true" data-scene="build">
                         <NestedCard elevation="floating">
                           <div class="mini">
                             <div class="pr__head"><span>Sprint 2</span><span class="mini__accent">PR #14</span></div>
@@ -184,7 +184,7 @@ const firstStepDate = (() => {
                               <span class="btn" data-variant="primary" data-size="sm"><span class="btn__label">Merge</span></span>
                               <span class="btn" data-variant="secondary" data-size="sm"><span class="btn__label">Preview</span></span>
                             </div>
-                            <div style="margin-top:10px"><Badge tone="accent">All checks passed</Badge></div>
+                            <div style="margin-top:10px"><Badge tone="accent" class="checks"><span data-slot data-on>All checks passed</span><span data-slot></span></Badge></div>
                           </div>
                         </NestedCard>
                       </div>
@@ -192,7 +192,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 3 && (
                     <Stage pattern="mesh">
-                      <div style="width:228px" aria-hidden="true">
+                      <div style="width:228px" aria-hidden="true" data-scene="deploy">
                         <NestedCard elevation="floating">
                           <WindowBar title="main — deploy" />
                           <div class="scene__rows">
@@ -209,7 +209,7 @@ const firstStepDate = (() => {
           ))
         }
       </div>
-      <div class="ways">
+      <div class="ways" data-reveal>
         <NestedCard>
           <div class="ways__top">
             <div>
@@ -231,24 +231,24 @@ const firstStepDate = (() => {
 
     <!-- 03 Works -->
     <section class="container" id="works" aria-labelledby="works-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal="lead">
         <SectionHeader index="02" eyebrow="Selected work" title={works.title} description={works.description} id="works-title" />
       </div>
-      {featured && <WorkCard project={featured} featured />}
+      {featured && <WorkCard project={featured} featured data-reveal />}
       <div class="works-grid">
-        {rest.map((p) => <WorkCard project={p} />)}
+        {rest.map((p) => <WorkCard project={p} data-reveal />)}
       </div>
-      <div class="exp" id="experience">
+      <div class="exp" id="experience" data-reveal>
         <ExperienceList />
       </div>
     </section>
 
     <!-- 04 Start a project -->
     <section class="container" id="start" aria-labelledby="start-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal="lead">
         <SectionHeader index="03" eyebrow="Start a project" title={booking.title} description={booking.description} id="start-title" />
       </div>
-      <NestedCard>
+      <NestedCard data-reveal>
         <div class="booking">
           <Stage pattern="dither">
             <div class="booking__card">
@@ -278,7 +278,7 @@ const firstStepDate = (() => {
           </Stage>
         </div>
       </NestedCard>
-      <div class="booking__caption mono-label">
+      <div class="booking__caption mono-label" data-reveal="fade">
         <span>Fig. 04 — {profile.calLink ? "Booking, confirmed on Cal.com" : profile.email ? "Booking, confirmed by email" : "Booking"}</span>
         <span>Times shown in {gmt}</span>
       </div>

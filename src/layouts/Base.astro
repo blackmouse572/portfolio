@@ -7,6 +7,7 @@ import "../styles/base.css";
 import "../styles/components.css";
 import "../styles/stage.css";
 import "../styles/responsive.css";
+import "../styles/motion.css";
 import displayFont from "@fontsource/geist-serif/files/geist-serif-latin-400-normal.woff2?url";
 import { site } from "../lib/content";
 import { absUrl, ogImagePath, sameAs } from "../lib/seo";
@@ -93,12 +94,23 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
         const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();
+      // Section entrances: hide [data-reveal] content only while JS is running.
+      // If the motion script hasn't started within 2s, show everything.
+      (() => {
+        const html = document.documentElement;
+        if (!("IntersectionObserver" in window)) return;
+        html.dataset.motion = "";
+        setTimeout(() => html.dataset.motion !== "ready" && html.removeAttribute("data-motion"), 2000);
+      })();
     </script>
   </head>
   <body>
     <slot />
     <script>
       import "../scripts/site";
+      import "../scripts/motion";
+      import "../scripts/scenes";
+      import "../scripts/nav";
     </script>
   </body>
 </html>

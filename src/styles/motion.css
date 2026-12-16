@@ -1,0 +1,322 @@
+/* Section entrances. Markup opts in with data-reveal; src/scripts/motion.ts
+   adds data-in when the element scrolls into view (once, never again).
+   - data-reveal="lead"  : the one thing to notice in a group, travels furthest
+   - data-reveal         : support, a shorter rise
+   - data-reveal="fade"  : decoration, opacity only
+   Delays come from --reveal-delay: either set in markup (the hero) or by the
+   script from the order elements arrive in the viewport together.
+   Content is only hidden once <html data-motion> is set by the inline head
+   script, so without JS (or if the script never runs) nothing stays hidden. */
+
+[data-reveal] {
+  --reveal-rise: 10px;
+}
+[data-reveal="lead"] {
+  --reveal-rise: 18px;
+}
+[data-reveal="fade"] {
+  --reveal-rise: 0px;
+}
+
+html[data-motion] [data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+
+html[data-motion] [data-reveal][data-in="animate"] {
+  animation: reveal var(--duration-reveal) var(--ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-rise), 0);
+  }
+}
+
+/* Reduced motion: no movement, no stagger. Keep a short fade so content
+   doesn't pop in. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] [data-reveal][data-in="animate"] {
+    animation-name: reveal-fade;
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media print {
+  html[data-motion] [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   "How it works" scenes (src/scripts/scenes.ts). The markup is the finished
+   state; the script only runs when motion is allowed, so these rules mostly
+   style the in-between states it sets. */
+
+/* Status rows: a glyph slot that holds the icon or a ring (pending/running). */
+.srow__glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.srow__glyph > * {
+  grid-area: 1 / 1;
+}
+.srow__ring {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+/* The ring's border spins on a pseudo-element, so the ring itself is free to
+   scale and blur during the icon swap without fighting the spin. */
+.srow__ring::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  transition: border-color 200ms ease;
+  animation: srow-spin 800ms linear infinite;
+}
+.srow {
+  transition:
+    color 200ms ease,
+    box-shadow 250ms var(--ease-out);
+}
+/* Icon swap (spinner -> check): crossfade + scale from 0.25 + a little blur,
+   so the two glyphs read as one shape changing rather than a cut. */
+.srow__icon,
+.srow__ring {
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
+}
+.srow__meta {
+  transition: color 200ms ease;
+}
+.srow[data-state="pending"] {
+  color: var(--color-muted);
+}
+.srow[data-state="pending"] .srow__icon,
+.srow[data-running] .srow__icon {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+.srow:not([data-state="pending"], [data-running]) .srow__ring {
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+.srow[data-state="pending"] .srow__ring {
+  opacity: 0.3;
+}
+.srow[data-running] .srow__ring {
+  opacity: 0.8;
+}
+.srow[data-running] .srow__ring::before {
+  border-right-color: transparent;
+}
+@keyframes srow-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Running work shimmers (a light band sweeps across the label). The row that
+   is "now" in the terminal keeps shimmering while it's on screen. */
+[data-scene-live] .srow[data-running] .srow__text,
+[data-scene-live][data-scene="terminal"] .srow[data-state="active"] .srow__text {
+  --shimmer-ink: var(--color-foreground);
+  background: linear-gradient(
+      100deg,
+      var(--shimmer-ink) 40%,
+      color-mix(in oklch, var(--shimmer-ink), transparent 70%) 50%,
+      var(--shimmer-ink) 60%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+/* Nothing loops off screen. */
+[data-scene-live]:not([data-visible]) * {
+  animation-play-state: paused !important;
+}
+
+/* Discover: the 09:00 slot gets picked. */
+[data-scene="discover"] .mini__accent {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: -1px -5px;
+  border-radius: 4px;
+  transition:
+    color 200ms ease,
+    background-color 300ms ease,
+    transform 250ms var(--ease-out);
+}
+[data-scene="discover"][data-phase="start"] .mini__accent {
+  color: var(--color-muted);
+  transform: scale(0.96);
+}
+[data-scene="discover"][data-phase="done"] .mini__accent {
+  background-color: color-mix(in oklch, var(--color-accent), transparent 88%);
+}
+
+/* Define: the selected chip moves down the flow, a dot travels each link.
+   The selected look (a gradient) can't transition, so in the flow it lives on
+   a ::before layer that crossfades, and the LED grows in instead of popping. */
+.flow .chip {
+  position: relative;
+  isolation: isolate;
+  transition:
+    color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    text-shadow 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.flow .chip::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--color-accent), black 8%), var(--color-accent));
+  box-shadow:
+    inset 0 2px 3px rgba(0, 20, 80, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 3px color-mix(in oklch, var(--color-accent), transparent 82%);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.flow .chip[data-state="selected"] {
+  background: linear-gradient(180deg, var(--color-surface), color-mix(in oklch, var(--color-surface-secondary), var(--color-surface) 25%));
+  box-shadow: none;
+}
+.flow .chip[data-state="selected"]::before {
+  opacity: 1;
+  transform: none;
+}
+.flow .chip__led {
+  display: block;
+  width: 0;
+  margin-right: -8px;
+  opacity: 0;
+  transform: scale(0.25);
+  transition:
+    width 300ms var(--ease-out),
+    margin-right 300ms var(--ease-out),
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.flow .chip[data-state="selected"] .chip__led {
+  width: 6px;
+  margin-right: 0;
+  opacity: 1;
+  transform: none;
+}
+
+/* The beam: a short accent gradient that flashes down the connector, from
+   the node under one chip to the node above the next (scenes.ts plays it). */
+.flow__line::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: linear-gradient(
+      180deg,
+      transparent,
+      var(--color-accent) 45%,
+      color-mix(in oklch, var(--color-accent), white 45%) 55%,
+      transparent
+    )
+    0 -100% / 100% 200% no-repeat;
+  box-shadow: 0 0 4px color-mix(in oklch, var(--color-accent), transparent 50%);
+  opacity: 0;
+}
+
+/* Build: the badge's text swaps through two stacked slots (new text rises in,
+   old text leaves upward, with a little blur). While something runs, the text
+   shimmers and the LED pulses. Autoplay runs the checks; clicking Merge or
+   Preview runs those instead. */
+.checks .badge__label {
+  display: grid;
+}
+.checks [data-slot] {
+  grid-area: 1 / 1;
+  transition:
+    opacity 250ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
+}
+.checks [data-slot]:not([data-on]) {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+}
+.checks [data-slot][data-out] {
+  transform: translateY(-6px);
+}
+[data-scene="build"][data-phase="running"] .checks [data-slot][data-on] {
+  --shimmer-ink: var(--color-muted);
+  background: linear-gradient(
+      100deg,
+      var(--shimmer-ink) 40%,
+      color-mix(in oklch, var(--shimmer-ink), transparent 75%) 50%,
+      var(--shimmer-ink) 60%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+.checks .badge__led {
+  transition: transform 250ms var(--ease-out);
+}
+[data-scene="build"][data-phase="running"] .checks .badge__led {
+  animation: led-pulse 1s ease-in-out infinite alternate;
+}
+[data-scene="build"][data-phase="done"] .checks .badge__led {
+  animation: led-pass 400ms var(--ease-out);
+}
+[data-scene-live][data-scene="build"] .pr__btns .btn {
+  cursor: pointer;
+}
+
+@keyframes led-pulse {
+  to {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+@keyframes led-pass {
+  40% {
+    transform: scale(1.35);
+  }
+}

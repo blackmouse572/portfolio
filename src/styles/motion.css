@@ -73,20 +73,34 @@ html[data-motion] [data-reveal][data-in="animate"] {
 .srow__ring {
   width: 12px;
   height: 12px;
+  opacity: 0;
+}
+/* The ring's border spins on a pseudo-element, so the ring itself is free to
+   scale and blur during the icon swap without fighting the spin. */
+.srow__ring::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 1.5px solid currentColor;
-  opacity: 0;
+  transition: border-color 200ms ease;
+  animation: srow-spin 800ms linear infinite;
 }
 .srow {
   transition:
     color 200ms ease,
     box-shadow 250ms var(--ease-out);
 }
+/* Icon swap (spinner -> check): crossfade + scale from 0.25 + a little blur,
+   so the two glyphs read as one shape changing rather than a cut. */
 .srow__icon,
 .srow__ring {
   transition:
-    opacity 200ms ease,
-    transform 250ms var(--ease-out);
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
 }
 .srow__meta {
   transition: color 200ms ease;
@@ -94,21 +108,24 @@ html[data-motion] [data-reveal][data-in="animate"] {
 .srow[data-state="pending"] {
   color: var(--color-muted);
 }
-.srow[data-state="pending"] .srow__icon {
+.srow[data-state="pending"] .srow__icon,
+.srow[data-running] .srow__icon {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+.srow:not([data-state="pending"], [data-running]) .srow__ring {
+  transform: scale(0.25);
+  filter: blur(4px);
 }
 .srow[data-state="pending"] .srow__ring {
   opacity: 0.3;
 }
-.srow[data-running] .srow__icon {
-  opacity: 0;
-  transform: scale(0.8);
-}
 .srow[data-running] .srow__ring {
   opacity: 0.8;
+}
+.srow[data-running] .srow__ring::before {
   border-right-color: transparent;
-  animation: srow-spin 800ms linear infinite;
 }
 @keyframes srow-spin {
   to {
@@ -165,22 +182,63 @@ html[data-motion] [data-reveal][data-in="animate"] {
   background-color: color-mix(in oklch, var(--color-accent), transparent 88%);
 }
 
-/* Define: the selected chip moves down the flow, a dot travels each link. */
+/* Define: the selected chip moves down the flow, a dot travels each link.
+   The selected look (a gradient) can't transition, so in the flow it lives on
+   a ::before layer that crossfades, and the LED grows in instead of popping. */
 .flow .chip {
+  position: relative;
+  isolation: isolate;
   transition:
-    color 200ms ease,
-    border-color 200ms ease,
-    box-shadow 250ms var(--ease-out),
+    color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    text-shadow 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
     transform 160ms var(--ease-out);
 }
-[data-scene-live] .flow .chip[data-state="selected"] {
-  animation: chip-receive 320ms var(--ease-out);
+.flow .chip::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--color-accent), black 8%), var(--color-accent));
+  box-shadow:
+    inset 0 2px 3px rgba(0, 20, 80, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 3px color-mix(in oklch, var(--color-accent), transparent 82%);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
 }
-@keyframes chip-receive {
-  from {
-    transform: scale(0.97);
-  }
+.flow .chip[data-state="selected"] {
+  background: linear-gradient(180deg, var(--color-surface), color-mix(in oklch, var(--color-surface-secondary), var(--color-surface) 25%));
+  box-shadow: none;
 }
+.flow .chip[data-state="selected"]::before {
+  opacity: 1;
+  transform: none;
+}
+.flow .chip__led {
+  display: block;
+  width: 0;
+  margin-right: -8px;
+  opacity: 0;
+  transform: scale(0.25);
+  transition:
+    width 300ms var(--ease-out),
+    margin-right 300ms var(--ease-out),
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.flow .chip[data-state="selected"] .chip__led {
+  width: 6px;
+  margin-right: 0;
+  opacity: 1;
+  transform: none;
+}
+
 .flow__line {
   position: relative;
 }

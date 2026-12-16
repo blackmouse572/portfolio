@@ -4,13 +4,15 @@ import { site } from "../lib/content";
 import { avatar } from "../lib/avatar";
 interface Props {
   size?: "sm" | "md" | "lg";
+  /** false keeps the initials logo even when a photo is set (the brand mark in the nav and footer). */
+  photo?: boolean;
 }
-const { size = "md" } = Astro.props;
+const { size = "md", photo = true } = Astro.props;
 const px = { sm: 28, md: 36, lg: 48 }[size];
 ---
 
 {
-  avatar ? (
+  avatar && photo ? (
     <span class="mono mono--photo" data-size={size} aria-hidden="true">
       <Image src={avatar} alt="" width={px} height={px} densities={[1, 2, 3]} fit="cover" format="webp" class="mono__img" />
     </span>

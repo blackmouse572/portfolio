@@ -30,7 +30,7 @@ const links = [
   <NestedCard>
     <div class="nav__bar">
       <a class="nav__brand" href={localePath(locale, "/")}>
-        <Monogram size="sm" />
+        <Monogram size="sm" photo={false} />
         <span class="nav__who"><span class="nav__name">{profile.name}</span><span class="nav__role">{profile.role}</span></span>
       </a>
       <nav class="nav__links" aria-label={t.main}>

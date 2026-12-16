@@ -146,5 +146,3 @@ document.querySelectorAll<HTMLImageElement>(SELECTOR).forEach((img) => {
     }
   });
 });
-
-export {};

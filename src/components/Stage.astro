@@ -1,0 +1,24 @@
+---
+import { tiledAscii } from "../lib/ascii";
+interface Props {
+  pattern?: "mesh" | "dither" | "ascii" | "grid";
+  align?: "center" | "bottom" | "bottom-end";
+  scale?: "md" | "lg";
+  class?: string;
+}
+const { pattern = "mesh", align = "center", scale = "md", class: className } = Astro.props;
+const ascii = pattern === "ascii" ? tiledAscii(scale === "lg" ? 44 : 30, scale === "lg" ? 2 : 1) : "";
+---
+
+<div class:list={["stage", className]} data-pattern={pattern} data-align={align} data-scale={scale}>
+  {(pattern === "mesh" || pattern === "dither") && <div class="stage__mesh" />}
+  {pattern === "dither" && (
+    <div class="stage__dither">
+      <i /><i /><i /><i />
+    </div>
+  )}
+  {pattern === "ascii" && <pre class="stage__ascii" aria-hidden="true">{ascii}</pre>}
+  {pattern === "grid" && <div class="stage__grid" />}
+  {(pattern === "mesh" || pattern === "dither") && <div class="stage__grain" />}
+  <div class="stage__front"><slot /></div>
+</div>

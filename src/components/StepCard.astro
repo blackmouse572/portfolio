@@ -1,0 +1,22 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  step: string;
+  when: string;
+  title: string;
+  body: string;
+  icon: string;
+  output: string;
+}
+const { step, when, title, body, icon, output } = Astro.props;
+---
+
+<article class="step">
+  <div class="step__visual"><slot /></div>
+  <div class="step__body">
+    <div class="step__meta"><span class="step__no">{step}</span><span class="step__when">{when}</span></div>
+    <h3 class="step__title">{title}</h3>
+    <p class="step__text">{body}</p>
+    <div class="step__out"><Icon name={icon} class="step__icon" /><span>{output}</span></div>
+  </div>
+</article>

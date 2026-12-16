@@ -1,0 +1,55 @@
+---
+// Ecbot's cover: a chat on one side and the agent's tool calls on the other.
+import type { Project } from "../lib/derive";
+import NestedCard from "./NestedCard.astro";
+import Badge from "./Badge.astro";
+import Icon from "./Icon.astro";
+import WindowBar from "./WindowBar.astro";
+import StatusRow from "./StatusRow.astro";
+
+interface Props {
+  project: Project;
+}
+const { cover } = Astro.props.project.data;
+const chat = cover.chat;
+---
+
+<div class="scene">
+  {
+    chat && (
+      <div class="scene__chat">
+        <NestedCard elevation="floating">
+          <div class="scene__chat-head">
+            <span class="scene__channel">
+              <Icon name="comments" class="scene__icon" />
+              {chat.channel}
+            </span>
+            {chat.badge && <Badge>{chat.badge}</Badge>}
+          </div>
+          <div class="scene__msgs">
+            {chat.customer && <div class="scene__msg scene__msg--in" lang="vi">{chat.customer}</div>}
+            {chat.reply && <div class="scene__msg scene__msg--out" lang="vi">{chat.reply}</div>}
+          </div>
+          <div class="scene__foot">
+            <span>{chat.footLeft}</span>
+            <span class="scene__accent">{chat.footRight}</span>
+          </div>
+        </NestedCard>
+      </div>
+    )
+  }
+  {
+    chat && chat.toolCalls.length > 0 && (
+      <div class="scene__tools">
+        <NestedCard elevation="floating">
+          <WindowBar title={cover.windowTitle} meta={cover.windowMeta} />
+          <div class="scene__rows">
+            {chat.toolCalls.map((t) => (
+              <StatusRow icon={t.icon} state={t.state} text={t.text} meta={t.meta} />
+            ))}
+          </div>
+        </NestedCard>
+      </div>
+    )
+  }
+</div>

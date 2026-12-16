@@ -1,0 +1,57 @@
+---
+import NestedCard from "./NestedCard.astro";
+import Monogram from "./Monogram.astro";
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { site } from "../lib/content";
+import { getProjects, pad2 } from "../lib/derive";
+
+interface Props {
+  active?: "works" | "how" | "experience";
+}
+const { active } = Astro.props;
+const count = (await getProjects()).length;
+const { profile } = site;
+const links = [
+  { key: "how", label: "How it works", href: "/#how" },
+  { key: "works", label: "Works", href: "/#works", count: pad2(count) },
+  { key: "experience", label: "Experience", href: "/#experience" },
+  ...(profile.github ? [{ key: "github", label: "GitHub", href: `https://github.com/${profile.github}`, external: true }] : []),
+];
+---
+
+<header class="site-header">
+  <NestedCard>
+    <div class="nav__bar">
+      <a class="nav__brand" href="/">
+        <Monogram size="sm" />
+        <span class="nav__who"><span class="nav__name">{profile.name}</span><span class="nav__role">{profile.role}</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        {
+          links.map((l) => (
+            <a
+              class="navlink"
+              href={l.href}
+              data-state={active === l.key ? "active" : "default"}
+              aria-current={active === l.key ? "page" : undefined}
+              {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
+            >
+              <span class="navlink__label">{l.label}</span>
+              {l.count && <span class="navlink__count">{l.count}</span>}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="nav__right">
+        {profile.available && profile.availableLabel && <Badge class="nav__badge">{profile.availableLabel}</Badge>}
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark theme" data-theme-toggle>
+          <Icon name="moon" class="theme-toggle__moon" />
+          <Icon name="sun" class="theme-toggle__sun" />
+        </button>
+        <Button href="/#start" size="sm">Start a project</Button>
+      </div>
+    </div>
+  </NestedCard>
+</header>

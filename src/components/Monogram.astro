@@ -1,0 +1,9 @@
+---
+import { site } from "../lib/content";
+interface Props {
+  size?: "sm" | "md" | "lg";
+}
+const { size = "md" } = Astro.props;
+---
+
+<span class="mono" data-size={size} aria-hidden="true"><span class="mono__t">{site.profile.initials}</span></span>

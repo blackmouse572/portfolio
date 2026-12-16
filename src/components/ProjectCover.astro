@@ -1,0 +1,77 @@
+---
+// The front of a project cover, built only from the project's cover fields.
+import type { Project } from "../lib/derive";
+import { outcomesLabel } from "../lib/derive";
+import AgentChatScene from "./AgentChatScene.astro";
+
+interface Props {
+  project: Project;
+  size?: "card" | "hero";
+}
+const { project, size = "card" } = Astro.props;
+const { cover, outcomes, title } = project.data;
+const layout = cover.layout;
+const stats = outcomes.slice(0, 2);
+const eager = size === "hero";
+---
+
+{
+  layout === "agent-chat" ? (
+    <AgentChatScene project={project} />
+  ) : (
+    <div
+      class="pcov"
+      data-size={size}
+      data-layout={layout}
+      data-phone-side={cover.phoneSide}
+      data-focus={cover.focus}
+      data-zoom={cover.zoom}
+    >
+      <div class="pcov__window pcov__shell">
+        <div class="pcov__face">
+          <div class="pcov__bar">
+            <span class="pcov__lights" aria-hidden="true">
+              <i class="pcov__l pcov__l--r" />
+              <i class="pcov__l pcov__l--y" />
+              <i class="pcov__l pcov__l--g" />
+            </span>
+            <span class="pcov__title">{cover.windowTitle ?? title}</span>
+            <span class="pcov__meta">{cover.windowMeta}</span>
+          </div>
+          <div class="pcov__screen">
+            {cover.screen && (
+              <img
+                src={cover.screen}
+                alt={cover.screenAlt ?? `${title} screenshot`}
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+      {layout === "screen-phone" && cover.phone && (
+        <div class="pcov__phone pcov__shell">
+          <div class="pcov__face">
+            <img src={cover.phone} alt={cover.phoneAlt ?? `${title} on a phone`} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      )}
+      {layout === "screen-stats" && stats.length > 0 && (
+        <div class="pcov__stats pcov__shell">
+          <div class="pcov__face pcov__stats-in">
+            <div class="pcov__stats-label">{outcomesLabel(stats)}</div>
+            <div class="pcov__stats-row">
+              {stats.map((s, i) => (
+                <div class={i ? "pcov__stat-2" : undefined}>
+                  <div class="pcov__stat-v">{s.value}</div>
+                  <div class="pcov__stat-l">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

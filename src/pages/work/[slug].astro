@@ -1,0 +1,182 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import NestedCard from "../../components/NestedCard.astro";
+import Stage from "../../components/Stage.astro";
+import Button from "../../components/Button.astro";
+import Badge from "../../components/Badge.astro";
+import Icon from "../../components/Icon.astro";
+import Monogram from "../../components/Monogram.astro";
+import FactRow from "../../components/FactRow.astro";
+import Metric from "../../components/Metric.astro";
+import ProjectCover from "../../components/ProjectCover.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { site } from "../../lib/content";
+import { getProjects, projectYears, outcomesLabel, gmtLabel, pad2, type Project } from "../../lib/derive";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, index: i, total: projects.length, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  index: number;
+  total: number;
+  next: Project;
+}
+const { project, index, total, next } = Astro.props;
+const p = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter((h) => h.depth === 2);
+const { profile, caseStudy, booking } = site;
+const facts = [
+  p.role && { label: "Role", value: p.role },
+  p.client && { label: "Client", value: p.client },
+  { label: "When", value: projectYears(p) },
+  p.stack.length && { label: "Stack", value: p.stack.join(", ") },
+].filter(Boolean) as { label: string; value: string }[];
+const links = [
+  p.repo && { label: "Code", href: p.repo },
+  p.live && { label: "Live", href: p.live },
+].filter(Boolean) as { label: string; href: string }[];
+const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
+---
+
+<Base title={p.title} description={p.summary}>
+  <Nav active="works" />
+  <main>
+    <section class="container cs-top">
+      <div class="cs-top__bar">
+        <Button href="/#works" variant="ghost" size="sm" icon="arrow-left">All work</Button>
+        <span class="mono-label">Case study · {pad2(index + 1)} / {pad2(total)}</span>
+      </div>
+      <div class="cs-head">
+        <div>
+          <span class="mono-label">{p.tags.join(" · ")}</span>
+          <h1 class="cs-head__title">{p.title}</h1>
+          <p class="cs-head__summary">{p.summary}</p>
+        </div>
+        <dl class="cs-facts">
+          {facts.map((f, i) => <FactRow label={f.label} last={i === facts.length - 1 && !links.length}>{f.value}</FactRow>)}
+          {
+            links.length > 0 && (
+              <FactRow label="Links" last>
+                {links.map((l, i) => (
+                  <>
+                    {i > 0 && " · "}
+                    <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
+                  </>
+                ))}
+              </FactRow>
+            )
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Cover">
+      <NestedCard>
+        <div class="cs-hero">
+          <Stage pattern={heroPattern} scale={heroPattern === "ascii" ? "lg" : "md"}>
+            <ProjectCover project={project} size="hero" />
+          </Stage>
+        </div>
+      </NestedCard>
+      <div class="cs-caption mono-label">
+        <span>Fig. 1 — {p.cover.windowTitle ?? p.title}</span>
+        <span>{projectYears(p)}</span>
+      </div>
+      {
+        p.outcomes.length > 0 && (
+          <NestedCard class="outcomes-card">
+            <div class="outcomes">
+              <span class="mono-label">{outcomesLabel(p.outcomes)}</span>
+              {p.outcomes.map((o) => (
+                <div class="outcomes__item">
+                  <Metric value={o.value} label={o.label} />
+                </div>
+              ))}
+              {p.outcomesNote && <p class="outcomes__note">{p.outcomesNote}</p>}
+            </div>
+          </NestedCard>
+        )
+      }
+    </section>
+
+    <section class="container cs-body">
+      <aside>
+        <nav class="toc" aria-label="On this page" data-toc>
+          <div class="toc__label mono-label">On this page</div>
+          {
+            sections.map((h, i) => (
+              <a class="tocl" href={`#${h.slug}`} data-state={i === 0 ? "active" : "default"}>
+                <span class="tocl__index">{pad2(i + 1)}</span>
+                <span class="tocl__label">{h.text}</span>
+              </a>
+            ))
+          }
+          <a class="tocl" href="#next" data-state="default">
+            <span class="tocl__index">→</span>
+            <span class="tocl__label">Next project</span>
+          </a>
+        </nav>
+      </aside>
+      <article class="prose">
+        <Content />
+      </article>
+    </section>
+
+    <section class="container next" id="next" aria-labelledby="next-title">
+      <div class="next__head">
+        <h2 class="next__title" id="next-title">Next project</h2>
+        <span class="mono-label">{pad2(((index + 1) % total) + 1)} / {pad2(total)}</span>
+      </div>
+      <div class="next-grid">
+        <div><WorkCard project={next} /></div>
+        <div>
+          <NestedCard height="fill">
+            <div class="cta-card">
+              <div class="cta-card__media">
+                <Stage pattern="mesh">
+                  <div class="cta-card__host">
+                    <NestedCard elevation="floating">
+                      <div class="cta-card__who">
+                        <Monogram />
+                        <div style="flex:1;min-width:0">
+                          <div class="mini__name">{profile.name}</div>
+                          <div class="mini__sub">{profile.location} · {gmtLabel(profile.timezone)}</div>
+                        </div>
+                        {profile.available && <Badge>Open</Badge>}
+                      </div>
+                      <div class="cta-card__lines">
+                        <span><Icon name="clock" class="bk__icon" />{booking.defaultDuration}-minute intro call</span>
+                        <span><Icon name="video" class="bk__icon" />{booking.meeting}</span>
+                      </div>
+                    </NestedCard>
+                  </div>
+                </Stage>
+              </div>
+              <div class="cta-card__body">
+                <div class="cta-card__title">{caseStudy.ctaTitle}</div>
+                <p class="cta-card__text">{caseStudy.ctaBody}</p>
+                <div class="cta-card__actions">
+                  <Button href="/#start">Book an intro call</Button>
+                  <Button href="/#works" variant="ghost" icon="arrow-left">All work</Button>
+                </div>
+              </div>
+            </div>
+          </NestedCard>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="page-end">
+    <SiteFooter />
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+---
+import NestedCard from "./NestedCard.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { site } from "../lib/content";
+import { sortedExperience, experienceYears, experienceDetail, experienceMetric, experienceHeader } from "../lib/derive";
+
+const entries = sortedExperience();
+---
+
+<NestedCard>
+  <div class="exp__head">
+    <div class="exp__title-row">
+      <h2 class="exp__title" id="experience-title">Experience</h2>
+      <span class="exp__meta">{experienceHeader()}</span>
+    </div>
+    {site.profile.cv && (
+      <Button href={site.profile.cv} download variant="ghost" size="sm" icon="file-arrow-down">Download CV</Button>
+    )}
+  </div>
+  {
+    entries.map((e) => {
+      const Tag = e.url ? "a" : "div";
+      return (
+        <Tag class="wrow" {...(e.url ? { href: e.url, target: "_blank", rel: "noopener" } : {})}>
+          <span class="wrow__year">{experienceYears(e)}</span>
+          <span class="wrow__title">{e.title}</span>
+          <span class="wrow__role">{experienceDetail(e)}</span>
+          <span class="wrow__metric">{experienceMetric(e)}</span>
+          {e.url ? <Icon name="arrow-up-right" class="wrow__arrow" /> : <span />}
+        </Tag>
+      );
+    })
+  }
+</NestedCard>

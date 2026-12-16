@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Needed by `wrangler preview`, which Cloudflare runs for PR/branch builds.
+  "previews": {}
 }

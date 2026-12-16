@@ -10,15 +10,17 @@ import Button from "./Button.astro";
 interface Props {
   project: Project;
   featured?: boolean;
+  /** Extra attributes for the card root, e.g. data-reveal. */
+  [key: string]: unknown;
 }
-const { project, featured = false } = Astro.props;
+const { project, featured = false, ...rest } = Astro.props;
 const p = project.data;
 const locale = localeFromPath(Astro.url.pathname);
 const t = ui[locale].work;
 const href = localePath(locale, `/work/${project.id}/`);
 ---
 
-<NestedCard height="fill" class:list={[featured && "work-card--featured"]}>
+<NestedCard height="fill" class:list={[featured && "work-card--featured"]} {...rest}>
   <article class:list={["work", featured && "work--featured"]}>
     <a class="work__media" href={href} aria-label={t.caseStudyOf(p.title)} tabindex="-1">
       <Stage pattern={p.cover.pattern}>

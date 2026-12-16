@@ -1,12 +1,79 @@
 // Small page behaviours: theme toggle, ASCII spotlight, copy email, and the
 // case study's "On this page" highlight.
 
+// Theme toggle: the new theme dissolves in as square pixels spreading out from
+// the toggle. The mask is a tiny canvas, one canvas pixel per on-screen cell,
+// scaled up without smoothing; each step reveals the cells whose (jittered)
+// distance from the toggle is under a growing radius. Stepped on purpose: it
+// should read as pixels, not as a smooth wipe.
+function pixelDissolve(x: number, y: number, apply: () => void) {
+  const root = document.documentElement;
+  const CELL = 28;
+  const STEPS = 11;
+  const STEP_MS = 45;
+  const cols = Math.ceil(innerWidth / CELL);
+  const rows = Math.ceil(innerHeight / CELL);
+  const canvas = document.createElement("canvas");
+  canvas.width = cols;
+  canvas.height = rows;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return apply();
+
+  const cx = x / CELL;
+  const cy = y / CELL;
+  const far = Math.hypot(Math.max(cx, cols - cx), Math.max(cy, rows - cy));
+  // Each cell's turn: its distance from the toggle, roughened so the edge
+  // breaks up into pixels instead of a clean circle.
+  const order = new Float32Array(cols * rows);
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++)
+      order[j * cols + i] = Math.hypot(i + 0.5 - cx, j + 0.5 - cy) / far + (Math.random() - 0.5) * 0.35;
+
+  const frame = (t: number) => {
+    ctx.clearRect(0, 0, cols, rows);
+    ctx.fillStyle = "#000";
+    const edge = -0.2 + t * 1.4;
+    for (let k = 0; k < order.length; k++) if (order[k] <= edge) ctx.fillRect(k % cols, (k / cols) | 0, 1, 1);
+    root.style.setProperty("--vt-mask", `url(${canvas.toDataURL()})`);
+  };
+
+  frame(0);
+  const vt = document.startViewTransition(apply);
+  let done = false;
+  vt.ready.then(() => {
+    let step = 0;
+    // Hold the transition open until the last step has shown, then end it.
+    const hold = root.animate({ opacity: [1, 1] }, { duration: 10_000, pseudoElement: "::view-transition-new(root)" });
+    const tick = () => {
+      if (done) return;
+      step++;
+      frame(step / STEPS);
+      if (step < STEPS) setTimeout(tick, STEP_MS);
+      else setTimeout(() => hold.finish(), STEP_MS);
+    };
+    setTimeout(tick, STEP_MS);
+  });
+  vt.finished.finally(() => {
+    done = true;
+    root.style.removeProperty("--vt-mask");
+  });
+}
+
 // Theme toggle
 document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      root.dataset.theme = next;
+      localStorage.setItem("theme", next);
+    };
+    // The new theme dissolves in from the toggle. It's a rare,
+    // deliberate action, so it gets a moment; reduced motion just switches.
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) return apply();
+    const r = btn.getBoundingClientRect();
+    pixelDissolve(r.left + r.width / 2, r.top + r.height / 2, apply);
   });
 });
 

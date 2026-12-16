@@ -1,7 +1,9 @@
 // The CV at /cv.pdf, built at build time from the same content as the site: profile, projects,
 // experience and the `cv` block in site.json. Edit the content, rebuild, and the PDF follows.
 import { join } from "node:path";
-import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Font, Image, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import sharp from "sharp";
+import { avatarFile } from "./avatar";
 import { getSite } from "./content";
 import { CURRENT_YEAR, experienceYears, getProjects, projectYears, sortedExperience } from "./derive";
 import { SITE_URL, absUrl, githubUrl, projectPath } from "./seo";
@@ -32,6 +34,7 @@ const line = "#e4e4e7";
 
 const s = StyleSheet.create({
   page: { fontFamily: "Geist", fontSize: 9.5, color: ink, lineHeight: 1.45, paddingTop: 44, paddingBottom: 48, paddingHorizontal: 48 },
+  photo: { position: "absolute", top: 44, right: 48, width: 64, height: 64, borderRadius: 12 },
   name: { fontSize: 22, fontWeight: 600, letterSpacing: -0.4, lineHeight: 1.15 },
   native: { fontSize: 10, color: muted, marginTop: 2 },
   role: { fontSize: 11, fontWeight: 500, marginTop: 6 },
@@ -74,9 +77,15 @@ async function CvDocument(locale: Locale) {
     profile.location && { label: profile.location },
   ].filter(Boolean) as { label: string; href?: string }[];
 
+  // A small JPEG keeps the PDF light; the source photo is a large PNG.
+  const photo = avatarFile
+    ? await sharp(avatarFile).resize(256, 256, { fit: "cover" }).flatten({ background: "#ffffff" }).jpeg({ quality: 85 }).toBuffer()
+    : undefined;
+
   return (
     <Document title={`${profile.name} · CV`} author={profile.name} subject={profile.role} language={locale} creator={SITE_URL} producer={SITE_URL}>
       <Page size="A4" style={s.page}>
+        {photo && <Image style={s.photo} src={{ data: photo, format: "jpg" }} />}
         <Text style={s.name}>{profile.name}</Text>
         {profile.nativeName && <Text style={s.native}>{profile.nativeName}</Text>}
         <Text style={s.role}>{profile.role}</Text>

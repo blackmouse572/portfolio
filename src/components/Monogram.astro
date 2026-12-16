@@ -1,9 +1,22 @@
 ---
+import { Image } from "astro:assets";
 import { site } from "../lib/content";
+import { avatar } from "../lib/avatar";
 interface Props {
   size?: "sm" | "md" | "lg";
 }
 const { size = "md" } = Astro.props;
+const px = { sm: 28, md: 36, lg: 48 }[size];
 ---
 
-<span class="mono" data-size={size} aria-hidden="true"><span class="mono__t">{site.profile.initials}</span></span>
+{
+  avatar ? (
+    <span class="mono mono--photo" data-size={size} aria-hidden="true">
+      <Image src={avatar} alt="" width={px} height={px} densities={[1, 2, 3]} fit="cover" format="webp" class="mono__img" />
+    </span>
+  ) : (
+    <span class="mono" data-size={size} aria-hidden="true">
+      <span class="mono__t">{site.profile.initials}</span>
+    </span>
+  )
+}

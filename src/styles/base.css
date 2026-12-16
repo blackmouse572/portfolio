@@ -34,9 +34,11 @@ section[id],h2[id]{scroll-margin-top:96px}
 .theme-toggle__sun,[data-theme="dark"] .theme-toggle__moon{opacity:0;transform:rotate(-90deg) scale(.25);filter:blur(4px)}
 [data-theme="dark"] .theme-toggle__sun{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.theme-toggle svg{transition:opacity 200ms ease}.theme-toggle__sun,[data-theme="dark"] .theme-toggle__moon{transform:none;filter:none}}
-/* Theme change: the new theme spreads out in a circle from the toggle
-   (View Transitions; browsers without it just switch). */
+/* Theme change: the new theme dissolves in as a grid of square pixels that
+   spreads out from the toggle (View Transitions + a stepped canvas mask set
+   by scripts/site.ts; browsers without View Transitions just switch). */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){-webkit-mask-image:var(--vt-mask,none);mask-image:var(--vt-mask,none);-webkit-mask-size:100% 100%;mask-size:100% 100%;image-rendering:pixelated}
 
 /* ---------- Landing hero ---------- */
 .hero{padding:104px 0 var(--spacing-12);display:grid;grid-template-columns:1fr 320px;column-gap:var(--spacing-16);align-items:end}

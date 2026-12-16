@@ -36,6 +36,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "agentation": "^3.1.2",
     "geist": "^1.10.0",
     "oxlint": "^1.98.0",
     "typescript": "^5.9.3"

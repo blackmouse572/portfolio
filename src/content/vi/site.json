@@ -88,11 +88,11 @@
   },
   "works": {
     "title": "Những sản phẩm mình đã thiết kế và làm ra.",
-    "description": "Một AI agent mã nguồn mở do mình sáng lập, hai agent mình làm cùng đội khách hàng cho logistics và bán lẻ, một ứng dụng chia sẻ file mình thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
+    "description": "Từ AI agent cho doanh nghiệp đến sản phẩm mã nguồn mở."
   },
   "booking": {
     "title": "Biến việc lặp lại thành phần mềm tự chạy. Bắt đầu bằng một cuộc gọi 30 phút.",
-    "description": "Bạn chưa cần chuẩn bị tài liệu hay mô tả kỹ thuật. Chỉ cần kể mình nghe vấn đề bạn đang gặp. Mình sẽ cùng bạn xác định hướng giải quyết và xem liệu mình có thể giúp được không.",
+    "description": "Không cần chuẩn bị gì. Cứ kể mình nghe vấn đề, mình sẽ cùng bạn tìm hướng giải quyết.",
     "callTitle": "Cuộc gọi trao đổi",
     "callBody": "Bạn đang làm gì, đang vướng ở đâu? Gửi một đường link hay vài ảnh chụp màn hình là đủ.",
     "meeting": "Google Meet",

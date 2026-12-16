@@ -1,0 +1,13 @@
+---
+interface Props {
+  title?: string;
+  meta?: string;
+}
+const { title = "", meta = "" } = Astro.props;
+---
+
+<div class="wbar">
+  <span class="wbar__lights" aria-hidden="true"><i class="wbar__l wbar__l--r"></i><i class="wbar__l wbar__l--y"></i><i class="wbar__l wbar__l--g"></i></span>
+  <span class="wbar__title">{title}</span>
+  <span class="wbar__meta">{meta}</span>
+</div>

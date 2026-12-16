@@ -1,0 +1,10 @@
+---
+interface Props {
+  tone?: "neutral" | "accent" | "success" | "warning" | "danger";
+  led?: boolean;
+  class?: string;
+}
+const { tone = "success", led = true, class: className } = Astro.props;
+---
+
+<span class:list={["badge", className]} data-tone={tone}>{led && <span class="badge__led" />}<span class="badge__label"><slot /></span></span>

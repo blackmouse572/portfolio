@@ -1,0 +1,57 @@
+/* Responsive rules. Imported last so they win over the component styles. */
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bk{flex-wrap:wrap}
+  .bk__host{width:100%;border-right:0;border-bottom:1px solid var(--color-separator)}
+  .bk__slots{width:100%;border-left:0;border-top:1px solid var(--color-separator)}
+  .bk__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .booking{height:auto;min-height:740px}
+  .booking .stage__front{padding:var(--spacing-6) var(--spacing-4)}
+}
+@media (max-width: 960px){
+  .nav__bar{grid-template-columns:1fr auto}
+  .nav__links{display:none}
+  .nav__badge{display:none}
+  .hero{grid-template-columns:1fr;padding-top:72px}
+  .hero aside{margin-top:var(--spacing-10);max-width:420px}
+  .metrics{grid-template-columns:repeat(2,1fr);row-gap:var(--spacing-8)}
+  .works-grid,.next-grid{grid-template-columns:1fr}
+  .shead{flex-direction:column;align-items:flex-start;gap:var(--spacing-4)}
+  .ways__top{flex-direction:column;align-items:flex-start;gap:var(--spacing-6)}
+  .ways__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrow{grid-template-columns:64px 1fr 110px 16px;height:auto;min-height:56px;padding-block:var(--spacing-3)}
+  .wrow__role{display:none}
+  .cs-head{grid-template-columns:1fr;gap:var(--spacing-10)}
+  .cs-body{grid-template-columns:1fr}
+  .toc{position:static;padding:0 0 var(--spacing-10)}
+  .cs-hero{height:auto;aspect-ratio:1100 / 704}
+  .sfoot__cta{flex-direction:column;align-items:flex-start}
+  .sfoot__bar{flex-direction:column;align-items:flex-start;gap:var(--spacing-4)}
+  .sfoot__word{font-size:clamp(56px,14vw,200px)}
+  .sfoot__mark{height:clamp(52px,13vw,136px)}
+}
+@media (max-width: 640px){
+  :root{--gutter:16px}
+  .hero__title{font-size:clamp(40px,11vw,76px)}
+  .cs-head__title{font-size:clamp(40px,11vw,76px)}
+  .shead__title{font-size:var(--text-2xl)}
+  .sfoot__cta-title{font-size:var(--text-3xl)}
+  .steps{grid-template-columns:1fr}
+  .steps > *{height:auto}
+  .metrics{grid-template-columns:1fr}
+  .ways__list{grid-template-columns:1fr;margin:0 var(--spacing-5)}
+  .ways__top{padding:var(--spacing-6) var(--spacing-5)}
+  .showcase{height:auto;min-height:560px}
+  .showcase .stage__front{padding:56px var(--spacing-3)}
+  .showcase__label--tr{display:none}
+  .work__media{height:280px}
+  .work__foot{flex-wrap:wrap}
+  .bk__grid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px}
+  .bk__grid .day{width:100%;aspect-ratio:1;height:auto}
+  .bk__cal{padding:var(--spacing-4)}
+  .bk__legend{flex-wrap:wrap;row-gap:var(--spacing-2)}
+  .booking .stage__front{padding:var(--spacing-3)}
+  .booking__caption{flex-direction:column;gap:var(--spacing-1)}
+  .nav__role{display:none}
+}

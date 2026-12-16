@@ -1,0 +1,89 @@
+{
+  "profile": {
+    "name": "Jaden Nguyen",
+    "nativeName": "Nguyễn Tuấn Ngọc",
+    "initials": "jn",
+    "role": "Software engineer",
+    "location": "Vietnam",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "github": "blackmouse572",
+    "email": "",
+    "linkedin": null,
+    "cv": "",
+    "calLink": "",
+    "available": true,
+    "availableLabel": "Open to projects",
+    "workModes": "Remote · on site"
+  },
+  "hero": {
+    "badge": "Full-stack · AI agents · Forward-deployed",
+    "headline": "I build AI-native products",
+    "headlineMuted": "and ship them to production.",
+    "intro": "I’m Jaden, a full-stack engineer shipping since 2020. I build AI agents, MCP servers and the React and NestJS apps around them, for teams in the US, Japan and Vietnam.",
+    "nowText": "Building Ecbot, an open-source AI sales agent, and shipping a US visa platform with NestJS, React and n8n.",
+    "nowDate": "2026-12-01",
+    "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
+  },
+  "process": {
+    "title": "Four steps. Six weeks. No surprises.",
+    "description": "A fixed-scope engagement with one engineer who builds inside your team. You always know what happens this week, and what ships next.",
+    "steps": [
+      {
+        "title": "Discover",
+        "when": "Week 0",
+        "body": "A 30-minute call to understand the problem, the people who have it, and the deadline you’re working against.",
+        "output": "Written brief and estimate"
+      },
+      {
+        "title": "Define",
+        "when": "Week 1",
+        "body": "We map the data, the integrations and the AI steps, cut scope to v1, and agree on what ‘done’ means.",
+        "output": "Architecture and v1 scope"
+      },
+      {
+        "title": "Build",
+        "when": "Weeks 2–4",
+        "body": "Full-stack builds in React and NestJS (or Go), with a preview deploy and a demo every week.",
+        "output": "Working software every week"
+      },
+      {
+        "title": "Deploy",
+        "when": "Weeks 5–6",
+        "body": "I ship to your cloud with CI/CD, stay close to the people using it, and hand over docs your team can run with.",
+        "output": "Production deploy and handover"
+      }
+    ],
+    "waysEyebrow": "Two ways to work",
+    "waysTitle": "A six-week build, or embedded in your team.",
+    "waysBody": "Fixed-scope product builds, or forward-deployed engineering, on site or remote.",
+    "included": [
+      "Weekly demo and Loom walkthroughs",
+      "Typed codebase with tests and CI/CD",
+      "React, NestJS, Go or .NET: your stack",
+      "AI features with evals and human review",
+      "Shared Slack channel with your team",
+      "Docs and a handover your team can run"
+    ]
+  },
+  "works": {
+    "title": "Things I’ve designed and built.",
+    "description": "An open-source AI agent I founded, two forward-deployed agents for logistics and retail, a file-sharing app I redesigned end to end, and a tool for coding agents."
+  },
+  "booking": {
+    "title": "Pick a time. Bring the problem.",
+    "description": "A 30-minute intro call, no prep needed. You’ll leave with a rough scope and a timeline, and get a written estimate soon after.",
+    "callTitle": "Intro call",
+    "callBody": "Tell me what you’re building and where it hurts. A link or a few screenshots is plenty.",
+    "meeting": "Google Meet",
+    "durations": [15, 30, 45],
+    "defaultDuration": 30,
+    "times": ["09:00", "09:30", "10:00", "10:30", "14:00", "15:30", "16:00"],
+    "workdays": ["1", "2", "3", "4", "5"],
+    "closingTitle": "Not ready to book?",
+    "closingMuted": "Write to me instead."
+  },
+  "caseStudy": {
+    "ctaTitle": "Have a problem like this one?",
+    "ctaBody": "Send a short brief. I’ll reply with a plan, a timeline and an estimate, before you commit to anything."
+  }
+}

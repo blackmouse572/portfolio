@@ -1,0 +1,63 @@
+---
+// Gravity UI icons, inlined so they take the text colour (currentColor).
+import arrowDown from "@gravity-ui/icons/svgs/arrow-down.svg?raw";
+import arrowLeft from "@gravity-ui/icons/svgs/arrow-left.svg?raw";
+import arrowRight from "@gravity-ui/icons/svgs/arrow-right.svg?raw";
+import arrowUpRight from "@gravity-ui/icons/svgs/arrow-up-right.svg?raw";
+import box from "@gravity-ui/icons/svgs/box.svg?raw";
+import calendar from "@gravity-ui/icons/svgs/calendar.svg?raw";
+import check from "@gravity-ui/icons/svgs/check.svg?raw";
+import clock from "@gravity-ui/icons/svgs/clock.svg?raw";
+import code from "@gravity-ui/icons/svgs/code.svg?raw";
+import comments from "@gravity-ui/icons/svgs/comments.svg?raw";
+import cube from "@gravity-ui/icons/svgs/cube.svg?raw";
+import envelope from "@gravity-ui/icons/svgs/envelope.svg?raw";
+import fileArrowDown from "@gravity-ui/icons/svgs/file-arrow-down.svg?raw";
+import fileText from "@gravity-ui/icons/svgs/file-text.svg?raw";
+import globe from "@gravity-ui/icons/svgs/globe.svg?raw";
+import moon from "@gravity-ui/icons/svgs/moon.svg?raw";
+import nodesRight from "@gravity-ui/icons/svgs/nodes-right.svg?raw";
+import person from "@gravity-ui/icons/svgs/person.svg?raw";
+import rocket from "@gravity-ui/icons/svgs/rocket.svg?raw";
+import cart from "@gravity-ui/icons/svgs/shopping-cart.svg?raw";
+import sun from "@gravity-ui/icons/svgs/sun.svg?raw";
+import terminal from "@gravity-ui/icons/svgs/terminal.svg?raw";
+import video from "@gravity-ui/icons/svgs/video.svg?raw";
+
+export const icons = {
+  "arrow-down": arrowDown,
+  "arrow-left": arrowLeft,
+  "arrow-right": arrowRight,
+  "arrow-up-right": arrowUpRight,
+  box,
+  calendar,
+  cart,
+  check,
+  clock,
+  code,
+  comments,
+  cube,
+  envelope,
+  "file-arrow-down": fileArrowDown,
+  "file-text": fileText,
+  globe,
+  moon,
+  "nodes-right": nodesRight,
+  person,
+  rocket,
+  sun,
+  terminal,
+  video,
+} as const;
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName | string;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const raw = (icons as Record<string, string>)[name] ?? icons.check;
+const svg = raw.replace("<svg ", `<svg class="${className ?? ""}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={svg} />

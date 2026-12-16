@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  href?: string;
+  variant?: "primary" | "accent" | "secondary" | "ghost";
+  size?: "sm" | "md" | "lg";
+  width?: "auto" | "full";
+  icon?: string | null;
+  iconPosition?: "start" | "end";
+  external?: boolean;
+  download?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  width = "auto",
+  icon = "calendar",
+  iconPosition = "start",
+  external = false,
+  download = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const linkProps = href
+  ? { href, ...(external ? { target: "_blank", rel: "noopener" } : {}), ...(download ? { download: "" } : {}) }
+  : { type: "button" as const };
+---
+
+<Tag
+  class:list={["btn", className]}
+  data-variant={variant}
+  data-size={size}
+  data-width={width}
+  data-icon-position={iconPosition}
+  {...linkProps}
+  {...rest}
+>
+  {icon && <Icon name={icon} class="btn__icon" />}
+  <span class="btn__label"><slot /></span>
+</Tag>

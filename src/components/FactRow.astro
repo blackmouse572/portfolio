@@ -1,0 +1,9 @@
+---
+interface Props {
+  label: string;
+  last?: boolean;
+}
+const { label, last = false } = Astro.props;
+---
+
+<div class="fact" data-last={String(last)}><dt class="fact__label">{label}</dt><dd class="fact__value"><slot /></dd></div>

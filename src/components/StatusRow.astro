@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  state?: "command" | "done" | "active" | "queued";
+  icon?: string;
+  text: string;
+  meta?: string;
+}
+const { state = "done", icon = "check", text, meta = "" } = Astro.props;
+---
+
+<div class="srow" data-state={state}>
+  <Icon name={icon} class="srow__icon" />
+  <span class="srow__text">{text}</span>
+  <span class="srow__meta">{meta}</span>
+</div>

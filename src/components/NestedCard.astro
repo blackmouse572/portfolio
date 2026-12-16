@@ -1,0 +1,15 @@
+---
+interface Props {
+  elevation?: "flat" | "raised" | "floating";
+  height?: "auto" | "fill";
+  as?: string;
+  class?: string;
+  innerClass?: string;
+  [key: string]: unknown;
+}
+const { elevation = "raised", height = "auto", as: Tag = "div", class: className, innerClass, ...rest } = Astro.props;
+---
+
+<Tag class:list={["nest", className]} data-elevation={elevation} data-height={height} {...rest}>
+  <div class:list={["nest__inner", innerClass]}><slot /></div>
+</Tag>

@@ -1,0 +1,68 @@
+---
+import Monogram from "./Monogram.astro";
+import Button from "./Button.astro";
+import { site } from "../lib/content";
+import { CURRENT_YEAR } from "../lib/derive";
+
+interface Props {
+  cta?: boolean;
+}
+const { cta = false } = Astro.props;
+const { profile, booking } = site;
+const github = profile.github ? `https://github.com/${profile.github}` : "";
+---
+
+<footer class="sfoot">
+  {
+    cta && (
+      <div class="sfoot__cta">
+        <div class="sfoot__cta-title">
+          {booking.closingTitle}
+          {booking.closingMuted && (
+            <>
+              <br />
+              <span>{booking.closingMuted}</span>
+            </>
+          )}
+        </div>
+        <div class="sfoot__cta-actions">
+          {github && (
+            <Button href={github} external variant="ghost" icon="arrow-up-right" iconPosition="end">
+              GitHub
+            </Button>
+          )}
+          {profile.email && (
+            <Button variant="secondary" size="lg" icon="envelope" data-copy-email={profile.email}>
+              Copy email address
+            </Button>
+          )}
+          {!profile.email && profile.linkedin && (
+            <Button href={profile.linkedin} external variant="secondary" size="lg" icon="arrow-up-right" iconPosition="end">
+              LinkedIn
+            </Button>
+          )}
+        </div>
+      </div>
+    )
+  }
+  <div class="sfoot__bar">
+    <div class="sfoot__brand">
+      <Monogram size="sm" />
+      <span class="sfoot__name">{profile.name}</span>
+      <span class="sfoot__role">{profile.role}</span>
+    </div>
+    <nav class="sfoot__links" aria-label="Footer">
+      <a href="/#how">How it works</a>
+      <a href="/#works">Works</a>
+      <a href="/#experience">Experience</a>
+      {github && <a href={github} target="_blank" rel="noopener">GitHub</a>}
+      {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+    </nav>
+    <span class="sfoot__legal">
+      © {CURRENT_YEAR}
+      {profile.nativeName && <> · <span class="sfoot__native">{profile.nativeName}</span></>}
+      {profile.location && <> · {profile.location}</>}
+    </span>
+  </div>
+  <div class="sfoot__mark" aria-hidden="true"><div class="sfoot__word">{profile.name.toLowerCase()}</div></div>
+</footer>

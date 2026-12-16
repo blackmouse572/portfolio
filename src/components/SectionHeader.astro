@@ -1,0 +1,21 @@
+---
+interface Props {
+  layout?: "split" | "stack";
+  index: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  id?: string;
+}
+const { layout = "split", index, eyebrow, title, description, id } = Astro.props;
+---
+
+<div class="shead" data-layout={layout}>
+  <div class="shead__main">
+    <div class="shead__eyebrow">
+      <span class="shead__index">{index}</span><span class="shead__rule"></span><span class="shead__label">{eyebrow}</span>
+    </div>
+    <h2 class="shead__title" id={id}>{title}</h2>
+  </div>
+  {description && <p class="shead__desc">{description}</p>}
+</div>

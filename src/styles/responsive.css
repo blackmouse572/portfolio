@@ -16,7 +16,7 @@
   .hero{grid-template-columns:1fr;padding-top:72px}
   .hero aside{margin-top:var(--spacing-10);max-width:420px}
   .metrics{grid-template-columns:repeat(2,1fr);row-gap:var(--spacing-8)}
-  .works-grid,.next-grid{grid-template-columns:1fr}
+  .works-grid,.next-grid,.services{grid-template-columns:1fr}
   .shead{flex-direction:column;align-items:flex-start;gap:var(--spacing-4)}
   .ways__top{flex-direction:column;align-items:flex-start;gap:var(--spacing-6)}
   .ways__list{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -38,6 +38,7 @@
   .shead__title{font-size:var(--text-2xl)}
   .sfoot__cta-title{font-size:var(--text-3xl)}
   .steps{grid-template-columns:1fr}
+  .svc__body{padding:var(--spacing-5)}
   .steps > *{height:auto}
   .metrics{grid-template-columns:1fr}
   .ways__list{grid-template-columns:1fr;margin:0 var(--spacing-5)}

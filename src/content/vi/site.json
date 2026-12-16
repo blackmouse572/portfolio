@@ -45,6 +45,75 @@
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
+  "services": {
+    "title": "Bài toán bạn gặp, và cách mình giải.",
+    "description": "Từ AI agent, tự động hóa quy trình đến ứng dụng web. Mỗi dịch vụ đều dẫn tới dự án mình đã làm.",
+    "items": [
+      {
+        "name": "AI agent và chatbot",
+        "problem": "Khách nhắn tin cả ngày lẫn đêm, đội của bạn không trả lời kịp.",
+        "body": "Mình làm AI agent đảm nhận một việc cụ thể trong doanh nghiệp của bạn: trả lời khách, tra cứu dữ liệu hay thao tác trong hệ thống. Agent chạy trên kênh chat và công cụ đội bạn đang dùng, và chuyển cho người khi cần. Mình cũng làm MCP server để trợ lý AI kết nối được với dữ liệu của bạn.",
+        "includes": [
+          "Agent chạy trên các kênh chat bạn đang dùng",
+          "Công cụ đọc tồn kho, đơn hàng hay CRM",
+          "Chuyển cho nhân viên, có eval và người duyệt"
+        ],
+        "icon": "face-robot",
+        "pattern": "mesh",
+        "projects": [
+          "ecbot",
+          "cue"
+        ]
+      },
+      {
+        "name": "Tự động hóa quy trình",
+        "problem": "Nhân viên nhập đi nhập lại cùng một dữ liệu giữa chứng từ, file Excel và phần mềm.",
+        "body": "Mình xem công việc đang chạy thế nào, rồi tự động hóa các bước lặp lại: đọc chứng từ, chuyển dữ liệu giữa các hệ thống, đối chiếu và soạn sẵn bước tiếp theo. Nhân viên của bạn vẫn là người duyệt cuối.",
+        "includes": [
+          "Đọc và đối chiếu chứng từ",
+          "Bước duyệt cho nhân viên",
+          "Nối dữ liệu từ POS, ERP hoặc n8n"
+        ],
+        "icon": "gear-play",
+        "pattern": "grid",
+        "projects": [
+          "customs-desk",
+          "don-tuoi"
+        ]
+      },
+      {
+        "name": "Ứng dụng web và SaaS",
+        "problem": "Quy trình đang nằm trong file Excel, hoặc bạn có ý tưởng, và cần phần mềm chạy ổn định.",
+        "body": "Mình làm ứng dụng web và sản phẩm SaaS từ đầu đến cuối: back end, front end, dữ liệu và triển khai. Bạn nhận phần mềm chạy trên cloud của bạn, có CI/CD, và code để đội bạn tiếp tục phát triển.",
+        "includes": [
+          "Codebase có type, test và CI/CD",
+          "Triển khai production trên cloud của bạn",
+          "Tài liệu và bàn giao"
+        ],
+        "icon": "code",
+        "pattern": "dither",
+        "projects": [
+          "ecbot"
+        ]
+      },
+      {
+        "name": "Từ thiết kế đến code",
+        "problem": "Sản phẩm chạy được, nhưng người dùng thấy khó dùng.",
+        "body": "Mình thiết kế sản phẩm rồi tự code: luồng người dùng, design system, màn hình, rồi đến component. Một người làm cả hai phần nên sản phẩm ra mắt khớp với bản thiết kế.",
+        "includes": [
+          "Design system và màn hình",
+          "Component bằng React và Tailwind",
+          "Giao diện cho desktop và mobile"
+        ],
+        "icon": "brush",
+        "pattern": "ascii",
+        "projects": [
+          "dashbeam",
+          "customs-desk"
+        ]
+      }
+    ]
+  },
   "process": {
     "title": "Không chỉ viết code. Mình đồng hành từ bài toán đến sản phẩm.",
     "description": "",

@@ -4,6 +4,7 @@
 const en = {
   nav: {
     main: "Main",
+    services: "Services",
     how: "How it works",
     works: "Works",
     experience: "Experience",
@@ -30,6 +31,9 @@ const en = {
     },
     bookCall: "Book an intro call",
     inNumbers: "In numbers",
+    servicesEyebrow: "Services",
+    provenIn: "Where I’ve done it",
+    openCase: (title: string) => `${title} case study`,
     howEyebrow: "How it works",
     youGet: "You get",
     worksEyebrow: "Selected work",
@@ -121,6 +125,7 @@ export type UI = typeof en;
 const vi: UI = {
   nav: {
     main: "Điều hướng chính",
+    services: "Dịch vụ",
     how: "Cách làm việc",
     works: "Dự án",
     experience: "Kinh nghiệm",
@@ -147,6 +152,9 @@ const vi: UI = {
     },
     bookCall: "Đặt lịch trao đổi",
     inNumbers: "Những con số",
+    servicesEyebrow: "Dịch vụ",
+    provenIn: "Mình đã làm ở",
+    openCase: (title) => `Chi tiết dự án ${title}`,
     howEyebrow: "Cách làm việc",
     youGet: "Bạn nhận",
     worksEyebrow: "Dự án tiêu biểu",

@@ -56,6 +56,75 @@
       "DeepSeek"
     ]
   },
+  "services": {
+    "title": "Problems I solve, and what I build for them.",
+    "description": "AI agents, workflow automation and web apps. Each service links to the projects where I did that work.",
+    "items": [
+      {
+        "name": "AI agents and chatbots",
+        "problem": "Customers message you at all hours, and your team can’t answer every chat.",
+        "body": "I build AI agents that take on one job in your business: answering customers, looking up data or taking actions in your systems. They work in the chat channels and tools your team already uses, and hand over to a person when they should. I also build MCP servers that connect AI assistants to your data.",
+        "includes": [
+          "An agent on the chat channels you already use",
+          "Tools that read your stock, orders or CRM",
+          "Handoff to staff, with evals and review"
+        ],
+        "icon": "face-robot",
+        "pattern": "mesh",
+        "projects": [
+          "ecbot",
+          "cue"
+        ]
+      },
+      {
+        "name": "Workflow automation",
+        "problem": "Your staff retype the same data between documents, spreadsheets and systems.",
+        "body": "I look at how the work moves today, then automate the repeat steps: reading documents, moving data between systems, checking it and drafting the next step. Your staff keep the final say through an approval step.",
+        "includes": [
+          "Document reading and cross-checks",
+          "An approval step for your staff",
+          "Pipelines from your POS, ERP or n8n"
+        ],
+        "icon": "gear-play",
+        "pattern": "grid",
+        "projects": [
+          "customs-desk",
+          "don-tuoi"
+        ]
+      },
+      {
+        "name": "Web apps and SaaS",
+        "problem": "Your process lives in spreadsheets, or you have an idea, and you need software people can rely on.",
+        "body": "I build web apps and SaaS products end to end: back end, front end, data and deployment. You get software running on your own cloud, with CI/CD, and code your team can keep building on.",
+        "includes": [
+          "Typed codebase with tests and CI/CD",
+          "Production deploy on your cloud",
+          "Docs and a handover"
+        ],
+        "icon": "code",
+        "pattern": "dither",
+        "projects": [
+          "ecbot"
+        ]
+      },
+      {
+        "name": "Product design to code",
+        "problem": "Your product works, but people find it hard to use.",
+        "body": "I design the product and then build it myself: user flows, design system, screens, then the components in code. One person owns both sides, so what ships matches the design.",
+        "includes": [
+          "Design system and screens",
+          "Components in React and Tailwind",
+          "Layouts for desktop and mobile"
+        ],
+        "icon": "brush",
+        "pattern": "ascii",
+        "projects": [
+          "dashbeam",
+          "customs-desk"
+        ]
+      }
+    ]
+  },
   "process": {
     "title": "From first call to production in six weeks.",
     "description": "",

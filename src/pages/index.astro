@@ -9,6 +9,7 @@ import WindowBar from "../components/WindowBar.astro";
 import StatusRow from "../components/StatusRow.astro";
 import Metric from "../components/Metric.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import ServiceCard from "../components/ServiceCard.astro";
 import StepCard from "../components/StepCard.astro";
 import Monogram from "../components/Monogram.astro";
 import CheckItem from "../components/CheckItem.astro";
@@ -27,9 +28,18 @@ const locale = localeFromPath(Astro.url.pathname);
 const t = ui[locale].home;
 const site = getSite(locale);
 const cvHref = cvHrefFor(locale);
-const { profile, hero, process, works, booking } = site;
+const { profile, hero, services, process, works, booking } = site;
 const projects = await getProjects(locale);
 const [featured, ...rest] = projects;
+const bySlug = new Map(projects.map((p) => [p.id, p]));
+const serviceItems = services.items.map((s, i) => ({
+  ...s,
+  index: String(i + 1).padStart(2, "0"),
+  proof: s.projects.map((slug) => bySlug.get(slug)).filter((p) => p !== undefined),
+}));
+const hasServices = serviceItems.length > 0;
+// Section numbers shift by one when there is a Services section.
+const sectionNo = (n: number) => String(n + (hasServices ? 1 : 0)).padStart(2, "0");
 const metrics = await landingMetrics(locale);
 const gmt = gmtLabel(profile.timezone);
 const avatarUrl = await avatarSrc(96);
@@ -143,10 +153,39 @@ const firstStepDate = (() => {
       {metrics.map((m) => <Metric value={m.value} label={m.label} data-reveal />)}
     </section>
 
-    <!-- 02 How it works -->
+    <!-- 02 Services -->
+    {
+      hasServices && (
+        <section class="container" id="services" aria-labelledby="services-title">
+          <div class="section-head" data-reveal="lead">
+            <SectionHeader index="01" eyebrow={t.servicesEyebrow} title={services.title} description={services.description} id="services-title" />
+          </div>
+          <div class="services">
+            {serviceItems.map((s) => (
+              <div data-reveal>
+                <NestedCard height="fill">
+                  <ServiceCard
+                    index={s.index}
+                    name={s.name}
+                    problem={s.problem}
+                    body={s.body}
+                    includes={s.includes}
+                    icon={s.icon}
+                    pattern={s.pattern}
+                    projects={s.proof}
+                  />
+                </NestedCard>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 03 How it works -->
     <section class="container" id="how" aria-labelledby="how-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="01" eyebrow={t.howEyebrow} title={process.title} description={process.description} id="how-title" />
+        <SectionHeader index={sectionNo(1)} eyebrow={t.howEyebrow} title={process.title} description={process.description} id="how-title" />
       </div>
       <div class="steps">
         {
@@ -239,10 +278,10 @@ const firstStepDate = (() => {
       </div>
     </section>
 
-    <!-- 03 Works -->
+    <!-- 04 Works -->
     <section class="container" id="works" aria-labelledby="works-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="02" eyebrow={t.worksEyebrow} title={works.title} description={works.description} id="works-title" />
+        <SectionHeader index={sectionNo(2)} eyebrow={t.worksEyebrow} title={works.title} description={works.description} id="works-title" />
       </div>
       {featured && <WorkCard project={featured} featured data-reveal />}
       <div class="works-grid">
@@ -253,10 +292,10 @@ const firstStepDate = (() => {
       </div>
     </section>
 
-    <!-- 04 Start a project -->
+    <!-- 05 Start a project -->
     <section class="container" id="start" aria-labelledby="start-title">
       <div class="section-head" data-reveal="lead">
-        <SectionHeader index="03" eyebrow={t.startEyebrow} title={booking.title} description={booking.description} id="start-title" />
+        <SectionHeader index={sectionNo(3)} eyebrow={t.startEyebrow} title={booking.title} description={booking.description} id="start-title" />
       </div>
       <NestedCard data-reveal>
         <div class="booking">

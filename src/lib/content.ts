@@ -41,6 +41,25 @@ const siteSchema = z.object({
     nowDate: text,
     llmProviders: z.array(z.string()).default([]),
   }),
+  services: z
+    .object({
+      title: z.string(),
+      description: text,
+      items: z
+        .array(
+          z.object({
+            name: z.string(),
+            problem: z.string(),
+            body: z.string(),
+            includes: z.array(z.string()).default([]),
+            icon: z.string().default("code"),
+            pattern: z.enum(["mesh", "dither", "ascii", "grid"]).default("mesh"),
+            projects: z.array(z.string().nullish()).default([]).transform((a) => a.filter((v): v is string => !!v)),
+          }),
+        )
+        .default([]),
+    })
+    .default({ title: "", description: "", items: [] }),
   process: z.object({
     title: z.string(),
     description: z.string(),
@@ -120,6 +139,16 @@ const siteVi: Site = {
   },
   seo: { ...parsedVi.seo, url: site.seo.url },
   hero: { ...parsedVi.hero, nowDate: parsedVi.hero.nowDate || site.hero.nowDate, llmProviders: site.hero.llmProviders },
+  // Icons, backgrounds and proof projects follow the English list, item by item.
+  services: {
+    ...parsedVi.services,
+    items: parsedVi.services.items.map((item, i) => ({
+      ...item,
+      icon: site.services.items[i]?.icon ?? item.icon,
+      pattern: site.services.items[i]?.pattern ?? item.pattern,
+      projects: site.services.items[i]?.projects ?? item.projects,
+    })),
+  },
   booking: {
     ...parsedVi.booking,
     durations: site.booking.durations,

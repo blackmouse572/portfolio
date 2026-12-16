@@ -3,7 +3,7 @@
 :root{--gutter:24px}
 html{background:var(--color-background);overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font-family:var(--font-sans);color:var(--color-foreground);background:var(--color-background);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body{font-family:var(--font-sans);color:var(--color-foreground);background:var(--color-background);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img{max-width:100%}
 .pcov img,.fig__img{font-size:11px;color:var(--color-muted)}
 button{font:inherit}
@@ -19,13 +19,24 @@ section[id],h2[id]{scroll-margin-top:96px}
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:50;width:min(var(--container-page),100% - 2*var(--gutter));margin:0 auto;padding-top:var(--spacing-6)}
-.site-header::before{content:"";position:absolute;top:0;bottom:-12px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,var(--color-background) 55%,transparent);pointer-events:none}
+/* Nav: frosted glass card pinned to the top. Content scrolls under it and is
+   blurred through it. scripts/nav.ts hides it while scrolling down. */
+.site-header{transition:transform 300ms var(--ease-out),opacity 200ms ease}
+.site-header[data-hidden]{transform:translateY(calc(-100% - 12px));pointer-events:none}
+.site-header .nest{background:color-mix(in oklch,var(--color-surface-tertiary),transparent 35%);border-color:color-mix(in oklch,var(--color-border),transparent 30%);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.site-header .nest__inner{background:color-mix(in oklch,var(--color-surface),transparent 35%)}
+@media (prefers-reduced-motion:reduce){.site-header{transition:opacity 200ms ease}.site-header[data-hidden]{transform:none;opacity:0}}
 .theme-toggle{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--color-muted);cursor:pointer}
 .theme-toggle:hover{background:var(--color-default);color:var(--color-foreground)}
-.theme-toggle svg{width:14px;height:14px;fill:currentColor}
-.theme-toggle__sun{display:none}
-[data-theme="dark"] .theme-toggle__sun{display:block}
-[data-theme="dark"] .theme-toggle__moon{display:none}
+.theme-toggle svg{grid-area:1/1;width:14px;height:14px;fill:currentColor;transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out),filter 300ms var(--ease-out)}
+/* Sun and moon sit on top of each other and swap with a turn, a scale from
+   0.25 and a little blur, so it reads as one icon changing. */
+.theme-toggle__sun,[data-theme="dark"] .theme-toggle__moon{opacity:0;transform:rotate(-90deg) scale(.25);filter:blur(4px)}
+[data-theme="dark"] .theme-toggle__sun{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.theme-toggle svg{transition:opacity 200ms ease}.theme-toggle__sun,[data-theme="dark"] .theme-toggle__moon{transform:none;filter:none}}
+/* Theme change: the new theme spreads out in a circle from the toggle
+   (View Transitions; browsers without it just switch). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* ---------- Landing hero ---------- */
 .hero{padding:104px 0 var(--spacing-12);display:grid;grid-template-columns:1fr 320px;column-gap:var(--spacing-16);align-items:end}

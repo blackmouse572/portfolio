@@ -34,11 +34,26 @@ export function rehypeFigures() {
         n += 1;
         const caption = img.properties.title ? String(img.properties.title) : "";
         delete img.properties.title;
-        img.properties.className = ["fig__img"];
-        img.properties.loading = "lazy";
-        img.properties.decoding = "async";
+        const src = String(img.properties.src || "");
+        let media = img;
+        if (/\.(mp4|webm)$/i.test(src)) {
+          // A video written as an image: ![alt](/clip.mp4 "caption"). A .jpg with the same name is its poster.
+          media = el("video", "fig__img", [], {
+            src,
+            poster: src.replace(/\.(mp4|webm)$/i, ".jpg"),
+            controls: true,
+            muted: true,
+            playsInline: true,
+            preload: "none",
+            ariaLabel: img.properties.alt || undefined,
+          });
+        } else {
+          img.properties.className = ["fig__img"];
+          img.properties.loading = "lazy";
+          img.properties.decoding = "async";
+        }
         return el("figure", "fig", [
-          el("div", "fig__shell", [el("div", "fig__face", [img])]),
+          el("div", "fig__shell", [el("div", "fig__face", [media])]),
           el("figcaption", "fig__cap", [
             el("span", "fig__num", [text(`Fig. ${n}`)]),
             el("span", "fig__text", [text(caption)]),

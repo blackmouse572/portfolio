@@ -5,7 +5,7 @@ featured: true
 summary: >-
   AI agent bán hàng mã nguồn mở cho các shop bán qua chat. Một hồ sơ khách hàng
   duy nhất trên Messenger, Zalo, WhatsApp và Telegram; agent tự kiểm tồn kho,
-  tạo đơn và chuyển cho nhân viên khi cần. Tôi sáng lập và là tác giả chính,
+  tạo đơn và chuyển cho nhân viên khi cần. Mình sáng lập và là tác giả chính,
   cùng tám người đóng góp khác.
 tags:
   - Mã nguồn mở
@@ -70,9 +70,9 @@ cover:
 
 Một agent bán hàng phải làm được ba việc mà bot theo kịch bản không làm được. Nó phải biết khách là ai dù họ nhắn từ kênh nào, chốt được đơn với tồn kho thật và đơn hàng thật, và biết lúc nào nên nhường cho người. Nó cũng không được làm rơi tin nhắn khi server khởi động lại lúc 9 giờ tối, đúng giờ đông khách.
 
-## Tôi đã làm gì
+## Mình đã làm gì
 
-Ecbot là AI agent bán hàng mã nguồn mở. Tôi sáng lập và là tác giả chính. Shop chỉ cần tả mình trong một câu là trình tạo agent soạn sẵn tính cách, giọng điệu, mục tiêu và quy tắc để shop chỉnh lại.
+Ecbot là AI agent bán hàng mã nguồn mở. Mình sáng lập và là tác giả chính. Shop chỉ cần tả mình trong một câu là trình tạo agent soạn sẵn tính cách, giọng điệu, mục tiêu và quy tắc để shop chỉnh lại.
 
 ![Màn hình đầu tiên của trình tạo agent, mời shop mô tả việc kinh doanh](/images/projects/ecbot/builder-start.webp "Cài đặt bắt đầu bằng một câu mô tả việc kinh doanh.")
 
@@ -114,7 +114,7 @@ Sau khi bán, Ecbot học chu kỳ mua lại theo từng nhóm sản phẩm đ�
 
 ## Kết quả
 
-Ecbot là mã nguồn mở theo giấy phép AGPL-3.0 và chạy dưới tên Ecbot Cloud tại [ecbot.dev](https://ecbot.dev), có gói miễn phí. Bản tự host có đủ mọi tính năng của Cloud. Đây là nơi phần lớn công việc phát triển AI agent của tôi diễn ra, cùng một nhóm nhỏ người đóng góp.
+Ecbot là mã nguồn mở theo giấy phép AGPL-3.0 và chạy dưới tên Ecbot Cloud tại [ecbot.dev](https://ecbot.dev), có gói miễn phí. Bản tự host có đủ mọi tính năng của Cloud. Đây là nơi phần lớn công việc phát triển AI agent của mình diễn ra, cùng một nhóm nhỏ người đóng góp.
 
 ## Bước tiếp theo
 

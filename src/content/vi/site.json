@@ -38,16 +38,16 @@
   },
   "hero": {
     "badge": "Full-stack · AI agent · Forward-deployed",
-    "headline": "Tôi làm sản phẩm AI",
+    "headline": "Mình làm sản phẩm AI",
     "headlineMuted": "và đưa chúng vào chạy thật.",
-    "intro": "Tôi là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Tôi làm AI agent, MCP server và các ứng dụng React, NestJS đi kèm, cho các đội ở Mỹ, Nhật và Việt Nam.",
+    "intro": "Mình là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Mình làm AI agent, MCP server và các ứng dụng React, NestJS đi kèm, cho các đội ở Mỹ, Nhật và Việt Nam.",
     "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ với NestJS, React và n8n.",
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
   "process": {
     "title": "Từ cuộc gọi đầu tiên đến bản chạy thật trong sáu tuần.",
-    "description": "Một kỹ sư, phạm vi cố định, làm ngay trong đội của bạn. Tuần nào bạn cũng biết tôi đang làm gì và sắp giao gì.",
+    "description": "Một kỹ sư, phạm vi cố định, làm ngay trong đội của bạn. Tuần nào mình cũng báo bạn đang làm gì và sắp giao gì.",
     "steps": [
       {
         "title": "Tìm hiểu",
@@ -64,13 +64,13 @@
       {
         "title": "Xây dựng",
         "when": "Tuần 2–4",
-        "body": "Tôi làm full-stack với React và NestJS (hoặc Go), tuần nào cũng có bản preview và buổi demo.",
+        "body": "Mình làm full-stack với React và NestJS (hoặc Go), tuần nào cũng có bản preview và buổi demo.",
         "output": "Phần mềm chạy được mỗi tuần"
       },
       {
         "title": "Triển khai",
         "when": "Tuần 5–6",
-        "body": "Tôi đưa lên cloud của bạn với CI/CD, theo sát người dùng thật và bàn giao tài liệu để đội bạn tự vận hành.",
+        "body": "Mình đưa lên cloud của bạn với CI/CD, theo sát người dùng thật và bàn giao tài liệu để đội bạn tự vận hành.",
         "output": "Chạy production và bàn giao"
       }
     ],
@@ -87,11 +87,11 @@
     ]
   },
   "works": {
-    "title": "Những sản phẩm tôi đã thiết kế và làm ra.",
-    "description": "Một AI agent mã nguồn mở do tôi sáng lập, hai agent forward-deployed cho logistics và bán lẻ, một ứng dụng chia sẻ file tôi thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
+    "title": "Những sản phẩm mình đã thiết kế và làm ra.",
+    "description": "Một AI agent mã nguồn mở do mình sáng lập, hai agent forward-deployed cho logistics và bán lẻ, một ứng dụng chia sẻ file mình thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
   },
   "booking": {
-    "title": "Chọn giờ rồi kể tôi nghe bài toán.",
+    "title": "Chọn giờ rồi kể mình nghe bài toán.",
     "description": "Một cuộc gọi 30 phút, không cần chuẩn bị gì. Bạn sẽ có phạm vi sơ bộ và mốc thời gian ngay trong buổi, và nhận báo giá bằng văn bản ít lâu sau.",
     "callTitle": "Cuộc gọi trao đổi",
     "callBody": "Bạn đang làm gì, đang vướng ở đâu? Gửi một đường link hay vài ảnh chụp màn hình là đủ.",
@@ -101,11 +101,11 @@
     "times": ["09:00", "09:30", "10:00", "10:30", "14:00", "15:30", "16:00"],
     "workdays": ["1", "2", "3", "4", "5"],
     "closingTitle": "Chưa sẵn sàng đặt lịch?",
-    "closingMuted": "Cứ nhắn cho tôi."
+    "closingMuted": "Cứ nhắn cho mình."
   },
   "caseStudy": {
     "ctaTitle": "Bạn đang gặp bài toán tương tự?",
-    "ctaBody": "Gửi tôi vài dòng mô tả. Tôi gửi lại kế hoạch, mốc thời gian và báo giá khi bạn chưa phải cam kết gì."
+    "ctaBody": "Gửi mình vài dòng mô tả. Mình gửi lại kế hoạch, mốc thời gian và báo giá khi bạn chưa phải cam kết gì."
   },
   "cv": {
     "summary": "",

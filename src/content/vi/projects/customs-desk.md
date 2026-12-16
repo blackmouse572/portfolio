@@ -6,7 +6,7 @@ summary: >-
   Trợ lý AI xử lý chứng từ cho một công ty giao nhận tại cảng container lớn
   ở Việt Nam (120 lô hàng mỗi ngày). Nó đọc hoá đơn, packing list, B/L và C/O,
   đối chiếu chéo, gợi ý mã HS và soạn sẵn tờ khai để người khai hải quan có
-  chứng chỉ duyệt. Tôi theo dự án từ lúc ngồi quan sát nhân viên làm việc đến
+  chứng chỉ duyệt. Mình theo dự án từ lúc ngồi quan sát nhân viên làm việc đến
   khi ra giao diện thí điểm.
 tags:
   - Forward-deployed
@@ -40,7 +40,7 @@ cover:
 
 Một công ty giao nhận quy mô vừa tại một cảng container lớn ở Việt Nam: khoảng 40 nhân viên chứng từ, xử lý chừng 120 lô hàng xuất nhập khẩu mỗi ngày.
 
-## Tôi đã làm gì
+## Mình đã làm gì
 
 Một agent đọc hoá đơn, packing list, vận đơn và giấy chứng nhận xuất xứ, đối chiếu chúng với nhau, gợi ý mã HS và soạn tờ khai hải quan. Mọi tờ khai đều phải được người khai hải quan có chứng chỉ duyệt trước khi nộp.
 
@@ -50,6 +50,6 @@ Agent lo phần đọc và đối chiếu, còn quyết định là của ngư�
 
 ![Màn hình nộp tờ khai của Customs Desk](https://doop.design/a/LwioqUMUrE.png "Cổng nộp tờ khai: agent soạn đủ 46 trường, rồi người khai xác nhận mã HS và nộp. Đã nộp thì không rút lại được, nên bước này luôn chờ người.")
 
-## Vai trò của tôi
+## Vai trò của mình
 
 Forward-deployed engineer và thiết kế sản phẩm, từ lúc ngồi cạnh quan sát đội chứng từ cho đến giao diện thí điểm và design system của nó.

@@ -156,7 +156,7 @@ const vi: UI = {
     checksPassed: "Đã qua mọi kiểm tra",
     testsPassed: "Test đã qua",
     live: "Đã chạy production",
-    downloadMyCv: "Tải CV của tôi",
+    downloadMyCv: "Tải CV của mình",
     bookingFig: (via) =>
       `Hình 04 — ${via === "cal" ? "Đặt lịch, xác nhận trên Cal.com" : via === "email" ? "Đặt lịch, xác nhận qua email" : "Đặt lịch"}`,
     timesIn: (gmt) => `Giờ theo múi ${gmt}`,
@@ -171,8 +171,8 @@ const vi: UI = {
   },
   metrics: {
     years: (since) => `năm làm phần mềm chạy thật cho khách hàng, từ ${since}`,
-    team: "người trong đội lớn nhất tôi từng cùng làm",
-    contributors: (title) => `người đóng góp cho ${title}, dự án do tôi sáng lập`,
+    team: "người trong đội lớn nhất mình từng cùng làm",
+    contributors: (title) => `người đóng góp cho ${title}, dự án do mình sáng lập`,
     llms: (list) => `nhà cung cấp LLM đã tích hợp: ${list}`,
   },
   outcomes: { modelled: "Mô phỏng", target: "Mục tiêu", real: "Kết quả", mixed: "Kết quả và ước tính" },

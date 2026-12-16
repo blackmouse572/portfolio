@@ -4,10 +4,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "bunx --bun astro dev",
+    "build": "bunx --bun astro build",
+    "preview": "bunx --bun astro preview",
     "check": "astro check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "astro": "astro"
   },
   "dependencies": {
@@ -28,6 +30,8 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.98.0",
     "typescript": "^5.9.3"
-  }
+  },
+  "packageManager": "bun@1.4.4"
 }

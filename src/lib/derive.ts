@@ -11,7 +11,7 @@ export const CURRENT_YEAR = now.getFullYear();
 /** Projects in display order: the featured one first, then by `order`, then newest. */
 export async function getProjects(): Promise<Project[]> {
   const all = await getCollection("projects");
-  return all.sort(
+  return all.toSorted(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
       a.data.order - b.data.order ||
@@ -49,11 +49,12 @@ export function experienceDetail(e: ExperienceEntry): string {
 }
 
 /** Experience sorted newest first: ongoing jobs, then by end or start. */
+const sortKey = (e: ExperienceEntry) => (e.kind === "job" && !e.end ? "9999" : e.end || e.start);
+const kindRank = (e: ExperienceEntry) => (e.kind === "job" ? 0 : 1);
+
 export function sortedExperience(): ExperienceEntry[] {
-  const key = (e: ExperienceEntry) => (e.kind === "job" && !e.end ? "9999" : e.end || e.start);
-  return [...experience].sort((a, b) => {
-    const kindRank = (e: ExperienceEntry) => (e.kind === "job" ? 0 : 1);
-    return kindRank(a) - kindRank(b) || key(b).localeCompare(key(a)) || b.start.localeCompare(a.start);
+  return experience.toSorted((a, b) => {
+    return kindRank(a) - kindRank(b) || sortKey(b).localeCompare(sortKey(a)) || b.start.localeCompare(a.start);
   });
 }
 

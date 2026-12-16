@@ -46,19 +46,23 @@ const addMonths = (y: number, m: number, n: number) => {
   return { y: Math.floor(t / 12), m: (t % 12) + 1 };
 };
 
+function isOpenDay(v: YMD, today: YMD, workdays: Set<number>): boolean {
+  return cmp(v, today) > 0 && workdays.has(weekday(v));
+}
+
+function findFirstOpen(today: YMD, workdays: Set<number>): YMD | null {
+  for (let i = 0; i <= MONTHS_AHEAD; i++) {
+    const { y, m } = addMonths(today.y, today.m, i);
+    for (let d = 1; d <= daysIn(y, m); d++) if (isOpenDay({ y, m, d }, today, workdays)) return { y, m, d };
+  }
+  return null;
+}
+
 export default function BookingWidget(props: BookingProps) {
   const today = useMemo(() => todayIn(props.timezone), [props.timezone]);
   const workdays = useMemo(() => new Set(props.workdays.map(Number)), [props.workdays]);
-  const isOpen = (v: YMD) => cmp(v, today) > 0 && workdays.has(weekday(v));
-
-  const firstOpen = useMemo(() => {
-    for (let i = 0; i <= MONTHS_AHEAD; i++) {
-      const { y, m } = addMonths(today.y, today.m, i);
-      for (let d = 1; d <= daysIn(y, m); d++) if (isOpen({ y, m, d })) return { y, m, d };
-    }
-    return null;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [today, workdays]);
+  const isOpen = (v: YMD) => isOpenDay(v, today, workdays);
+  const firstOpen = useMemo(() => findFirstOpen(today, workdays), [today, workdays]);
 
   const [view, setView] = useState(() => (firstOpen ? { y: firstOpen.y, m: firstOpen.m } : { y: today.y, m: today.m }));
   const [day, setDay] = useState<YMD | null>(firstOpen);
@@ -109,13 +113,12 @@ export default function BookingWidget(props: BookingProps) {
               <Clock className="bk__icon" aria-hidden />
               Duration
             </span>
-            <span className="seg" role="radiogroup" aria-label="Duration">
+            <span className="seg">
               {props.durations.map((d) => (
                 <button
                   key={d}
                   type="button"
-                  role="radio"
-                  aria-checked={d === duration}
+                  aria-pressed={d === duration}
                   className="seg__opt"
                   data-active={d === duration}
                   onClick={() => setDuration(d)}
@@ -232,13 +235,12 @@ export default function BookingWidget(props: BookingProps) {
           </div>
           <span className="bk__gmt">{props.gmt}</span>
         </div>
-        <div className="bk__times" role="radiogroup" aria-label="Time">
+        <div className="bk__times">
           {props.times.map((t) => (
             <button
               key={t}
               type="button"
-              role="radio"
-              aria-checked={t === time}
+              aria-pressed={t === time}
               className="chip"
               data-width="full"
               data-state={t === time ? "selected" : "default"}

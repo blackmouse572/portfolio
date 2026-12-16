@@ -9,15 +9,16 @@ Personal site built from the Doop design ["Minimal Portfolio — Skeuo × HeroUI
 ## Run it
 
 ```bash
-npm install
-npm run dev        # http://localhost:4321, CMS at http://127.0.0.1:4321/keystatic
-npm run build      # static site in dist/
-npm run check      # type and content checks
+bun install
+bun run dev        # http://localhost:4321, CMS at http://127.0.0.1:4321/keystatic
+bun run build      # static site in dist/
+bun run check      # type and content checks
+bun run lint       # oxlint (config in .oxlintrc.json); bun run lint:fix to auto-fix
 ```
 
 ## Editing content
 
-Open `/keystatic` while `npm run dev` is running. Saving writes straight to the files below; commit them like code.
+Open `/keystatic` while `bun run dev` is running. Saving writes straight to the files below; commit them like code.
 
 | What | File | Notes |
 | --- | --- | --- |
@@ -67,4 +68,4 @@ src/
 
 ## Deploying
 
-`npm run build` produces a static site, so any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). Set `site` in `astro.config.mjs` to the final domain. Keystatic only runs in development; to edit from a hosted `/keystatic`, switch its storage to `github` mode and add a server adapter.
+`bun run build` produces a static site, so any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). Set `site` in `astro.config.mjs` to the final domain. Keystatic only runs in development; to edit from a hosted `/keystatic`, switch its storage to `github` mode and add a server adapter.

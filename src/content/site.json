@@ -15,6 +15,32 @@
     "availableLabel": "Open to projects",
     "workModes": "Remote · on site"
   },
+  "seo": {
+    "url": "https://blackmouse572.github.io",
+    "title": "Jaden Nguyen · AI agent and full-stack engineer in Vietnam",
+    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) is a full-stack and forward-deployed engineer in Vietnam. He builds AI agents, MCP servers and React and NestJS apps, shipping since 2020.",
+    "keywords": [
+      "Jaden Nguyen",
+      "Nguyễn Tuấn Ngọc",
+      "software engineer Vietnam",
+      "forward-deployed engineer",
+      "AI agent developer",
+      "AI engineer Vietnam",
+      "MCP server",
+      "full-stack developer",
+      "React",
+      "NestJS",
+      "AI sales agent",
+      "Zalo chatbot",
+      "kỹ sư phần mềm",
+      "lập trình viên full-stack",
+      "lập trình viên AI",
+      "phát triển AI agent",
+      "chatbot AI bán hàng",
+      "chatbot Zalo",
+      "thuê lập trình viên"
+    ]
+  },
   "hero": {
     "badge": "Full-stack · AI agents · Forward-deployed",
     "headline": "I build AI-native products",
@@ -22,7 +48,12 @@
     "intro": "I’m Jaden, a full-stack engineer shipping since 2020. I build AI agents, MCP servers and the React and NestJS apps around them, for teams in the US, Japan and Vietnam.",
     "nowText": "Building Ecbot, an open-source AI sales agent, and shipping a US visa platform with NestJS, React and n8n.",
     "nowDate": "2026-12-01",
-    "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
+    "llmProviders": [
+      "Claude",
+      "Gemini",
+      "OpenAI",
+      "DeepSeek"
+    ]
   },
   "process": {
     "title": "Four steps. Six weeks. No surprises.",
@@ -75,10 +106,28 @@
     "callTitle": "Intro call",
     "callBody": "Tell me what you’re building and where it hurts. A link or a few screenshots is plenty.",
     "meeting": "Google Meet",
-    "durations": [15, 30, 45],
+    "durations": [
+      15,
+      30,
+      45
+    ],
     "defaultDuration": 30,
-    "times": ["09:00", "09:30", "10:00", "10:30", "14:00", "15:30", "16:00"],
-    "workdays": ["1", "2", "3", "4", "5"],
+    "times": [
+      "09:00",
+      "09:30",
+      "10:00",
+      "10:30",
+      "14:00",
+      "15:30",
+      "16:00"
+    ],
+    "workdays": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     "closingTitle": "Not ready to book?",
     "closingMuted": "Write to me instead."
   },

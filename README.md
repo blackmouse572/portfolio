@@ -53,6 +53,25 @@ A project's cover is built from its `cover` fields: a background (`mesh`, `dithe
 - **Links are empty** in `site.json`: `email`, `linkedin`, `cv` and `calLink`. Each button stays hidden (or the booking card's Confirm stays disabled) until its link is set.
 - **Booking**: the card shows bookable weekdays and the time slots from `site.json`. Confirm opens your Cal.com page for the chosen day (`calLink`, e.g. `jaden/intro`), or an email draft when only `email` is set. It does not read live availability from Cal.
 
+## Search and AI discoverability
+
+The production domain is **one value**: `seo.url` in `src/content/site.json` (Keystatic: Site text → Search and AI). A `SITE_URL` env var overrides it for previews. Everything below is built from the content at build time:
+
+| Output | What it's for |
+| --- | --- |
+| `<head>` per page | Title, description, canonical, Open Graph, Twitter card, keywords, `rel="me"` profile links |
+| JSON-LD | `Person` (with `alternateName` Nguyễn Tuấn Ngọc, skills, award, community), `WebSite`, `ProfilePage` and an `ItemList` of work on `/`; `WebPage` + `BreadcrumbList` + `SoftwareSourceCode` (projects with a repo) or `CreativeWork` on each case study |
+| `/og/home.png`, `/og/work/<slug>.png` | 1200×630 social cards, drawn with Satori + sharp from the same text |
+| `/sitemap.xml` | Every page, `lastmod` from the last git commit of its content file, plus the OG image |
+| `/robots.txt` | Allows everyone, and names the AI search and assistant crawlers (OpenAI, Anthropic, Perplexity, Google-Extended, Apple, …) explicitly |
+| `/llms.txt`, `/llms-full.txt` | [llms.txt](https://llmstxt.org) map of the site, and the full text of every case study, for AI assistants |
+| `/work/<slug>.md` | Each case study as plain Markdown |
+| `public/_headers` | Long cache for hashed assets, correct types for the text files |
+
+Keywords (English and Vietnamese) live in `seo.keywords`. Case study keywords come from the project's tags and stack.
+
+**Cloudflare:** new zones can have *Block AI bots* or a *managed robots.txt* switched on, which overrides `robots.txt` for AI crawlers. To be cited by ChatGPT, Claude and Perplexity, leave AI crawlers allowed under Security → Bots / AI Crawl Control for the domain. After launch, add the domain to Google Search Console and Bing Webmaster Tools (Bing feeds ChatGPT search and Copilot) and submit `/sitemap.xml`.
+
 ## Structure
 
 ```
@@ -68,4 +87,4 @@ src/
 
 ## Deploying
 
-`bun run build` produces a static site, so any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). Set `site` in `astro.config.mjs` to the final domain. Keystatic only runs in development; to edit from a hosted `/keystatic`, switch its storage to `github` mode and add a server adapter.
+`bun run build` produces a static site, so any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). Set `seo.url` in `site.json` to the final domain (see above). Keystatic only runs in development; to edit from a hosted `/keystatic`, switch its storage to `github` mode and add a server adapter.

@@ -10,7 +10,7 @@ const OPEN_MS = 380;
 const CLOSE_MS = 280;
 const MARGIN = 32;
 
-const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function captionFor(img: HTMLImageElement) {
   const fig = img.closest("figure");
@@ -86,7 +86,7 @@ function open(img: HTMLImageElement) {
     const r = img.getBoundingClientRect();
     return `translate(${r.left - to.left}px, ${r.top - to.top}px) scale(${r.width / to.width}, ${r.height / to.height})`;
   };
-  const still = reduce();
+  const still = prefersReducedMotion();
   const capEl = overlay.querySelector<HTMLElement>(".zoom__cap");
   backdrop.animate({ opacity: [0, 1] }, { duration: still ? 150 : OPEN_MS, easing: "ease", fill: "both" });
   if (still) clone.animate({ opacity: [0, 1] }, { duration: 150, easing: "ease", fill: "both" });
@@ -146,3 +146,5 @@ document.querySelectorAll<HTMLImageElement>(SELECTOR).forEach((img) => {
     }
   });
 });
+
+export {};

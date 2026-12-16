@@ -3,7 +3,7 @@ import { experience, site } from "./content";
 import { experienceYears, firstYear, outcomesLabel, projectYears, type Project } from "./derive";
 import { absUrl, githubUrl, projectLine, projectPath } from "./seo";
 
-const { profile, seo, hero, process } = site;
+const { profile, seo, hero, services, process } = site;
 
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
@@ -46,6 +46,20 @@ export function llmsTxt(projects: Project[]): string {
     "",
     ...aboutLines(),
     "",
+    ...(services.items.length
+      ? [
+          "## Services",
+          "",
+          ...services.items.map((s) => {
+            const proof = s.projects
+              .map((slug) => projects.find((p) => p.id === slug))
+              .filter((p) => p !== undefined)
+              .map((p) => `[${p.data.title}](${absUrl(projectPath(p))})`);
+            return `- ${s.name}: ${oneLine(s.problem)} ${oneLine(s.body)}${proof.length ? ` Done in: ${proof.join(", ")}.` : ""}`;
+          }),
+          "",
+        ]
+      : []),
     "## Work",
     "",
     ...projects.map(projectLine),

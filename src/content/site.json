@@ -56,6 +56,75 @@
       "DeepSeek"
     ]
   },
+  "services": {
+    "title": "Problems I solve, and what I build for them.",
+    "description": "AI agents, workflow automation and web apps. Each service links to the projects where I did that work.",
+    "items": [
+      {
+        "name": "AI agents and chatbots",
+        "problem": "Customers message you at all hours, and your team can’t answer every chat.",
+        "body": "I build agents that reply on Messenger, Zalo, WhatsApp or Telegram, check stock, create orders and pass the chat to your staff when a person should take over. I also build MCP servers, so AI assistants can work with your own data.",
+        "includes": [
+          "An agent on the chat channels you already use",
+          "Tools that read your stock, orders or CRM",
+          "Handoff to staff, with evals and review"
+        ],
+        "icon": "face-robot",
+        "pattern": "mesh",
+        "projects": [
+          "ecbot",
+          "cue"
+        ]
+      },
+      {
+        "name": "Workflow automation",
+        "problem": "Your staff retype the same data between documents, spreadsheets and systems.",
+        "body": "I automate the repeat work: reading documents, cross-checking them and drafting the next step. Your staff approve the draft before anything goes out.",
+        "includes": [
+          "Document reading and cross-checks",
+          "An approval step for your staff",
+          "Pipelines from your POS, ERP or n8n"
+        ],
+        "icon": "gear-play",
+        "pattern": "grid",
+        "projects": [
+          "customs-desk",
+          "don-tuoi"
+        ]
+      },
+      {
+        "name": "Web apps and SaaS",
+        "problem": "Your process lives in spreadsheets, or you have an idea, and you need software people can rely on.",
+        "body": "I build the full stack in React and NestJS (or Go and .NET), ship it to your cloud with CI/CD and hand over code your team can run. I’ve shipped for teams in the US, Japan and Vietnam, the largest with 30 people.",
+        "includes": [
+          "Typed codebase with tests and CI/CD",
+          "Production deploy on your cloud",
+          "Docs and a handover"
+        ],
+        "icon": "code",
+        "pattern": "dither",
+        "projects": [
+          "ecbot"
+        ]
+      },
+      {
+        "name": "Product design to code",
+        "problem": "Your product works, but people find it hard to use.",
+        "body": "I design the screens and then build them myself, from the design system to shipped components, so the product matches the design.",
+        "includes": [
+          "Design system and screens",
+          "Components in React and Tailwind",
+          "Layouts for desktop and mobile"
+        ],
+        "icon": "brush",
+        "pattern": "ascii",
+        "projects": [
+          "dashbeam",
+          "customs-desk"
+        ]
+      }
+    ]
+  },
   "process": {
     "title": "From first call to production in six weeks.",
     "description": "",

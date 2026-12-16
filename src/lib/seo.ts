@@ -65,6 +65,20 @@ export function personSchema(projects: Project[], locale: Locale = "en"): Json {
     knowsAbout: knowsAbout(projects),
     ...(award.length ? { award } : {}),
     ...(memberOf.length ? { memberOf } : {}),
+    ...(local.services.items.length
+      ? {
+          makesOffer: local.services.items.map((s) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: `${s.problem} ${s.body}`,
+              serviceType: s.name,
+              provider: { "@id": PERSON_ID },
+            },
+          })),
+        }
+      : {}),
     hasOccupation: {
       "@type": "Occupation",
       name: profile.role,

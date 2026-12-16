@@ -45,6 +45,75 @@
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
+  "services": {
+    "title": "Bài toán bạn gặp, và cách mình giải.",
+    "description": "Từ AI agent, tự động hóa quy trình đến ứng dụng web. Mỗi dịch vụ đều dẫn tới dự án mình đã làm.",
+    "items": [
+      {
+        "name": "AI agent và chatbot",
+        "problem": "Khách nhắn tin cả ngày lẫn đêm, đội của bạn không trả lời kịp.",
+        "body": "Mình làm agent trả lời khách trên Messenger, Zalo, WhatsApp hay Telegram, tự kiểm tồn kho, tạo đơn và chuyển cho nhân viên khi cần người xử lý. Mình cũng làm MCP server để trợ lý AI làm việc được với dữ liệu của bạn.",
+        "includes": [
+          "Agent chạy trên các kênh chat bạn đang dùng",
+          "Công cụ đọc tồn kho, đơn hàng hay CRM",
+          "Chuyển cho nhân viên, có eval và người duyệt"
+        ],
+        "icon": "face-robot",
+        "pattern": "mesh",
+        "projects": [
+          "ecbot",
+          "cue"
+        ]
+      },
+      {
+        "name": "Tự động hóa quy trình",
+        "problem": "Nhân viên nhập đi nhập lại cùng một dữ liệu giữa chứng từ, file Excel và phần mềm.",
+        "body": "Mình tự động hóa phần việc lặp lại: đọc chứng từ, đối chiếu và soạn sẵn bước tiếp theo. Nhân viên của bạn duyệt bản nháp trước khi gửi đi.",
+        "includes": [
+          "Đọc và đối chiếu chứng từ",
+          "Bước duyệt cho nhân viên",
+          "Nối dữ liệu từ POS, ERP hoặc n8n"
+        ],
+        "icon": "gear-play",
+        "pattern": "grid",
+        "projects": [
+          "customs-desk",
+          "don-tuoi"
+        ]
+      },
+      {
+        "name": "Ứng dụng web và SaaS",
+        "problem": "Quy trình đang nằm trong file Excel, hoặc bạn có ý tưởng, và cần phần mềm chạy ổn định.",
+        "body": "Mình làm full-stack với React và NestJS (hoặc Go, .NET), đưa lên cloud của bạn với CI/CD và bàn giao code để đội bạn tự vận hành. Mình từng làm cho các đội ở Mỹ, Nhật và Việt Nam, đội lớn nhất có 30 người.",
+        "includes": [
+          "Codebase có type, test và CI/CD",
+          "Triển khai production trên cloud của bạn",
+          "Tài liệu và bàn giao"
+        ],
+        "icon": "code",
+        "pattern": "dither",
+        "projects": [
+          "ecbot"
+        ]
+      },
+      {
+        "name": "Từ thiết kế đến code",
+        "problem": "Sản phẩm chạy được, nhưng người dùng thấy khó dùng.",
+        "body": "Mình thiết kế màn hình rồi tự code luôn, từ design system đến component chạy thật, nên sản phẩm khớp với bản thiết kế.",
+        "includes": [
+          "Design system và màn hình",
+          "Component bằng React và Tailwind",
+          "Giao diện cho desktop và mobile"
+        ],
+        "icon": "brush",
+        "pattern": "ascii",
+        "projects": [
+          "dashbeam",
+          "customs-desk"
+        ]
+      }
+    ]
+  },
   "process": {
     "title": "Không chỉ viết code. Mình đồng hành từ bài toán đến sản phẩm.",
     "description": "",

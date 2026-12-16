@@ -9,7 +9,7 @@ import { getProjects, pad2 } from "../lib/derive";
 import { localeFromPath, localeMeta, localePath, otherLocale, stripLocale, ui } from "../i18n";
 
 interface Props {
-  active?: "works" | "how" | "experience";
+  active?: "services" | "works" | "how" | "experience";
 }
 const { active } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
@@ -19,6 +19,7 @@ const altHref = localePath(alt, stripLocale(Astro.url.pathname));
 const count = (await getProjects()).length;
 const { profile } = getSite(locale);
 const links = [
+  ...(getSite(locale).services.items.length ? [{ key: "services", label: t.services, href: localePath(locale, "/#services") }] : []),
   { key: "how", label: t.how, href: localePath(locale, "/#how") },
   { key: "works", label: t.works, href: localePath(locale, "/#works"), count: pad2(count) },
   { key: "experience", label: t.experience, href: localePath(locale, "/#experience") },

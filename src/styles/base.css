@@ -74,6 +74,7 @@ section[id],h2[id]{scroll-margin-top:96px}
 
 /* ---------- Sections ---------- */
 .section-head{padding:112px 0 var(--spacing-12)}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-4)}
 .steps > *{height:476px}
 .ways{margin-top:var(--spacing-4)}

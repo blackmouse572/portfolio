@@ -254,6 +254,62 @@ const siteFields = {
     },
     { label: "Landing" },
   ),
+  services: fields.object(
+    {
+      title: fields.text({ label: "Title" }),
+      description: fields.text({ label: "Description", multiline: true }),
+      items: fields.array(
+        fields.object({
+          name: fields.text({ label: "Service", description: "e.g. AI agents and chatbots" }),
+          problem: fields.text({
+            label: "Problem it solves",
+            multiline: true,
+            description: "One sentence in the client’s words. Shown first, above the description.",
+          }),
+          body: fields.text({ label: "What you do", multiline: true }),
+          includes: fields.array(fields.text({ label: "Item" }), {
+            label: "What you get",
+            description: "Two or three short items.",
+            itemLabel: (p) => p.value,
+            validation: { length: { max: 4 } },
+          }),
+          icon: fields.select({
+            label: "Icon",
+            description: "The English value is used on both languages.",
+            options: [
+              { label: "Robot", value: "face-robot" },
+              { label: "Gear", value: "gear-play" },
+              { label: "Code", value: "code" },
+              { label: "Brush", value: "brush" },
+              { label: "Chat", value: "comments" },
+              { label: "Nodes", value: "nodes-right" },
+              { label: "Globe", value: "globe" },
+            ],
+            defaultValue: "code",
+          }),
+          pattern: fields.select({
+            label: "Background",
+            description: "The English value is used on both languages.",
+            options: [
+              { label: "Mesh", value: "mesh" },
+              { label: "Dither", value: "dither" },
+              { label: "ASCII", value: "ascii" },
+              { label: "Grid", value: "grid" },
+            ],
+            defaultValue: "mesh",
+          }),
+          projects: fields.array(fields.relationship({ label: "Project", collection: "projects" }), {
+            label: "Proof: projects",
+            description: "Case studies that show this service. The English list is used on both languages.",
+            itemLabel: (p) => p.value ?? "",
+            validation: { length: { max: 3 } },
+          }),
+        }),
+        { label: "Services", itemLabel: (p) => p.fields.name.value },
+      ),
+    },
+    { label: "Services" },
+  ),
   process: fields.object(
     {
       title: fields.text({ label: "Title" }),

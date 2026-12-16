@@ -1,0 +1,65 @@
+---
+import NestedCard from "./NestedCard.astro";
+import Stage from "./Stage.astro";
+import Icon from "./Icon.astro";
+import CheckItem from "./CheckItem.astro";
+import { projectYears, type Project } from "../lib/derive";
+import { projectPath } from "../lib/seo";
+import { localeFromPath, ui } from "../i18n";
+
+interface Props {
+  index: string;
+  name: string;
+  problem: string;
+  body: string;
+  includes: string[];
+  icon: string;
+  pattern: "mesh" | "dither" | "ascii" | "grid";
+  projects: Project[];
+}
+const { index, name, problem, body, includes, icon, pattern, projects } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].home;
+---
+
+<article class="svc">
+  <div class="svc__visual">
+    <Stage pattern={pattern}>
+      {
+        projects.length > 0 && (
+          <div class="svc__proof">
+            <NestedCard elevation="floating">
+              <div class="svc__proof-head mono-label">
+                <span>{t.provenIn}</span>
+                <span class="mini__accent">{String(projects.length).padStart(2, "0")}</span>
+              </div>
+              {projects.map((p) => (
+                <a class="srow svc__row" href={projectPath(p, locale)} aria-label={t.openCase(p.data.title)}>
+                  <span class="srow__glyph"><Icon name="arrow-up-right" class="srow__icon" /></span>
+                  <span class="srow__text">{p.data.title}</span>
+                  <span class="srow__meta">{projectYears(p.data, locale)}</span>
+                </a>
+              ))}
+            </NestedCard>
+          </div>
+        )
+      }
+    </Stage>
+  </div>
+  <div class="svc__body">
+    <div class="step__meta">
+      <span class="step__no">{index}</span>
+      <Icon name={icon} class="step__icon" />
+    </div>
+    <h3 class="svc__title">{name}</h3>
+    <p class="svc__problem">{problem}</p>
+    <p class="svc__text">{body}</p>
+    {
+      includes.length > 0 && (
+        <div class="svc__list">
+          {includes.map((item) => <CheckItem>{item}</CheckItem>)}
+        </div>
+      )
+    }
+  </div>
+</article>

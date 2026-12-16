@@ -1,0 +1,30 @@
+---
+name: portfolio-work-entry
+description: Write or update a project (work) entry for Jaden's portfolio: card copy plus case-study content file for the Astro + Keystatic site.
+---
+# Writing a portfolio work entry
+
+1. Gather facts, and never invent them.
+   - Title, plus a 3-part tagline
+   - Client or audience (no names if confidential)
+   - What was built
+   - Role
+   - Stack
+   - Start year (and end year, or `ongoing`), stored as numbers
+   - Results, each with a kind: `real`, `target` or `modelled`
+   - Links: repo, PRs, live site, Doop frames
+
+   Ask Jaden for anything that's missing.
+2. Card copy:
+   - `summary` under 40 words, leading with the outcome.
+   - 2–4 separate `tags` (the schema allows at most 4).
+   - `cover.layout`: `screen`, `screen-phone`, `screen-stats`, or `agent-chat` (chat scene, as on Ecbot).
+3. Case-study body:
+   - Sections under `##` headings: Context, Problem, What I built, How it works, Outcome, What I'd do next. The "On this page" list is built from these headings, so keep them short.
+   - Figures as `![alt](src "caption")`; the caption makes it a numbered figure. Put images in `public/images/projects/<slug>/` and link them as `/images/projects/<slug>/<file>`.
+   - Under 600 words, first person, no hype words.
+4. Content file: create or edit `src/content/projects/<slug>.md`. The fields are defined in `keystatic.config.ts` (CMS) and `src/content.config.ts` (zod schema); keep the two in sync if you add a field. Use an existing entry such as `ecbot.md` as the model. Never hand-type years, counts or ordinals in copy: they are derived in `src/lib/derive.ts`. If a modelled result needs context, put it in `outcomesNote`.
+5. Check:
+   - Run `bun run build`, `bun run check` and `bun run lint`.
+   - Look at the Works section (`/#works`) and the case-study page (`/work/<slug>`) with `bun run dev`.
+   - Never show a target or modelled number as a real result.

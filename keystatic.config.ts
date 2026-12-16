@@ -191,7 +191,13 @@ const siteFields = {
     {
       name: fields.text({ label: "Name" }),
       nativeName: fields.text({ label: "Native name" }),
-      initials: fields.text({ label: "Monogram initials" }),
+      initials: fields.text({ label: "Monogram initials", description: "Shown when there is no photo." }),
+      avatar: fields.image({
+        label: "Photo",
+        description: "A square head-and-shoulders photo, at least 512 px. Replaces the monogram in the nav, cards, booking card and CV. The English value is used on both languages.",
+        directory: "src/assets/profile",
+        publicPath: "/src/assets/profile/",
+      }),
       role: fields.text({ label: "Role" }),
       location: fields.text({ label: "Location" }),
       timezone: fields.text({ label: "Time zone (IANA)", defaultValue: "Asia/Ho_Chi_Minh" }),

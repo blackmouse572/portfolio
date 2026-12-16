@@ -56,7 +56,7 @@ export function personSchema(projects: Project[], locale: Locale = "en"): Json {
     jobTitle: local.profile.role,
     description: local.seo.description,
     url: `${SITE_URL}/`,
-    image: absUrl(ogImagePath("home")),
+    image: absUrl(profile.avatar ? "/avatar.jpg" : ogImagePath("home")),
     ...(sameAs.length ? { sameAs } : {}),
     ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
     homeLocation: { "@type": "Country", name: profile.location || "Vietnam" },

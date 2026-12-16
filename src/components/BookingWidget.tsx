@@ -12,6 +12,8 @@ export interface BookingProps {
   name: string;
   role: string;
   initials: string;
+  /** Optimized photo URL; the initials show when it's missing. */
+  avatar?: string;
   callTitle: string;
   callBody: string;
   meeting: string;
@@ -188,9 +190,15 @@ export default function BookingWidget(props: BookingProps) {
     <div className="bk">
       <div className="bk__host">
         <div className="bk__who">
-          <span className="mono" data-size="md" aria-hidden="true">
-            <span className="mono__t">{props.initials}</span>
-          </span>
+          {props.avatar ? (
+            <span className="mono mono--photo" data-size="md" aria-hidden="true">
+              <img className="mono__img" src={props.avatar} alt="" width={36} height={36} loading="lazy" decoding="async" />
+            </span>
+          ) : (
+            <span className="mono" data-size="md" aria-hidden="true">
+              <span className="mono__t">{props.initials}</span>
+            </span>
+          )}
           <div>
             <div className="bk__name">{props.name}</div>
             <div className="bk__role">{props.role}</div>

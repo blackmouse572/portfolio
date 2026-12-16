@@ -69,7 +69,9 @@ const firstStepDate = (() => {
         </h1>
       </div>
       <div>
-        <p class="hero__intro" data-reveal style="--reveal-delay:120ms">{hero.intro}</p>
+        <div data-reveal style="--reveal-delay:120ms">
+          {hero.intro.split(/\n\s*\n/).map((para) => <p class="hero__intro">{para}</p>)}
+        </div>
         <div class="hero__actions" data-reveal style="--reveal-delay:200ms">
           <Button href="#start" size="lg">{t.bookIntro(booking.defaultDuration)}</Button>
           <Button href="#works" size="lg" variant="secondary" icon="arrow-down" iconPosition="end">{t.seeWork}</Button>

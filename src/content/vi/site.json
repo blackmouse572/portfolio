@@ -3,7 +3,7 @@
     "name": "Jaden Nguyen",
     "nativeName": "Nguyễn Tuấn Ngọc",
     "initials": "jn",
-    "role": "Kỹ sư phần mềm",
+    "role": "Kỹ sư xây phần mềm cho doanh nghiệp",
     "location": "Việt Nam",
     "timezone": "Asia/Ho_Chi_Minh",
     "github": "blackmouse572",
@@ -17,8 +17,8 @@
   },
   "seo": {
     "url": "https://blackmouse572.github.io",
-    "title": "Jaden Nguyen · Kỹ sư AI agent và full-stack tại Việt Nam",
-    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack và forward-deployed tại Việt Nam. Anh xây AI agent, MCP server và ứng dụng React, NestJS từ năm 2020.",
+    "title": "Jaden Nguyen · Xây AI agent và phần mềm cho doanh nghiệp",
+    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack ở Việt Nam. Anh xây AI agent, tự động hóa quy trình và ứng dụng web cho doanh nghiệp, từ bản đầu tiên đến khi vận hành thực tế, từ năm 2020.",
     "keywords": [
       "Nguyễn Tuấn Ngọc",
       "Jaden Nguyen",
@@ -37,46 +37,46 @@
     ]
   },
   "hero": {
-    "badge": "Full-stack · AI agent · Forward-deployed",
-    "headline": "Tôi xây sản phẩm AI-native",
-    "headlineMuted": "và đưa chúng vào vận hành thật.",
-    "intro": "Tôi là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Tôi xây AI agent, MCP server cùng các ứng dụng React và NestJS bao quanh chúng, cho các đội ở Mỹ, Nhật và Việt Nam.",
-    "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ với NestJS, React và n8n.",
+    "badge": "AI agent · Tự động hóa quy trình · Ứng dụng web",
+    "headline": "Mình xây phần mềm",
+    "headlineMuted": "giải quyết bài toán thực tế của doanh nghiệp.",
+    "intro": "Mình là Jaden, kỹ sư full-stack chuyên xây dựng sản phẩm AI và hệ thống phần mềm từ đầu đến khi vận hành thực tế.\n\nTừ AI agent, tự động hóa quy trình đến ứng dụng web, mình giúp đội ngũ biến những công việc phức tạp thành phần mềm dễ sử dụng và đáng tin cậy.",
+    "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ.",
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
   "process": {
-    "title": "Bốn bước. Sáu tuần. Không bất ngờ.",
-    "description": "Một gói việc có phạm vi rõ ràng, với một kỹ sư làm ngay trong đội của bạn. Tuần này làm gì, tuần sau ra mắt gì, bạn luôn nắm được.",
+    "title": "Không chỉ viết code. Mình đồng hành từ bài toán đến sản phẩm.",
+    "description": "",
     "steps": [
       {
         "title": "Tìm hiểu",
         "when": "Tuần 0",
         "body": "Một cuộc gọi 30 phút để hiểu vấn đề, những người đang gặp nó và hạn chót bạn đang chạy theo.",
-        "output": "Bản mô tả yêu cầu và báo giá"
+        "output": "Phạm vi và báo giá"
       },
       {
         "title": "Định hình",
         "when": "Tuần 1",
-        "body": "Cùng vẽ ra dữ liệu, các tích hợp và những bước dùng AI, cắt phạm vi cho bản v1 và thống nhất thế nào là ‘xong’.",
-        "output": "Kiến trúc và phạm vi v1"
+        "body": "Hai bên cùng vẽ ra dữ liệu, các tích hợp và những bước dùng AI, cắt phạm vi cho bản v1 và thống nhất thế nào là ‘xong’.",
+        "output": "Thiết kế giải pháp và kế hoạch"
       },
       {
         "title": "Xây dựng",
         "when": "Tuần 2–4",
-        "body": "Làm full-stack với React và NestJS (hoặc Go), có bản preview và buổi demo mỗi tuần.",
-        "output": "Phần mềm chạy được mỗi tuần"
+        "body": "Mình làm full-stack với React và NestJS (hoặc Go), tuần nào cũng có bản preview và buổi demo.",
+        "output": "Bản demo chạy được hằng tuần"
       },
       {
         "title": "Triển khai",
         "when": "Tuần 5–6",
-        "body": "Tôi đưa lên cloud của bạn với CI/CD, theo sát người dùng thật và bàn giao tài liệu để đội bạn tự vận hành.",
-        "output": "Chạy production và bàn giao"
+        "body": "Mình đưa lên cloud của bạn với CI/CD, theo sát người dùng thật và bàn giao tài liệu để đội bạn tự vận hành.",
+        "output": "Sản phẩm production và tài liệu bàn giao"
       }
     ],
     "waysEyebrow": "Hai cách hợp tác",
     "waysTitle": "Một dự án sáu tuần, hoặc làm cùng đội của bạn.",
-    "waysBody": "Xây sản phẩm theo phạm vi cố định, hoặc làm forward-deployed engineer ngay trong đội, tại chỗ hay remote.",
+    "waysBody": "Làm trọn một sản phẩm theo phạm vi cố định, hoặc vào làm cùng đội của bạn, tại chỗ hay từ xa.",
     "included": [
       "Demo hằng tuần và video Loom hướng dẫn",
       "Codebase có type, test và CI/CD",
@@ -87,25 +87,25 @@
     ]
   },
   "works": {
-    "title": "Những thứ tôi đã thiết kế và xây dựng.",
-    "description": "Một AI agent mã nguồn mở do tôi sáng lập, hai agent forward-deployed cho logistics và bán lẻ, một ứng dụng chia sẻ file tôi thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
+    "title": "Những sản phẩm mình đã thiết kế và làm ra.",
+    "description": "Một AI agent mã nguồn mở do mình sáng lập, hai agent mình làm cùng đội khách hàng cho logistics và bán lẻ, một ứng dụng chia sẻ file mình thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
   },
   "booking": {
-    "title": "Chọn giờ. Mang vấn đề tới.",
-    "description": "Một cuộc gọi 30 phút, không cần chuẩn bị gì. Bạn sẽ có phạm vi sơ bộ và mốc thời gian ngay trong buổi, kèm báo giá bằng văn bản ngay sau đó.",
+    "title": "Chọn giờ rồi kể mình nghe bài toán.",
+    "description": "Bạn chưa cần chuẩn bị tài liệu hay mô tả kỹ thuật. Chỉ cần kể mình nghe vấn đề bạn đang gặp. Mình sẽ cùng bạn xác định hướng giải quyết và xem liệu mình có thể giúp được không.",
     "callTitle": "Cuộc gọi trao đổi",
-    "callBody": "Kể tôi nghe bạn đang làm gì và đang vướng ở đâu. Một đường link hay vài ảnh chụp màn hình là đủ.",
+    "callBody": "Bạn đang làm gì, đang vướng ở đâu? Gửi một đường link hay vài ảnh chụp màn hình là đủ.",
     "meeting": "Google Meet",
-    "durations": [15, 30, 45],
+    "durations": [30],
     "defaultDuration": 30,
     "times": ["09:00", "09:30", "10:00", "10:30", "14:00", "15:30", "16:00"],
     "workdays": ["1", "2", "3", "4", "5"],
     "closingTitle": "Chưa sẵn sàng đặt lịch?",
-    "closingMuted": "Cứ nhắn cho tôi."
+    "closingMuted": "Cứ nhắn cho mình."
   },
   "caseStudy": {
     "ctaTitle": "Bạn đang gặp bài toán tương tự?",
-    "ctaBody": "Gửi tôi vài dòng mô tả. Tôi sẽ trả lời bằng kế hoạch, mốc thời gian và báo giá, trước khi bạn phải cam kết điều gì."
+    "ctaBody": "Gửi mình vài dòng mô tả. Mình gửi lại kế hoạch, mốc thời gian và báo giá khi bạn chưa phải cam kết gì."
   },
   "cv": {
     "summary": "",

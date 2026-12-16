@@ -90,7 +90,7 @@ Each person gets one customer profile, with their Messenger, Zalo or Telegram id
 
 The stack is a NestJS API, a React operator app and a Python agent runtime on FastAPI and LangChain. Knowledge lives in Postgres with pgvector, next to everything else.
 
-**Skills.** Shops write playbooks as steps, such as "handle a late order: ask for the order code, check it, apologise, hand off". The agent sees only each skill’s name until a conversation needs it, which keeps the prompt short.
+**Skills.** Shops write playbooks as steps, such as "handle a late order: ask for the order code, check it, apologise, hand off". The agent sees only each skill’s name until a conversation needs it, so the prompt stays short.
 
 ![A skill’s steps: ask for the order code, tell the status, hand off if it’s late](/images/projects/ecbot/skill-steps.webp "Skills are steps the agent loads on demand.")
 

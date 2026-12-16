@@ -212,6 +212,9 @@ export default function BookingWidget(props: BookingProps) {
               <Clock className="bk__icon" aria-hidden />
               {t.duration}
             </span>
+            {props.durations.length < 2 ? (
+              <span>{t.minutes(duration)}</span>
+            ) : (
             <span className="seg">
               {props.durations.map((d) => (
                 <button
@@ -226,6 +229,7 @@ export default function BookingWidget(props: BookingProps) {
                 </button>
               ))}
             </span>
+            )}
           </div>
           <span className="bk__row">
             <Video className="bk__icon" aria-hidden />

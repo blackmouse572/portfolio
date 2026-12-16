@@ -52,7 +52,7 @@ A convenience chain with 85 stores across Ho Chi Minh City and Bình Dương, wh
 
 An agent that proposes tomorrow’s fresh order for each store and each item, using sales, weather, paydays and promotions. Store managers approve it on their phones before cut-off.
 
-Around it: an 18:00 markdown assistant, a pilot dashboard, and orchestrated workflows with guardrails and a human step in the loop.
+Around it I built an 18:00 markdown (discount) assistant, a pilot dashboard, and workflows with guardrails and a human approval step.
 
 ## My role
 

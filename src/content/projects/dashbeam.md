@@ -40,7 +40,7 @@ cover:
 
 DashBeam is a free, open-source file transfer app. It sends files and folders peer to peer, straight from one device to another, with no cloud upload, no account and end-to-end encryption. It runs on Windows, macOS, Linux and Android, plus a CLI and a web app, and has over 10,000 stars on [GitHub](https://github.com/tonyantony300/dashbeam). People find it when they want to send large files without the cloud, or a private way to share files across their own devices.
 
-I'm a contributor, not the maintainer. I took on the UI/UX redesign of its three main screens: Send, Receive and Settings.
+I’m a contributor, not the maintainer. I took on the UI/UX redesign of its three main screens: Send, Receive and Settings.
 
 ## Problem
 
@@ -72,7 +72,7 @@ On screens 640px and wider the app uses a 60px rail. On phones it switches to a 
 
 ![Mobile Send with device groups, and mobile Receive with the Accept menu open](/images/projects/dashbeam/mobile-send-receive.webp "Mobile Send and Receive, designed alongside desktop (sample data).")
 
-Dark mode is the same tokens with a second theme, never a separate set of colours.
+Dark mode is a second theme on the same tokens, with no separate set of colours.
 
 ![The Receive inbox in dark mode](/images/projects/dashbeam/receive-dark.webp "The same screen in the dark theme.")
 

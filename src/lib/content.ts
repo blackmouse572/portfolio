@@ -22,6 +22,12 @@ const siteSchema = z.object({
     availableLabel: text,
     workModes: text,
   }),
+  seo: z.object({
+    url: z.url(),
+    title: z.string(),
+    description: z.string(),
+    keywords: z.array(z.string()).default([]),
+  }),
   hero: z.object({
     badge: text,
     headline: z.string(),

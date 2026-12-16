@@ -233,6 +233,27 @@ export default config({
           },
           { label: "Profile" },
         ),
+        seo: fields.object(
+          {
+            url: fields.url({
+              label: "Site URL",
+              description: "The production domain, e.g. https://example.com. Used for canonical links, the sitemap, social cards and structured data.",
+              validation: { isRequired: true },
+            }),
+            title: fields.text({ label: "Home page title", description: "Shown in Google and browser tabs. Keep it under about 60 characters." }),
+            description: fields.text({
+              label: "Home page description",
+              multiline: true,
+              description: "Shown under the title in search results and link previews. About 150 to 160 characters.",
+            }),
+            keywords: fields.array(fields.text({ label: "Keyword" }), {
+              label: "Keywords",
+              description: "Search terms in English and Vietnamese. Used in meta tags, structured data and llms.txt.",
+              itemLabel: (p) => p.value,
+            }),
+          },
+          { label: "Search and AI" },
+        ),
         hero: fields.object(
           {
             badge: fields.text({ label: "Badge" }),

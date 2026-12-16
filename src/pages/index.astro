@@ -18,6 +18,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import BookingWidget from "../components/BookingWidget.tsx";
 import { site } from "../lib/content";
 import { getProjects, landingMetrics, monthYear, gmtLabel, CURRENT_YEAR } from "../lib/derive";
+import { homeGraph } from "../lib/seo";
 
 const { profile, hero, process, works, booking } = site;
 const projects = await getProjects();
@@ -34,7 +35,7 @@ const firstStepDate = (() => {
 })();
 ---
 
-<Base>
+<Base type="profile" jsonLd={homeGraph(projects)} imageAlt={`${profile.name}, ${profile.role}`}>
   <Nav />
 
   <main>
@@ -49,6 +50,7 @@ const firstStepDate = (() => {
           </span>
         </div>
         <h1 class="hero__title" id="hero-title">
+          <span class="sr-only">{profile.name}, {profile.role.toLowerCase()} in {profile.location}: </span>
           {hero.headline}
           {hero.headlineMuted && (
             <>

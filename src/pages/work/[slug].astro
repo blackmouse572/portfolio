@@ -15,22 +15,24 @@ import WorkCard from "../../components/WorkCard.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { site } from "../../lib/content";
 import { getProjects, projectYears, outcomesLabel, gmtLabel, pad2, type Project } from "../../lib/derive";
+import { keywordsFor, ogImagePath, projectGraph } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
   return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: { project, index: i, total: projects.length, next: projects[(i + 1) % projects.length] },
+    props: { project, projects, index: i, total: projects.length, next: projects[(i + 1) % projects.length] },
   }));
 }
 
 interface Props {
   project: Project;
+  projects: Project[];
   index: number;
   total: number;
   next: Project;
 }
-const { project, index, total, next } = Astro.props;
+const { project, projects, index, total, next } = Astro.props;
 const p = project.data;
 const { Content, headings } = await render(project);
 const sections = headings.filter((h) => h.depth === 2);
@@ -48,7 +50,15 @@ const links = [
 const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
 ---
 
-<Base title={p.title} description={p.summary}>
+<Base
+  title={`${p.title} case study`}
+  description={p.summary}
+  type="article"
+  image={ogImagePath(`work/${project.id}`)}
+  imageAlt={`${p.title}, a case study by ${profile.name}`}
+  keywords={keywordsFor(project)}
+  jsonLd={projectGraph(project, projects)}
+>
   <Nav active="works" />
   <main>
     <section class="container cs-top">

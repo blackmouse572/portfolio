@@ -61,7 +61,7 @@ A project's cover is built from its `cover` fields: a background (`mesh`, `dithe
 ## To do before launch
 
 - **Images still load from the Doop canvas** (`https://doop.design/a/…`). Download them into `public/images/projects/` and change the paths. The CMS shows remote images as plain text in the editor; local paths show as images.
-- **Links are empty** in `site.json`: `email`, `linkedin` and `calLink`. Each button stays hidden (or the booking card's Confirm stays disabled) until its link is set.
+- **Contact links** live in `site.json` → profile: `email`, `linkedin`, `x`, `github`, `calLink`. An empty one hides its button.
 - **CV**: `/cv.pdf` is generated at build time (`src/lib/cv-pdf.tsx`, @react-pdf/renderer) from the profile, projects, experience and the `cv` block in `site.json` (summary, skill groups, education). Set `profile.cv` to a file in `public/` only to use your own PDF instead.
 - **Booking**: the card shows bookable weekdays and the time slots from `site.json`. Confirm opens your Cal.com event (`calLink`, e.g. `jaden/intro` or the full URL) in a Cal pop-up on the chosen day and duration, styled with the site's colors. The chosen time is passed as `slot`, so Cal opens straight on its booking form; keep your Cal working hours in line with `booking.times` so those slots are really free. Without a Cal link it opens an email draft when `email` is set. For the duration buttons to carry over, turn on multiple durations (15/30/45) on the Cal event.
 

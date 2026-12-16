@@ -8,8 +8,9 @@
     "location": "Vietnam",
     "timezone": "Asia/Ho_Chi_Minh",
     "github": "blackmouse572",
-    "email": "",
-    "linkedin": null,
+    "email": "ngocnt.job@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/ngocnt0507/",
+    "x": "https://x.com/ngocvlqt1995",
     "cv": "",
     "calLink": "jaden-nguyen/30min",
     "available": true,
@@ -107,7 +108,9 @@
     "callTitle": "Intro call",
     "callBody": "Tell me what you’re building and where it hurts. A link or a few screenshots is plenty.",
     "meeting": "Google Meet",
-    "durations": [30],
+    "durations": [
+      30
+    ],
     "defaultDuration": 30,
     "times": [
       "09:00",

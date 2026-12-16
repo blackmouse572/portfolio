@@ -14,6 +14,7 @@ export function aboutLines(): string[] {
   const links = [
     githubUrl && `- GitHub: ${githubUrl}`,
     profile.linkedin && `- LinkedIn: ${profile.linkedin}`,
+    profile.x && `- X: ${profile.x}`,
     profile.email && `- Email: ${profile.email}`,
   ].filter(Boolean) as string[];
   return [

@@ -16,7 +16,7 @@ import WorkCard from "../components/WorkCard.astro";
 import ExperienceList from "../components/ExperienceList.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import BookingWidget from "../components/BookingWidget.tsx";
-import { site } from "../lib/content";
+import { site, cvHref } from "../lib/content";
 import { getProjects, landingMetrics, monthYear, gmtLabel, CURRENT_YEAR } from "../lib/derive";
 import { homeGraph } from "../lib/seo";
 
@@ -218,7 +218,7 @@ const firstStepDate = (() => {
               <p class="ways__body">{process.waysBody}</p>
             </div>
             <div class="ways__actions">
-              {profile.cv && <Button href={profile.cv} download variant="ghost" icon="file-arrow-down">Download my CV</Button>}
+              <Button href={cvHref} download variant="ghost" icon="file-arrow-down">Download my CV</Button>
               <Button href="#start" size="lg">Book an intro call</Button>
             </div>
           </div>

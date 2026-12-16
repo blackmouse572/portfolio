@@ -225,8 +225,14 @@ export default config({
             github: fields.text({ label: "GitHub username" }),
             email: fields.text({ label: "Email", description: "Empty hides the Copy email button." }),
             linkedin: fields.url({ label: "LinkedIn URL" }),
-            cv: fields.text({ label: "CV file", description: "e.g. /cv.pdf in public/. Empty hides Download CV." }),
-            calLink: fields.text({ label: "Cal.com link", description: "e.g. jaden/intro. Empty keeps the booking widget from linking out." }),
+            cv: fields.text({
+              label: "CV file (override)",
+              description: "Leave empty to use the CV generated at build time from this content (/cv.pdf). Set a path like /files/cv.pdf in public/ to use your own file instead.",
+            }),
+            calLink: fields.text({
+              label: "Cal.com event link",
+              description: "Your Cal.com event, e.g. jaden/intro (or the full https://cal.com/jaden/intro). Picking a slot opens this event's booking pop-up. Empty falls back to an email draft.",
+            }),
             available: fields.checkbox({ label: "Open to projects", defaultValue: true }),
             availableLabel: fields.text({ label: "Availability label", defaultValue: "Open to projects" }),
             workModes: fields.text({ label: "Work modes", defaultValue: "Remote · on site" }),
@@ -330,6 +336,32 @@ export default config({
             ctaBody: fields.text({ label: "Closing card body", multiline: true }),
           },
           { label: "Case study page" },
+        ),
+        cv: fields.object(
+          {
+            summary: fields.text({
+              label: "CV summary",
+              multiline: true,
+              description: "The paragraph under your name on the PDF CV. Empty uses the hero intro.",
+            }),
+            skills: fields.array(
+              fields.object({
+                label: fields.text({ label: "Group", description: "e.g. Back end" }),
+                items: fields.array(fields.text({ label: "Skill" }), { label: "Skills", itemLabel: (p) => p.value }),
+              }),
+              { label: "Skill groups", itemLabel: (p) => p.fields.label.value },
+            ),
+            education: fields.array(
+              fields.object({
+                school: fields.text({ label: "School" }),
+                degree: fields.text({ label: "Degree or course" }),
+                start: fields.text({ label: "Start (YYYY)" }),
+                end: fields.text({ label: "End (YYYY)" }),
+              }),
+              { label: "Education", itemLabel: (p) => p.fields.school.value },
+            ),
+          },
+          { label: "CV (PDF)", description: "The CV at /cv.pdf is generated from your profile, projects and experience, plus these fields." },
         ),
       },
     }),

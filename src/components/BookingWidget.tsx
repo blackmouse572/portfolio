@@ -61,6 +61,19 @@ function calUi() {
   return { theme, cssVarsPerTheme: { light: clean, dark: clean } } as const;
 }
 
+/** "2026-12-17T02:00:00.000Z" for 09:00 on that day in `tz` (the host's time zone). */
+function zonedToUtcIso(v: YMD, hhmm: string, tz: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  const guess = Date.UTC(v.y, v.m - 1, v.d, h, m);
+  const p = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+  })
+    .formatToParts(new Date(guess))
+    .reduce<Record<string, string>>((acc, x) => ((acc[x.type] = x.value), acc), {});
+  const asZoned = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return new Date(guess - (asZoned - guess)).toISOString();
+}
+
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS_AHEAD = 2;
 
@@ -125,8 +138,15 @@ export default function BookingWidget(props: BookingProps) {
     void getCalApi({ namespace: CAL_NS }).then((cal) => cal("preload", { calLink }));
   }, [calLink]);
 
+  // `slot` takes the visitor straight to Cal's name-and-email form for that time.
   const calConfig = day
-    ? { date: iso(day), month: `${day.y}-${pad(day.m)}`, duration: String(duration), layout: "month_view" as const }
+    ? {
+        date: iso(day),
+        month: `${day.y}-${pad(day.m)}`,
+        duration: String(duration),
+        layout: "month_view" as const,
+        ...(time ? { slot: zonedToUtcIso(day, time, props.timezone) } : {}),
+      }
     : null;
 
   async function openCal(e: MouseEvent<HTMLAnchorElement>) {

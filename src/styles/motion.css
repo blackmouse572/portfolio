@@ -184,7 +184,7 @@ html[data-motion] [data-reveal][data-in="animate"] {
 
 /* Define: the selected chip moves down the flow, a dot travels each link.
    The selected look (a gradient) can't transition, so in the flow it lives on
-   a ::before layer that crossfades, and the LED grows in instead of popping. */
+   a ::before layer that crossfades, and the LED fades in. */
 .flow .chip {
   position: relative;
   isolation: isolate;
@@ -220,43 +220,47 @@ html[data-motion] [data-reveal][data-in="animate"] {
   opacity: 1;
   transform: none;
 }
+/* The LED sits in the chip's left padding, so selecting a chip never changes
+   its width. (A width change re-centres the column and nudges the connectors.) */
+.flow .chip {
+  padding: 0 22px;
+}
 .flow .chip__led {
   display: block;
-  width: 0;
-  margin-right: -8px;
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 3px);
   opacity: 0;
   transform: scale(0.25);
   transition:
-    width 300ms var(--ease-out),
-    margin-right 300ms var(--ease-out),
     opacity 300ms var(--ease-out),
     transform 300ms var(--ease-out);
 }
 .flow .chip[data-state="selected"] .chip__led {
-  width: 6px;
-  margin-right: 0;
   opacity: 1;
   transform: none;
 }
 
-/* The beam: a short accent gradient that flashes down the connector, from
-   the node under one chip to the node above the next (scenes.ts plays it). */
+/* The beam: a bright accent streak that flashes down the connector, from the
+   node under one chip to the node above the next (scenes.ts plays it). */
 .flow__line::after {
   content: "";
   position: absolute;
-  left: 3px;
-  top: 7px;
-  bottom: 7px;
-  width: 1px;
+  left: 2.5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 1px;
   background: linear-gradient(
       180deg,
       transparent,
-      var(--color-accent) 45%,
-      color-mix(in oklch, var(--color-accent), white 45%) 55%,
+      var(--color-accent) 30%,
+      color-mix(in oklch, var(--color-accent), white 70%) 50%,
+      var(--color-accent) 70%,
       transparent
     )
-    0 -100% / 100% 200% no-repeat;
-  box-shadow: 0 0 4px color-mix(in oklch, var(--color-accent), transparent 50%);
+    0 150% / 100% 200% no-repeat;
+  filter: drop-shadow(0 0 2px var(--color-accent)) drop-shadow(0 0 5px var(--color-accent));
   opacity: 0;
 }
 

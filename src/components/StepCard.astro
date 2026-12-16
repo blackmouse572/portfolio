@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { localeFromPath, ui } from "../i18n";
 interface Props {
   step: string;
   when: string;
@@ -9,6 +10,7 @@ interface Props {
   output: string;
 }
 const { step, when, title, body, icon, output } = Astro.props;
+const t = ui[localeFromPath(Astro.url.pathname)];
 ---
 
 <article class="step">
@@ -17,6 +19,6 @@ const { step, when, title, body, icon, output } = Astro.props;
     <div class="step__meta"><span class="step__no">{step}</span><span class="step__when">{when}</span></div>
     <h3 class="step__title">{title}</h3>
     <p class="step__text">{body}</p>
-    <div class="step__out"><Icon name={icon} class="step__icon" /><span>{output}</span></div>
+    <div class="step__out"><Icon name={icon} class="step__icon" /><span><span class="step__out-label">{t.home.youGet}:</span> {output}</span></div>
   </div>
 </article>

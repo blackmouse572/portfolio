@@ -46,32 +46,32 @@
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
   "process": {
-    "title": "Từ cuộc gọi đầu tiên đến bản chạy thật trong sáu tuần.",
+    "title": "Không chỉ viết code. Mình đồng hành từ bài toán đến sản phẩm.",
     "description": "",
     "steps": [
       {
         "title": "Tìm hiểu",
         "when": "Tuần 0",
         "body": "Một cuộc gọi 30 phút để hiểu vấn đề, những người đang gặp nó và hạn chót bạn đang chạy theo.",
-        "output": "Bản mô tả yêu cầu và báo giá"
+        "output": "Phạm vi và báo giá"
       },
       {
         "title": "Định hình",
         "when": "Tuần 1",
         "body": "Hai bên cùng vẽ ra dữ liệu, các tích hợp và những bước dùng AI, cắt phạm vi cho bản v1 và thống nhất thế nào là ‘xong’.",
-        "output": "Kiến trúc và phạm vi v1"
+        "output": "Thiết kế giải pháp và kế hoạch"
       },
       {
         "title": "Xây dựng",
         "when": "Tuần 2–4",
         "body": "Mình làm full-stack với React và NestJS (hoặc Go), tuần nào cũng có bản preview và buổi demo.",
-        "output": "Phần mềm chạy được mỗi tuần"
+        "output": "Bản demo chạy được hằng tuần"
       },
       {
         "title": "Triển khai",
         "when": "Tuần 5–6",
         "body": "Mình đưa lên cloud của bạn với CI/CD, theo sát người dùng thật và bàn giao tài liệu để đội bạn tự vận hành.",
-        "output": "Chạy production và bàn giao"
+        "output": "Sản phẩm production và tài liệu bàn giao"
       }
     ],
     "waysEyebrow": "Hai cách hợp tác",

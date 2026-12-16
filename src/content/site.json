@@ -63,7 +63,7 @@
       {
         "name": "AI agents and chatbots",
         "problem": "Customers message you at all hours, and your team can’t answer every chat.",
-        "body": "I build agents that reply on Messenger, Zalo, WhatsApp or Telegram, check stock, create orders and pass the chat to your staff when a person should take over. I also build MCP servers, so AI assistants can work with your own data.",
+        "body": "I build AI agents that take on one job in your business: answering customers, looking up data or taking actions in your systems. They work in the chat channels and tools your team already uses, and hand over to a person when they should. I also build MCP servers that connect AI assistants to your data.",
         "includes": [
           "An agent on the chat channels you already use",
           "Tools that read your stock, orders or CRM",
@@ -79,7 +79,7 @@
       {
         "name": "Workflow automation",
         "problem": "Your staff retype the same data between documents, spreadsheets and systems.",
-        "body": "I automate the repeat work: reading documents, cross-checking them and drafting the next step. Your staff approve the draft before anything goes out.",
+        "body": "I look at how the work moves today, then automate the repeat steps: reading documents, moving data between systems, checking it and drafting the next step. Your staff keep the final say through an approval step.",
         "includes": [
           "Document reading and cross-checks",
           "An approval step for your staff",
@@ -95,7 +95,7 @@
       {
         "name": "Web apps and SaaS",
         "problem": "Your process lives in spreadsheets, or you have an idea, and you need software people can rely on.",
-        "body": "I build the full stack in React and NestJS (or Go and .NET), ship it to your cloud with CI/CD and hand over code your team can run. I’ve shipped for teams in the US, Japan and Vietnam, the largest with 30 people.",
+        "body": "I build web apps and SaaS products end to end: back end, front end, data and deployment. You get software running on your own cloud, with CI/CD, and code your team can keep building on.",
         "includes": [
           "Typed codebase with tests and CI/CD",
           "Production deploy on your cloud",
@@ -110,7 +110,7 @@
       {
         "name": "Product design to code",
         "problem": "Your product works, but people find it hard to use.",
-        "body": "I design the screens and then build them myself, from the design system to shipped components, so the product matches the design.",
+        "body": "I design the product and then build it myself: user flows, design system, screens, then the components in code. One person owns both sides, so what ships matches the design.",
         "includes": [
           "Design system and screens",
           "Components in React and Tailwind",

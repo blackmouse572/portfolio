@@ -25,6 +25,17 @@ Open `/keystatic` while `bun run dev` is running. Saving writes straight to the 
 | Projects | `src/content/projects/*.md` | One file per project. Frontmatter holds the card, facts and cover; the Markdown body is the case study. |
 | Experience | `src/content/experience.json` | Jobs, awards and community roles. |
 | Everything else | `src/content/site.json` | Profile, landing copy, How it works, booking settings, links. |
+| Vietnamese | `src/content/vi/` | `site.json`, `experience.json` and `projects/*.md`, shown at `/vi/`. Keystatic: the **Tiếng Việt** group. |
+
+### Vietnamese version
+
+The site has an English version at `/` and a Vietnamese one at `/vi/`, with an EN/VI switch in the nav. Both render the same page templates; the language comes from the URL (`src/i18n`).
+
+- **Content** is translated in `src/content/vi/`. Only text is read from there: links, booking slots, years, stack, order, images and the cover layout always come from the English files, so the two versions can't drift apart.
+- **A Vietnamese project** must have the same file name as its English one (`vi/projects/ecbot.md` ↔ `projects/ecbot.md`). A project without a translation shows in English on `/vi/`.
+- **Interface text** (buttons, labels, captions, the booking card) is in `src/i18n/ui.ts`.
+- **SEO**: every page has `hreflang` links to both versions (x-default is English), `og:locale` follows the page, the sitemap lists both, and JSON-LD carries `inLanguage`. The Vietnamese CV is generated at `/vi/cv.pdf`.
+- Fira Code has no Vietnamese glyphs, so `/vi/` sets mono text in Geist Mono (`src/styles/i18n.css`).
 
 ### Things that are worked out for you
 

@@ -1,7 +1,8 @@
 // Search and AI discoverability: absolute URLs, keywords and schema.org JSON-LD.
 // Everything here is built from the content files, so nothing is typed twice.
-import { experience, site } from "./content";
+import { experience, getSite, site } from "./content";
 import { projectYears, type Project } from "./derive";
+import { localePath, ui, type Locale } from "../i18n";
 
 const { profile, seo, hero } = site;
 
@@ -10,7 +11,7 @@ export const SITE_URL = (import.meta.env.SITE ?? seo.url).replace(/\/+$/, "");
 
 export const absUrl = (path: string) => new URL(path, `${SITE_URL}/`).toString();
 
-export const projectPath = (p: Project) => `/work/${p.id}/`;
+export const projectPath = (p: Project, locale: Locale = "en") => localePath(locale, `/work/${p.id}/`);
 export const ogImagePath = (slug: string) => `/og/${slug}.png`;
 
 export const githubUrl = profile.github ? `https://github.com/${profile.github}` : "";
@@ -39,7 +40,8 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 type Json = Record<string, unknown>;
 
-export function personSchema(projects: Project[]): Json {
+export function personSchema(projects: Project[], locale: Locale = "en"): Json {
+  const local = getSite(locale);
   const award = experience.filter((e) => e.kind === "award").map((e) => `${e.title} (${e.start.slice(0, 4)})`);
   const memberOf = experience
     .filter((e) => e.kind === "community")
@@ -51,8 +53,8 @@ export function personSchema(projects: Project[]): Json {
     ...(profile.nativeName ? { alternateName: profile.nativeName } : {}),
     givenName: profile.name.split(" ")[0],
     familyName: profile.name.split(" ").slice(1).join(" "),
-    jobTitle: profile.role,
-    description: seo.description,
+    jobTitle: local.profile.role,
+    description: local.seo.description,
     url: `${SITE_URL}/`,
     image: absUrl(ogImagePath("home")),
     ...(sameAs.length ? { sameAs } : {}),
@@ -72,24 +74,25 @@ export function personSchema(projects: Project[]): Json {
   };
 }
 
-export function websiteSchema(): Json {
+export function websiteSchema(locale: Locale = "en"): Json {
+  const local = getSite(locale);
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: profile.name,
     alternateName: [profile.nativeName, `${profile.name} portfolio`].filter(Boolean),
-    description: seo.description,
-    inLanguage: "en",
+    description: local.seo.description,
+    inLanguage: ["en", "vi"],
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
   };
 }
 
 /** A project as schema.org: source code when it has a public repo, otherwise a creative work. */
-export function projectSchema(project: Project): Json {
+export function projectSchema(project: Project, locale: Locale = "en"): Json {
   const p = project.data;
-  const url = absUrl(projectPath(project));
+  const url = absUrl(projectPath(project, locale));
   const base: Json = {
     "@id": `${url}#project`,
     name: p.title,
@@ -103,7 +106,7 @@ export function projectSchema(project: Project): Json {
     author: { "@id": PERSON_ID },
     creator: { "@id": PERSON_ID },
     ...(p.role ? { creditText: `${profile.name}: ${p.role}` } : {}),
-    inLanguage: "en",
+    inLanguage: locale,
   };
   if (p.repo) {
     return {
@@ -122,52 +125,55 @@ export function projectSchema(project: Project): Json {
   };
 }
 
-export function homeGraph(projects: Project[]): Json {
+export function homeGraph(projects: Project[], locale: Locale = "en"): Json {
+  const local = getSite(locale);
+  const home = absUrl(localePath(locale, "/"));
   return {
     "@context": "https://schema.org",
     "@graph": [
-      websiteSchema(),
-      personSchema(projects),
+      websiteSchema(locale),
+      personSchema(projects, locale),
       {
         "@type": "ProfilePage",
-        "@id": `${SITE_URL}/#profile`,
-        url: `${SITE_URL}/`,
-        name: seo.title,
-        description: seo.description,
-        inLanguage: "en",
+        "@id": `${home}#profile`,
+        url: home,
+        name: local.seo.title,
+        description: local.seo.description,
+        inLanguage: locale,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
         primaryImageOfPage: absUrl(ogImagePath("home")),
-        hasPart: projects.map((p) => ({ "@id": `${absUrl(projectPath(p))}#project` })),
+        hasPart: projects.map((p) => ({ "@id": `${absUrl(projectPath(p, locale))}#project` })),
       },
       {
         "@type": "ItemList",
-        "@id": `${SITE_URL}/#works`,
-        name: "Selected work",
+        "@id": `${home}#works`,
+        name: ui[locale].home.worksEyebrow,
         itemListElement: projects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: projectSchema(p),
+          item: projectSchema(p, locale),
         })),
       },
     ],
   };
 }
 
-export function projectGraph(project: Project, projects: Project[]): Json {
-  const url = absUrl(projectPath(project));
+export function projectGraph(project: Project, projects: Project[], locale: Locale = "en"): Json {
+  const url = absUrl(projectPath(project, locale));
+  const home = absUrl(localePath(locale, "/"));
   return {
     "@context": "https://schema.org",
     "@graph": [
-      websiteSchema(),
-      personSchema(projects),
+      websiteSchema(locale),
+      personSchema(projects, locale),
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
         name: `${project.data.title} · ${profile.name}`,
         description: project.data.summary,
-        inLanguage: "en",
+        inLanguage: locale,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": `${url}#project` },
         author: { "@id": PERSON_ID },
@@ -175,13 +181,13 @@ export function projectGraph(project: Project, projects: Project[]): Json {
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: profile.name, item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/#works` },
+            { "@type": "ListItem", position: 1, name: profile.name, item: home },
+            { "@type": "ListItem", position: 2, name: ui[locale].nav.works, item: `${home}#works` },
             { "@type": "ListItem", position: 3, name: project.data.title, item: url },
           ],
         },
       },
-      projectSchema(project),
+      projectSchema(project, locale),
     ],
   };
 }

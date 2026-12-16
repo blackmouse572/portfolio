@@ -13,9 +13,10 @@ import Metric from "../../components/Metric.astro";
 import ProjectCover from "../../components/ProjectCover.astro";
 import WorkCard from "../../components/WorkCard.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { site } from "../../lib/content";
+import { getSite } from "../../lib/content";
 import { getProjects, projectYears, outcomesLabel, gmtLabel, pad2, type Project } from "../../lib/derive";
 import { keywordsFor, ogImagePath, projectGraph } from "../../lib/seo";
+import { localeFromPath, localePath, ui } from "../../i18n";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -32,39 +33,44 @@ interface Props {
   total: number;
   next: Project;
 }
+// Also rendered at /vi/work/<slug>/ by src/pages/vi/work/[slug].astro, which passes the
+// Vietnamese projects as props; the interface language comes from the URL.
 const { project, projects, index, total, next } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].work;
+const home = (hash: string) => localePath(locale, `/${hash}`);
 const p = project.data;
 const { Content, headings } = await render(project);
 const sections = headings.filter((h) => h.depth === 2);
-const { profile, caseStudy, booking } = site;
+const { profile, caseStudy, booking } = getSite(locale);
 const facts = [
-  p.role && { label: "Role", value: p.role },
-  p.client && { label: "Client", value: p.client },
-  { label: "When", value: projectYears(p) },
-  p.stack.length && { label: "Stack", value: p.stack.join(", ") },
+  p.role && { label: t.role, value: p.role },
+  p.client && { label: t.client, value: p.client },
+  { label: t.when, value: projectYears(p, locale) },
+  p.stack.length && { label: t.stack, value: p.stack.join(", ") },
 ].filter(Boolean) as { label: string; value: string }[];
 const links = [
-  p.repo && { label: "Code", href: p.repo },
-  p.live && { label: "Live", href: p.live },
+  p.repo && { label: t.code, href: p.repo },
+  p.live && { label: t.live, href: p.live },
 ].filter(Boolean) as { label: string; href: string }[];
 const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
 ---
 
 <Base
-  title={`${p.title} case study`}
+  title={t.pageTitle(p.title)}
   description={p.summary}
   type="article"
   image={ogImagePath(`work/${project.id}`)}
-  imageAlt={`${p.title}, a case study by ${profile.name}`}
+  imageAlt={t.imageAlt(p.title, profile.name)}
   keywords={keywordsFor(project)}
-  jsonLd={projectGraph(project, projects)}
+  jsonLd={projectGraph(project, projects, locale)}
 >
   <Nav active="works" />
   <main>
     <section class="container cs-top">
       <div class="cs-top__bar">
-        <Button href="/#works" variant="ghost" size="sm" icon="arrow-left">All work</Button>
-        <span class="mono-label">Case study · {pad2(index + 1)} / {pad2(total)}</span>
+        <Button href={home("#works")} variant="ghost" size="sm" icon="arrow-left">{t.allWork}</Button>
+        <span class="mono-label">{t.counter} · {pad2(index + 1)} / {pad2(total)}</span>
       </div>
       <div class="cs-head">
         <div>
@@ -76,7 +82,7 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
           {facts.map((f, i) => <FactRow label={f.label} last={i === facts.length - 1 && !links.length}>{f.value}</FactRow>)}
           {
             links.length > 0 && (
-              <FactRow label="Links" last>
+              <FactRow label={t.links} last>
                 {links.map((l, i) => (
                   <>
                     {i > 0 && " · "}
@@ -90,7 +96,7 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
       </div>
     </section>
 
-    <section class="container" aria-label="Cover">
+    <section class="container" aria-label={t.cover}>
       <NestedCard>
         <div class="cs-hero">
           <Stage pattern={heroPattern} scale={heroPattern === "ascii" ? "lg" : "md"}>
@@ -99,14 +105,14 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
         </div>
       </NestedCard>
       <div class="cs-caption mono-label">
-        <span>Fig. 1 — {p.cover.windowTitle ?? p.title}</span>
-        <span>{projectYears(p)}</span>
+        <span>{t.fig} — {p.cover.windowTitle ?? p.title}</span>
+        <span>{projectYears(p, locale)}</span>
       </div>
       {
         p.outcomes.length > 0 && (
           <NestedCard class="outcomes-card">
             <div class="outcomes">
-              <span class="mono-label">{outcomesLabel(p.outcomes)}</span>
+              <span class="mono-label">{outcomesLabel(p.outcomes, locale)}</span>
               {p.outcomes.map((o) => (
                 <div class="outcomes__item">
                   <Metric value={o.value} label={o.label} />
@@ -121,8 +127,8 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
 
     <section class="container cs-body">
       <aside>
-        <nav class="toc" aria-label="On this page" data-toc>
-          <div class="toc__label mono-label">On this page</div>
+        <nav class="toc" aria-label={t.onThisPage} data-toc>
+          <div class="toc__label mono-label">{t.onThisPage}</div>
           {
             sections.map((h, i) => (
               <a class="tocl" href={`#${h.slug}`} data-state={i === 0 ? "active" : "default"}>
@@ -133,7 +139,7 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
           }
           <a class="tocl" href="#next" data-state="default">
             <span class="tocl__index">→</span>
-            <span class="tocl__label">Next project</span>
+            <span class="tocl__label">{t.next}</span>
           </a>
         </nav>
       </aside>
@@ -144,7 +150,7 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
 
     <section class="container next" id="next" aria-labelledby="next-title">
       <div class="next__head">
-        <h2 class="next__title" id="next-title">Next project</h2>
+        <h2 class="next__title" id="next-title">{t.next}</h2>
         <span class="mono-label">{pad2(((index + 1) % total) + 1)} / {pad2(total)}</span>
       </div>
       <div class="next-grid">
@@ -162,10 +168,10 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
                           <div class="mini__name">{profile.name}</div>
                           <div class="mini__sub">{profile.location} · {gmtLabel(profile.timezone)}</div>
                         </div>
-                        {profile.available && <Badge>Open</Badge>}
+                        {profile.available && <Badge>{t.open}</Badge>}
                       </div>
                       <div class="cta-card__lines">
-                        <span><Icon name="clock" class="bk__icon" />{booking.defaultDuration}-minute intro call</span>
+                        <span><Icon name="clock" class="bk__icon" />{t.introCall(booking.defaultDuration)}</span>
                         <span><Icon name="video" class="bk__icon" />{booking.meeting}</span>
                       </div>
                     </NestedCard>
@@ -176,8 +182,8 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
                 <div class="cta-card__title">{caseStudy.ctaTitle}</div>
                 <p class="cta-card__text">{caseStudy.ctaBody}</p>
                 <div class="cta-card__actions">
-                  <Button href="/#start">Book an intro call</Button>
-                  <Button href="/#works" variant="ghost" icon="arrow-left">All work</Button>
+                  <Button href={home("#start")}>{ui[locale].home.bookCall}</Button>
+                  <Button href={home("#works")} variant="ghost" icon="arrow-left">{t.allWork}</Button>
                 </div>
               </div>
             </div>

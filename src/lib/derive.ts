@@ -1,16 +1,20 @@
 // Everything the site shows that can be worked out from the content is worked out here,
 // so years, counts and stats never need typing by hand.
 import { getCollection, type CollectionEntry } from "astro:content";
-import { experience, site, type ExperienceEntry } from "./content";
+import { getExperience, getSite, type ExperienceEntry } from "./content";
+import { ui, type Locale } from "../i18n";
 
 export type Project = CollectionEntry<"projects">;
 
 const now = new Date();
 export const CURRENT_YEAR = now.getFullYear();
 
-/** Projects in display order: the featured one first, then by `order`, then newest. */
-export async function getProjects(): Promise<Project[]> {
-  const all = await getCollection("projects");
+/** Projects in display order: the featured one first, then by `order`, then newest.
+ *  In Vietnamese, each project uses its translation when there is one. Order, years, stack,
+ *  links and images always come from the English entry. */
+export async function getProjects(locale: Locale = "en"): Promise<Project[]> {
+  const en = await getCollection("projects");
+  const all = locale === "vi" ? await withTranslations(en) : en;
   return all.toSorted(
     (a, b) =>
       Number(b.data.featured) - Number(a.data.featured) ||
@@ -19,9 +23,43 @@ export async function getProjects(): Promise<Project[]> {
   );
 }
 
+async function withTranslations(en: Project[]): Promise<Project[]> {
+  const vi = new Map((await getCollection("projectsVi")).map((e) => [e.id, e]));
+  return en.map((base) => {
+    const t = vi.get(base.id);
+    if (!t) return base;
+    const b = base.data;
+    return {
+      ...t,
+      data: {
+        ...t.data,
+        order: b.order,
+        featured: b.featured,
+        start: b.start,
+        end: b.end,
+        ongoing: b.ongoing,
+        stack: b.stack,
+        repo: b.repo,
+        live: b.live,
+        contributors: b.contributors,
+        cover: {
+          ...t.data.cover,
+          pattern: b.cover.pattern,
+          layout: b.cover.layout,
+          screen: b.cover.screen,
+          phone: b.cover.phone,
+          focus: b.cover.focus,
+          zoom: b.cover.zoom,
+          phoneSide: b.cover.phoneSide,
+        },
+      },
+    } as unknown as Project;
+  });
+}
+
 /** "2025 — now", "2026", "2021–24". */
-export function projectYears(p: Project["data"]): string {
-  if (p.ongoing) return `${p.start} — now`;
+export function projectYears(p: Project["data"], locale: Locale = "en"): string {
+  if (p.ongoing) return `${p.start} — ${ui[locale].experience.now}`;
   if (p.end && p.end !== p.start) return `${p.start}–${String(p.end).slice(-2)}`;
   return String(p.start);
 }
@@ -38,10 +76,11 @@ export function experienceYears(e: ExperienceEntry): string {
 }
 
 /** The right-hand column of an experience row. */
-export function experienceMetric(e: ExperienceEntry): string {
-  if (e.kind === "award") return "Award";
-  if (e.kind === "community") return "Community";
-  return e.teamSize ? `Team of ${e.teamSize}` : e.role;
+export function experienceMetric(e: ExperienceEntry, locale: Locale = "en"): string {
+  const t = ui[locale].experience;
+  if (e.kind === "award") return t.award;
+  if (e.kind === "community") return t.community;
+  return e.teamSize ? t.teamOf(e.teamSize) : e.role;
 }
 
 export function experienceDetail(e: ExperienceEntry): string {
@@ -52,28 +91,28 @@ export function experienceDetail(e: ExperienceEntry): string {
 const sortKey = (e: ExperienceEntry) => (e.kind === "job" && !e.end ? "9999" : e.end || e.start);
 const kindRank = (e: ExperienceEntry) => (e.kind === "job" ? 0 : 1);
 
-export function sortedExperience(): ExperienceEntry[] {
-  return experience.toSorted((a, b) => {
+export function sortedExperience(locale: Locale = "en"): ExperienceEntry[] {
+  return getExperience(locale).toSorted((a, b) => {
     return kindRank(a) - kindRank(b) || sortKey(b).localeCompare(sortKey(a)) || b.start.localeCompare(a.start);
   });
 }
 
-const jobs = () => experience.filter((e) => e.kind === "job");
+const jobs = () => getExperience("en").filter((e) => e.kind === "job");
 
 export function firstYear(): number {
   return Math.min(...jobs().map((e) => yearOf(e.start)));
 }
 
 /** "2020 — now · US · Japan · worldwide" */
-export function experienceHeader(): string {
+export function experienceHeader(locale: Locale = "en"): string {
   const ongoing = jobs().some((e) => !e.end);
   const regions: string[] = [];
-  for (const e of sortedExperience()) {
+  for (const e of sortedExperience(locale)) {
     if (e.kind !== "job" || !e.region) continue;
-    const r = e.region.toLowerCase() === "worldwide" ? "worldwide" : e.region;
+    const r = ["worldwide", "toàn cầu"].includes(e.region.toLowerCase()) ? e.region.toLowerCase() : e.region;
     if (!regions.includes(r)) regions.push(r);
   }
-  return [`${firstYear()} — ${ongoing ? "now" : CURRENT_YEAR}`, ...regions].join(" · ");
+  return [`${firstYear()} — ${ongoing ? ui[locale].experience.now : CURRENT_YEAR}`, ...regions].join(" · ");
 }
 
 export function listJoin(items: string[]): string {
@@ -85,20 +124,17 @@ export interface Metric {
   label: string;
 }
 
-export async function landingMetrics(): Promise<Metric[]> {
+export async function landingMetrics(locale: Locale = "en"): Promise<Metric[]> {
+  const t = ui[locale].metrics;
   const metrics: Metric[] = [];
   const since = firstYear();
-  metrics.push({ value: `${CURRENT_YEAR - since}+`, label: `years shipping production software, since ${since}` });
+  metrics.push({ value: `${CURRENT_YEAR - since}+`, label: t.years(since) });
   const largest = Math.max(0, ...jobs().map((e) => e.teamSize ?? 0));
-  if (largest) metrics.push({ value: String(largest), label: "people on the largest team I’ve shipped with" });
-  const featured = (await getProjects()).find((p) => p.data.featured && p.data.contributors);
-  if (featured)
-    metrics.push({
-      value: String(featured.data.contributors),
-      label: `contributors on ${featured.data.title}, which I founded`,
-    });
-  const llms = site.hero.llmProviders;
-  if (llms.length) metrics.push({ value: String(llms.length), label: `LLM providers integrated: ${llmList(llms)}` });
+  if (largest) metrics.push({ value: String(largest), label: t.team });
+  const featured = (await getProjects(locale)).find((p) => p.data.featured && p.data.contributors);
+  if (featured) metrics.push({ value: String(featured.data.contributors), label: t.contributors(featured.data.title) });
+  const llms = getSite(locale).hero.llmProviders;
+  if (llms.length) metrics.push({ value: String(llms.length), label: t.llms(llmList(llms)) });
   return metrics;
 }
 
@@ -106,10 +142,11 @@ function llmList(items: string[]) {
   return items.join(", ");
 }
 
-/** "Dec 2026" from "2026-12-01". */
-export function monthYear(iso: string): string {
+/** "Dec 2026" (or "Tháng 12, 2026") from "2026-12-01". */
+export function monthYear(iso: string, locale: Locale = "en"): string {
   if (!iso) return "";
   const d = new Date(`${iso}T00:00:00Z`);
+  if (locale === "vi") return `Tháng ${d.getUTCMonth() + 1}, ${d.getUTCFullYear()}`;
   return d.toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
@@ -128,10 +165,11 @@ export function gmtLabel(tz: string): string {
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /** Label for a project's results, from their kinds. */
-export function outcomesLabel(outcomes: Project["data"]["outcomes"]): string {
+export function outcomesLabel(outcomes: Project["data"]["outcomes"], locale: Locale = "en"): string {
+  const t = ui[locale].outcomes;
   const kinds = new Set(outcomes.map((o) => o.kind));
-  if (kinds.size === 1 && kinds.has("modelled")) return "Modelled";
-  if (kinds.size === 1 && kinds.has("target")) return "Targets";
-  if (kinds.size === 1 && kinds.has("real")) return "Results";
-  return "Results and estimates";
+  if (kinds.size === 1 && kinds.has("modelled")) return t.modelled;
+  if (kinds.size === 1 && kinds.has("target")) return t.target;
+  if (kinds.size === 1 && kinds.has("real")) return t.real;
+  return t.mixed;
 }

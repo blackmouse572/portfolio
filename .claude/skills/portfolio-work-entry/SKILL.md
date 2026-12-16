@@ -24,6 +24,7 @@ description: Write or update a project (work) entry for Jaden's portfolio: card 
    - Figures as `![alt](src "caption")`; the caption makes it a numbered figure. Put images in `public/images/projects/<slug>/` and link them as `/images/projects/<slug>/<file>`.
    - Under 600 words, first person, no hype words.
 4. Content file: create or edit `src/content/projects/<slug>.md`. The fields are defined in `keystatic.config.ts` (CMS) and `src/content.config.ts` (zod schema); keep the two in sync if you add a field. Use an existing entry such as `ecbot.md` as the model. Never hand-type years, counts or ordinals in copy: they are derived in `src/lib/derive.ts`. If a modelled result needs context, put it in `outcomesNote`.
+   - Vietnamese: also write `src/content/vi/projects/<slug>.md` with the same file name, translating the text fields and the body (natural Vietnamese, product names untouched). Years, stack, links, order and images are read from the English file, so only text matters there.
 5. Check:
    - Run `bun run build`, `bun run check` and `bun run lint`.
    - Look at the Works section (`/#works`) and the case-study page (`/work/<slug>`) with `bun run dev`.

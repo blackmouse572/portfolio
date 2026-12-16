@@ -1,14 +1,17 @@
 ---
 import Monogram from "./Monogram.astro";
 import Button from "./Button.astro";
-import { site } from "../lib/content";
+import { getSite } from "../lib/content";
 import { CURRENT_YEAR } from "../lib/derive";
+import { localeFromPath, localePath, ui } from "../i18n";
 
 interface Props {
   cta?: boolean;
 }
 const { cta = false } = Astro.props;
-const { profile, booking } = site;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale];
+const { profile, booking } = getSite(locale);
 const github = profile.github ? `https://github.com/${profile.github}` : "";
 ---
 
@@ -32,8 +35,8 @@ const github = profile.github ? `https://github.com/${profile.github}` : "";
             </Button>
           )}
           {profile.email && (
-            <Button variant="secondary" size="lg" icon="envelope" data-copy-email={profile.email}>
-              Copy email address
+            <Button variant="secondary" size="lg" icon="envelope" data-copy-email={profile.email} data-copied-label={t.footer.copied}>
+              {t.footer.copyEmail}
             </Button>
           )}
           {!profile.email && profile.linkedin && (
@@ -51,10 +54,10 @@ const github = profile.github ? `https://github.com/${profile.github}` : "";
       <span class="sfoot__name">{profile.name}</span>
       <span class="sfoot__role">{profile.role}</span>
     </div>
-    <nav class="sfoot__links" aria-label="Footer">
-      <a href="/#how">How it works</a>
-      <a href="/#works">Works</a>
-      <a href="/#experience">Experience</a>
+    <nav class="sfoot__links" aria-label={t.footer.label}>
+      <a href={localePath(locale, "/#how")}>{t.nav.how}</a>
+      <a href={localePath(locale, "/#works")}>{t.nav.works}</a>
+      <a href={localePath(locale, "/#experience")}>{t.nav.experience}</a>
       {github && <a href={github} target="_blank" rel="noopener">GitHub</a>}
       {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
     </nav>

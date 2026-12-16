@@ -67,6 +67,7 @@ export function llmsTxt(projects: Project[]): string {
     "## Optional",
     "",
     `- [Full text of every case study](${absUrl("/llms-full.txt")})`,
+    `- [Vietnamese version of this site (Tiếng Việt)](${absUrl("/vi/")})`,
     `- [Sitemap](${absUrl("/sitemap.xml")})`,
     "",
   ].join("\n");

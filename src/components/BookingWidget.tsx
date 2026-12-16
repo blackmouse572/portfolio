@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { getCalApi } from "@calcom/embed-react";
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, Globe, Video } from "@gravity-ui/icons";
+import { localeMeta, ui, type Locale } from "../i18n";
 
 // The Cal-style booking card. Days and times come from the site settings; the booking
 // itself is confirmed on Cal.com in a pop-up (or by email when no Cal link is set).
 // Cal.com shows the real free slots for the picked day, so its availability always wins.
 
 export interface BookingProps {
+  locale?: Locale;
   name: string;
   role: string;
   initials: string;
@@ -74,7 +76,6 @@ function zonedToUtcIso(v: YMD, hhmm: string, tz: string): string {
   return new Date(guess - (asZoned - guess)).toISOString();
 }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS_AHEAD = 2;
 
 type YMD = { y: number; m: number; d: number }; // m is 1-12
@@ -108,7 +109,12 @@ function findFirstOpen(today: YMD, workdays: Set<number>): YMD | null {
   return null;
 }
 
+const VI_WEEKDAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"]; // by getUTCDay(), 0 = Sunday
+
 export default function BookingWidget(props: BookingProps) {
+  const locale = props.locale ?? "en";
+  const t = ui[locale].booking;
+  const intl = localeMeta[locale].intl;
   const today = useMemo(() => todayIn(props.timezone), [props.timezone]);
   const workdays = useMemo(() => new Set(props.workdays.map(Number)), [props.workdays]);
   const isOpen = (v: YMD) => isOpenDay(v, today, workdays);
@@ -126,10 +132,15 @@ export default function BookingWidget(props: BookingProps) {
   for (let d = 1; d <= total; d++) cells.push({ y: view.y, m: view.m, d });
   const openDays = cells.filter((c) => c && isOpen(c)).length;
 
-  const monthName = new Date(Date.UTC(view.y, view.m - 1, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
-  const dayLabel = day
-    ? new Date(Date.UTC(day.y, day.m - 1, day.d)).toLocaleString("en-US", { weekday: "short", timeZone: "UTC" })
-    : "";
+  const monthName =
+    locale === "vi"
+      ? `Tháng ${view.m}`
+      : new Date(Date.UTC(view.y, view.m - 1, 1)).toLocaleString(intl, { month: "long", timeZone: "UTC" });
+  const dayLabel = !day
+    ? ""
+    : locale === "vi"
+      ? VI_WEEKDAYS[weekday(day)]
+      : new Date(Date.UTC(day.y, day.m - 1, day.d)).toLocaleString(intl, { weekday: "short", timeZone: "UTC" });
 
   const calLink = props.calLink ? normalizeCalLink(props.calLink) : "";
   // Load Cal's embed script once the widget is on screen, so the pop-up opens fast on click.
@@ -154,9 +165,9 @@ export default function BookingWidget(props: BookingProps) {
     e.preventDefault();
     try {
       const cal = await getCalApi({ namespace: CAL_NS });
-      const ui = calUi();
-      cal("ui", { ...ui, hideEventTypeDetails: false, layout: "month_view" });
-      cal("modal", { calLink, config: { ...calConfig, theme: ui.theme } });
+      const look = calUi();
+      cal("ui", { ...look, hideEventTypeDetails: false, layout: "month_view" });
+      cal("modal", { calLink, config: { ...calConfig, theme: look.theme } });
     } catch {
       window.open(e.currentTarget.href, "_blank", "noopener");
     }
@@ -167,8 +178,8 @@ export default function BookingWidget(props: BookingProps) {
     if (calLink && calConfig) {
       href = `https://cal.com/${calLink}?${new URLSearchParams(calConfig)}`;
     } else if (props.email) {
-      const subject = `${props.callTitle}: ${dayLabel} ${day.d} at ${time} (${props.gmt})`;
-      const body = `Hi ${props.name.split(" ")[0]},\n\nCould we do a ${duration}-minute ${props.callTitle.toLowerCase()} on ${iso(day)} at ${time} ${props.gmt}?\n\nWhat I'm building:\n`;
+      const subject = t.mailSubject(props.callTitle, `${dayLabel} ${day.d}`, time, props.gmt);
+      const body = t.mailBody(props.name.split(" ")[0], duration, props.callTitle, iso(day), time, props.gmt);
       href = `mailto:${props.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   }
@@ -191,7 +202,7 @@ export default function BookingWidget(props: BookingProps) {
           <div className="bk__row bk__row--split">
             <span className="bk__row">
               <Clock className="bk__icon" aria-hidden />
-              Duration
+              {t.duration}
             </span>
             <span className="seg">
               {props.durations.map((d) => (
@@ -203,7 +214,7 @@ export default function BookingWidget(props: BookingProps) {
                   data-active={d === duration}
                   onClick={() => setDuration(d)}
                 >
-                  {d}m
+                  {t.minutes(d)}
                 </button>
               ))}
             </span>
@@ -237,7 +248,7 @@ export default function BookingWidget(props: BookingProps) {
             <button
               type="button"
               className="bk__navbtn"
-              aria-label="Previous month"
+              aria-label={t.prevMonth}
               disabled={monthIndex <= 0}
               onClick={() => setView(addMonths(view.y, view.m, -1))}
             >
@@ -246,7 +257,7 @@ export default function BookingWidget(props: BookingProps) {
             <button
               type="button"
               className="bk__navbtn"
-              aria-label="Next month"
+              aria-label={t.nextMonth}
               disabled={monthIndex >= MONTHS_AHEAD}
               onClick={() => setView(addMonths(view.y, view.m, 1))}
             >
@@ -255,9 +266,9 @@ export default function BookingWidget(props: BookingProps) {
           </div>
         </div>
         <div className="bk__grid" role="grid" aria-label={`${monthName} ${view.y}`}>
-          {WEEKDAYS.map((w) => (
+          {t.weekdays.map((w) => (
             <span key={w} className="bk__wd" aria-hidden>
-              {w.toUpperCase()}
+              {w}
             </span>
           ))}
           {cells.map((c, i) => {
@@ -273,7 +284,7 @@ export default function BookingWidget(props: BookingProps) {
                 data-state={state}
                 disabled={!open}
                 aria-pressed={selected}
-                aria-label={new Date(Date.UTC(c.y, c.m - 1, c.d)).toLocaleDateString("en-US", {
+                aria-label={new Date(Date.UTC(c.y, c.m - 1, c.d)).toLocaleDateString(intl, {
                   weekday: "long",
                   month: "long",
                   day: "numeric",
@@ -290,14 +301,14 @@ export default function BookingWidget(props: BookingProps) {
         <div className="bk__legend">
           <span>
             <i className="bk__key bk__key--open" />
-            Open
+            {t.open}
           </span>
           <span>
             <i className="bk__key bk__key--sel" />
-            Selected
+            {t.selected}
           </span>
           <span className="bk__count">
-            {openDays} open {openDays === 1 ? "day" : "days"}
+            {t.openDays(openDays)}
           </span>
         </div>
       </div>
@@ -310,25 +321,25 @@ export default function BookingWidget(props: BookingProps) {
                 {dayLabel} <span>{day.d}</span>
               </>
             ) : (
-              "Pick a day"
+              t.pickDay
             )}
           </div>
           <span className="bk__gmt">{props.gmt}</span>
         </div>
         <div className="bk__times">
-          {props.times.map((t) => (
+          {props.times.map((slot) => (
             <button
-              key={t}
+              key={slot}
               type="button"
-              aria-pressed={t === time}
+              aria-pressed={slot === time}
               className="chip"
               data-width="full"
-              data-state={t === time ? "selected" : "default"}
+              data-state={slot === time ? "selected" : "default"}
               disabled={!day}
-              onClick={() => setTime(t)}
+              onClick={() => setTime(slot)}
             >
               <span className="chip__led" />
-              <span className="chip__label">{t}</span>
+              <span className="chip__label">{slot}</span>
             </button>
           ))}
         </div>
@@ -344,11 +355,11 @@ export default function BookingWidget(props: BookingProps) {
               {...(calLink ? { target: "_blank", rel: "noopener", onClick: openCal } : {})}
             >
               <ArrowRight className="btn__icon" aria-hidden />
-              <span className="btn__label">Confirm {time}</span>
+              <span className="btn__label">{t.confirm(time ?? "")}</span>
             </a>
           ) : (
-            <button className="btn" data-variant="primary" data-size="md" data-width="full" disabled title="Booking link not set yet">
-              <span className="btn__label">{time ? `Confirm ${time}` : "Pick a time"}</span>
+            <button className="btn" data-variant="primary" data-size="md" data-width="full" disabled title={t.notSet}>
+              <span className="btn__label">{time ? t.confirm(time) : t.pickTime}</span>
             </button>
           )}
         </div>

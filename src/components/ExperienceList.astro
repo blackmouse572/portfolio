@@ -2,19 +2,23 @@
 import NestedCard from "./NestedCard.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-import { cvHref } from "../lib/content";
+import { cvHrefFor } from "../lib/content";
 import { sortedExperience, experienceYears, experienceDetail, experienceMetric, experienceHeader } from "../lib/derive";
+import { localeFromPath, ui } from "../i18n";
 
-const entries = sortedExperience();
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].experience;
+const cvHref = cvHrefFor(locale);
+const entries = sortedExperience(locale);
 ---
 
 <NestedCard>
   <div class="exp__head">
     <div class="exp__title-row">
-      <h2 class="exp__title" id="experience-title">Experience</h2>
-      <span class="exp__meta">{experienceHeader()}</span>
+      <h2 class="exp__title" id="experience-title">{t.title}</h2>
+      <span class="exp__meta">{experienceHeader(locale)}</span>
     </div>
-    <Button href={cvHref} download variant="ghost" size="sm" icon="file-arrow-down">Download CV</Button>
+    <Button href={cvHref} download variant="ghost" size="sm" icon="file-arrow-down">{t.downloadCv}</Button>
   </div>
   {
     entries.map((e) => {
@@ -24,7 +28,7 @@ const entries = sortedExperience();
           <span class="wrow__year">{experienceYears(e)}</span>
           <span class="wrow__title">{e.title}</span>
           <span class="wrow__role">{experienceDetail(e)}</span>
-          <span class="wrow__metric">{experienceMetric(e)}</span>
+          <span class="wrow__metric">{experienceMetric(e, locale)}</span>
           {e.url ? <Icon name="arrow-up-right" class="wrow__arrow" /> : <span />}
         </Tag>
       );

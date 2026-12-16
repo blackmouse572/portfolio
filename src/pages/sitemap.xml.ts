@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
 import { execFileSync } from "node:child_process";
 import { getProjects } from "../lib/derive";
-import { absUrl, ogImagePath, projectPath } from "../lib/seo";
+import { absUrl, ogImagePath } from "../lib/seo";
+import { localeMeta, localePath, locales } from "../i18n";
 
 /** Last commit date of a file, so lastmod only moves when the content does. */
 function lastModified(file: string): string | undefined {
@@ -19,27 +20,47 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 export const GET: APIRoute = async () => {
   const projects = await getProjects();
-  const projectDates = projects.map((p) => lastModified(`src/content/projects/${p.id}.md`));
-  const urls = [
+  const projectDates = projects.map((p) =>
+    latest([lastModified(`src/content/projects/${p.id}.md`), lastModified(`src/content/vi/projects/${p.id}.md`)]),
+  );
+  const pages = [
     {
-      loc: absUrl("/"),
-      lastmod: latest([lastModified("src/content/site.json"), lastModified("src/content/experience.json"), ...projectDates]),
+      path: "/",
+      lastmod: latest([
+        lastModified("src/content/site.json"),
+        lastModified("src/content/experience.json"),
+        lastModified("src/content/vi/site.json"),
+        lastModified("src/content/vi/experience.json"),
+        ...projectDates,
+      ]),
       image: absUrl(ogImagePath("home")),
       priority: "1.0",
     },
     ...projects.map((p, i) => ({
-      loc: absUrl(projectPath(p)),
+      path: `/work/${p.id}/`,
       lastmod: projectDates[i],
       image: absUrl(ogImagePath(`work/${p.id}`)),
       priority: p.data.featured ? "0.9" : "0.8",
     })),
   ];
+  // Each page is listed once per language, with hreflang links to the other versions.
+  const urls = locales.flatMap((locale) =>
+    pages.map((pg) => ({
+      ...pg,
+      loc: absUrl(localePath(locale, pg.path)),
+      alternates: [
+        ...locales.map((l) => ({ hreflang: localeMeta[l].lang, href: absUrl(localePath(l, pg.path)) })),
+        { hreflang: "x-default", href: absUrl(pg.path) },
+      ],
+    })),
+  );
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
     (u) => `  <url>
     <loc>${esc(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}
+${u.alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(a.href)}" />`).join("\n")}
     <priority>${u.priority}</priority>
     <image:image><image:loc>${esc(u.image)}</image:loc></image:image>
   </url>`,

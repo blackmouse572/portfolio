@@ -2,9 +2,10 @@
 // experience and the `cv` block in site.json. Edit the content, rebuild, and the PDF follows.
 import { join } from "node:path";
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
-import { site } from "./content";
+import { getSite } from "./content";
 import { CURRENT_YEAR, experienceYears, getProjects, projectYears, sortedExperience } from "./derive";
 import { SITE_URL, absUrl, githubUrl, projectPath } from "./seo";
+import { localePath, ui, type Locale } from "../i18n";
 
 const fontDir = (family: string) => join(process.cwd(), "node_modules", "geist", "dist", "fonts", family);
 let fontsReady = false;
@@ -56,23 +57,25 @@ const s = StyleSheet.create({
 
 const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-async function CvDocument() {
-  const { profile, hero, cv } = site;
-  const projects = await getProjects();
-  const experience = sortedExperience();
+async function CvDocument(locale: Locale) {
+  const t = ui[locale].cv;
+  const { profile, hero, cv } = getSite(locale);
+  const projects = await getProjects(locale);
+  const experience = sortedExperience(locale);
+  const home = absUrl(localePath(locale, "/"));
   const jobs = experience.filter((e) => e.kind === "job");
   const other = experience.filter((e) => e.kind !== "job");
 
   const contacts = [
     profile.email && { label: profile.email, href: `mailto:${profile.email}` },
-    { label: bare(SITE_URL), href: SITE_URL },
+    { label: bare(home), href: home },
     githubUrl && { label: bare(githubUrl), href: githubUrl },
     profile.linkedin && { label: bare(profile.linkedin), href: profile.linkedin },
     profile.location && { label: profile.location },
   ].filter(Boolean) as { label: string; href?: string }[];
 
   return (
-    <Document title={`${profile.name} · CV`} author={profile.name} subject={profile.role} language="en" creator={SITE_URL} producer={SITE_URL}>
+    <Document title={`${profile.name} · CV`} author={profile.name} subject={profile.role} language={locale} creator={SITE_URL} producer={SITE_URL}>
       <Page size="A4" style={s.page}>
         <Text style={s.name}>{profile.name}</Text>
         {profile.nativeName && <Text style={s.native}>{profile.nativeName}</Text>}
@@ -94,15 +97,15 @@ async function CvDocument() {
 
         {jobs.length > 0 && (
           <View style={s.section}>
-            <Text style={s.label}>Experience</Text>
+            <Text style={s.label}>{t.experience}</Text>
             {jobs.map((e) => (
               <View key={e.title + e.start} style={s.item} wrap={false}>
                 <View style={s.itemHead}>
                   <Text style={s.itemTitle}>{e.title}</Text>
-                  <Text style={s.itemYears}>{experienceYears(e).replace(/—$/, "— now")}</Text>
+                  <Text style={s.itemYears}>{experienceYears(e).replace(/—$/, `— ${t.now}`)}</Text>
                 </View>
                 <Text style={s.itemMeta}>
-                  {[e.role, e.region, e.teamSize && `team of ${e.teamSize}`].filter(Boolean).join(" · ")}
+                  {[e.role, e.region, e.teamSize && t.teamOf(e.teamSize)].filter(Boolean).join(" · ")}
                 </Text>
                 {e.detail && <Text style={s.itemBody}>{e.detail}</Text>}
                 {e.stack.length > 0 && <Text style={s.stack}>{e.stack.join(" · ")}</Text>}
@@ -113,11 +116,11 @@ async function CvDocument() {
 
         {projects.length > 0 && (
           <View style={s.section}>
-            <Text style={s.label}>Selected work</Text>
+            <Text style={s.label}>{t.selectedWork}</Text>
             {projects.map((p) => {
               const d = p.data;
               const links = [
-                { label: "Case study", href: absUrl(projectPath(p)) },
+                { label: t.caseStudy, href: absUrl(projectPath(p, locale)) },
                 d.live && { label: bare(d.live), href: d.live },
                 d.repo && { label: bare(d.repo), href: d.repo },
               ].filter(Boolean) as { label: string; href: string }[];
@@ -128,7 +131,7 @@ async function CvDocument() {
                       {d.title}
                       {d.role ? <Text style={{ fontWeight: 400, color: muted }}>{` · ${d.role}`}</Text> : null}
                     </Text>
-                    <Text style={s.itemYears}>{projectYears(d)}</Text>
+                    <Text style={s.itemYears}>{projectYears(d, locale)}</Text>
                   </View>
                   <Text style={s.itemBody}>{d.summary}</Text>
                   {d.stack.length > 0 && <Text style={s.stack}>{d.stack.join(" · ")}</Text>}
@@ -147,7 +150,7 @@ async function CvDocument() {
 
         {cv.skills.length > 0 && (
           <View style={s.section} wrap={false}>
-            <Text style={s.label}>Skills</Text>
+            <Text style={s.label}>{t.skills}</Text>
             {cv.skills
               .filter((g) => g.items.length)
               .map((g) => (
@@ -161,7 +164,7 @@ async function CvDocument() {
 
         {cv.education.length > 0 && (
           <View style={s.section} wrap={false}>
-            <Text style={s.label}>Education</Text>
+            <Text style={s.label}>{t.education}</Text>
             {cv.education.map((e) => (
               <View key={e.school} style={s.itemHead}>
                 <Text style={s.itemTitle}>
@@ -176,7 +179,7 @@ async function CvDocument() {
 
         {other.length > 0 && (
           <View style={s.section} wrap={false}>
-            <Text style={s.label}>Awards and community</Text>
+            <Text style={s.label}>{t.other}</Text>
             {other.map((e) => (
               <View key={e.title + e.start} style={[s.itemHead, { marginBottom: 3 }]}>
                 <Text style={{ flexShrink: 1, paddingRight: 12 }}>
@@ -193,7 +196,7 @@ async function CvDocument() {
           style={s.footer}
           fixed
           render={({ pageNumber, totalPages }) =>
-            `${profile.name} · ${bare(SITE_URL)} · ${CURRENT_YEAR}      ${pageNumber} / ${totalPages}`
+            `${profile.name} · ${bare(home)} · ${CURRENT_YEAR}      ${pageNumber} / ${totalPages}`
           }
         />
       </Page>
@@ -201,7 +204,7 @@ async function CvDocument() {
   );
 }
 
-export async function renderCv(): Promise<Buffer> {
+export async function renderCv(locale: Locale = "en"): Promise<Buffer> {
   registerFonts();
-  return renderToBuffer(await CvDocument());
+  return renderToBuffer(await CvDocument(locale));
 }

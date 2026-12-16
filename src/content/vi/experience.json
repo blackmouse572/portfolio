@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "title": "Nền tảng hồ sơ visa Mỹ",
+      "kind": "job",
+      "role": "Lập trình viên",
+      "region": "Mỹ",
+      "start": "2024-10",
+      "end": "",
+      "stack": ["NestJS", "React", "n8n"],
+      "detail": "",
+      "teamSize": 9,
+      "url": null
+    },
+    {
+      "title": "Hệ thống thông tin nhân sự, toàn cầu",
+      "kind": "job",
+      "role": "Lập trình viên",
+      "region": "Toàn cầu",
+      "start": "2021-10",
+      "end": "2024-10",
+      "stack": ["React", "Redux", ".NET"],
+      "detail": "",
+      "teamSize": 30,
+      "url": null
+    },
+    {
+      "title": "Hệ thống quản lý tài liệu, Nhật Bản",
+      "kind": "job",
+      "role": "Lập trình viên",
+      "region": "Nhật Bản",
+      "start": "2020-06",
+      "end": "2021-02",
+      "stack": ["React", ".NET", "OneDrive"],
+      "detail": "",
+      "teamSize": 25,
+      "url": null
+    },
+    {
+      "title": "Yody Hackathon",
+      "kind": "award",
+      "role": "",
+      "region": "",
+      "start": "2022",
+      "end": "",
+      "stack": [],
+      "detail": "Hackathon",
+      "teamSize": null,
+      "url": null
+    },
+    {
+      "title": "Google Developer Student Club",
+      "kind": "community",
+      "role": "Core team",
+      "region": "",
+      "start": "2022",
+      "end": "",
+      "stack": [],
+      "detail": "Core team",
+      "teamSize": null,
+      "url": null
+    }
+  ]
+}

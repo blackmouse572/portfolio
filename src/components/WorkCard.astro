@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../lib/derive";
 import { projectYears } from "../lib/derive";
+import { localeFromPath, localePath, ui } from "../i18n";
 import NestedCard from "./NestedCard.astro";
 import Stage from "./Stage.astro";
 import ProjectCover from "./ProjectCover.astro";
@@ -12,12 +13,14 @@ interface Props {
 }
 const { project, featured = false } = Astro.props;
 const p = project.data;
-const href = `/work/${project.id}/`;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].work;
+const href = localePath(locale, `/work/${project.id}/`);
 ---
 
 <NestedCard height="fill" class:list={[featured && "work-card--featured"]}>
   <article class:list={["work", featured && "work--featured"]}>
-    <a class="work__media" href={href} aria-label={`${p.title} case study`} tabindex="-1">
+    <a class="work__media" href={href} aria-label={t.caseStudyOf(p.title)} tabindex="-1">
       <Stage pattern={p.cover.pattern}>
         <ProjectCover project={project} />
       </Stage>
@@ -25,12 +28,12 @@ const href = `/work/${project.id}/`;
     <div class="work__body">
       <div class="work__head">
         <h3 class="work__title"><a href={href}>{p.title}</a></h3>
-        <span class="work__year">{projectYears(p)}</span>
+        <span class="work__year">{projectYears(p, locale)}</span>
       </div>
       <p class="work__summary">{p.summary}</p>
       <div class="work__foot">
         <span class="work__tags">{p.tags.join(" · ")}</span>
-        <Button href={href} variant="secondary" size="sm" icon="arrow-up-right" iconPosition="end">Case study</Button>
+        <Button href={href} variant="secondary" size="sm" icon="arrow-up-right" iconPosition="end">{t.caseStudy}</Button>
       </div>
     </div>
   </article>

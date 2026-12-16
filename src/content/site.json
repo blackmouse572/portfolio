@@ -134,5 +134,72 @@
   "caseStudy": {
     "ctaTitle": "Have a problem like this one?",
     "ctaBody": "Send a short brief. I’ll reply with a plan, a timeline and an estimate, before you commit to anything."
+  },
+  "cv": {
+    "summary": "",
+    "skills": [
+      {
+        "label": "Languages",
+        "items": [
+          "TypeScript",
+          "Go",
+          "Dart"
+        ]
+      },
+      {
+        "label": "Front end",
+        "items": [
+          "React",
+          "Next.js",
+          "Remix",
+          "TanStack Start",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "label": "Back end",
+        "items": [
+          "NestJS",
+          "Node.js",
+          "Hono",
+          "Gin",
+          "Echo",
+          ".NET"
+        ]
+      },
+      {
+        "label": "Data",
+        "items": [
+          "PostgreSQL",
+          "SQL Server",
+          "MongoDB",
+          "MySQL",
+          "Redis",
+          "Firebase"
+        ]
+      },
+      {
+        "label": "AI",
+        "items": [
+          "Claude",
+          "Gemini",
+          "OpenAI",
+          "DeepSeek",
+          "MCP",
+          "LangChain",
+          "n8n"
+        ]
+      },
+      {
+        "label": "Delivery",
+        "items": [
+          "AWS",
+          "Docker",
+          "CI/CD",
+          "Git"
+        ]
+      }
+    ],
+    "education": []
   }
 }

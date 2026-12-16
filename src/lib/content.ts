@@ -61,6 +61,15 @@ const siteSchema = z.object({
     closingMuted: text,
   }),
   caseStudy: z.object({ ctaTitle: z.string(), ctaBody: z.string() }),
+  cv: z
+    .object({
+      summary: text,
+      skills: z.array(z.object({ label: z.string(), items: z.array(z.string()).default([]) })).default([]),
+      education: z
+        .array(z.object({ school: z.string(), degree: text, start: text, end: text }))
+        .default([]),
+    })
+    .default({ summary: "", skills: [], education: [] }),
 });
 
 const entrySchema = z.object({
@@ -85,3 +94,6 @@ export const experience = z.object({ entries: z.array(entrySchema) }).parse(expe
 
 export type Site = z.infer<typeof siteSchema>;
 export type ExperienceEntry = z.infer<typeof entrySchema>;
+
+/** Download CV: the file set in Keystatic, else the PDF generated at build time. */
+export const cvHref = site.profile.cv || "/cv.pdf";

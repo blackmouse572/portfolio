@@ -2,7 +2,7 @@
 import NestedCard from "./NestedCard.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-import { site } from "../lib/content";
+import { cvHref } from "../lib/content";
 import { sortedExperience, experienceYears, experienceDetail, experienceMetric, experienceHeader } from "../lib/derive";
 
 const entries = sortedExperience();
@@ -14,9 +14,7 @@ const entries = sortedExperience();
       <h2 class="exp__title" id="experience-title">Experience</h2>
       <span class="exp__meta">{experienceHeader()}</span>
     </div>
-    {site.profile.cv && (
-      <Button href={site.profile.cv} download variant="ghost" size="sm" icon="file-arrow-down">Download CV</Button>
-    )}
+    <Button href={cvHref} download variant="ghost" size="sm" icon="file-arrow-down">Download CV</Button>
   </div>
   {
     entries.map((e) => {

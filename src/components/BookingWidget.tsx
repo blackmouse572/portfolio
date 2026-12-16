@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { getCalApi } from "@calcom/embed-react";
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, Globe, Video } from "@gravity-ui/icons";
 
 // The Cal-style booking card. Days and times come from the site settings; the booking
-// itself is confirmed on Cal.com (or by email when no Cal link is set).
+// itself is confirmed on Cal.com in a pop-up (or by email when no Cal link is set).
+// Cal.com shows the real free slots for the picked day, so its availability always wins.
 
 export interface BookingProps {
   name: string;
@@ -22,6 +24,41 @@ export interface BookingProps {
   workdays: string[];
   calLink: string;
   email: string;
+}
+
+const CAL_NS = "intro";
+
+/** "jaden/intro" from "jaden/intro", "/jaden/intro" or "https://cal.com/jaden/intro?x=1". */
+export function normalizeCalLink(link: string): string {
+  return link
+    .trim()
+    .replace(/^https?:\/\/(www\.)?cal\.com\//i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/^\/+|\/+$/g, "");
+}
+
+/** The site's colors, read at click time so the pop-up matches light or dark mode. */
+function calUi() {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name: string) => css.getPropertyValue(name).trim();
+  const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const vars = {
+    "cal-brand": v("--color-accent"),
+    "cal-brand-text": v("--color-accent-foreground"),
+    "cal-bg": v("--color-surface"),
+    "cal-bg-muted": v("--color-surface-secondary"),
+    "cal-bg-subtle": v("--color-surface-secondary"),
+    "cal-bg-emphasis": v("--color-surface-tertiary"),
+    "cal-text-emphasis": v("--color-foreground"),
+    "cal-text": v("--color-foreground"),
+    "cal-text-subtle": v("--color-muted"),
+    "cal-border": v("--color-border"),
+    "cal-border-subtle": v("--color-separator"),
+    "cal-border-booker": v("--color-border"),
+    radius: v("--radius-md") || "8px",
+  };
+  const clean = Object.fromEntries(Object.entries(vars).filter(([, val]) => val));
+  return { theme, cssVarsPerTheme: { light: clean, dark: clean } } as const;
 }
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -81,11 +118,34 @@ export default function BookingWidget(props: BookingProps) {
     ? new Date(Date.UTC(day.y, day.m - 1, day.d)).toLocaleString("en-US", { weekday: "short", timeZone: "UTC" })
     : "";
 
+  const calLink = props.calLink ? normalizeCalLink(props.calLink) : "";
+  // Load Cal's embed script once the widget is on screen, so the pop-up opens fast on click.
+  useEffect(() => {
+    if (!calLink) return;
+    void getCalApi({ namespace: CAL_NS }).then((cal) => cal("preload", { calLink }));
+  }, [calLink]);
+
+  const calConfig = day
+    ? { date: iso(day), month: `${day.y}-${pad(day.m)}`, duration: String(duration), layout: "month_view" as const }
+    : null;
+
+  async function openCal(e: MouseEvent<HTMLAnchorElement>) {
+    if (!calLink || !calConfig || e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab still works
+    e.preventDefault();
+    try {
+      const cal = await getCalApi({ namespace: CAL_NS });
+      const ui = calUi();
+      cal("ui", { ...ui, hideEventTypeDetails: false, layout: "month_view" });
+      cal("modal", { calLink, config: { ...calConfig, theme: ui.theme } });
+    } catch {
+      window.open(e.currentTarget.href, "_blank", "noopener");
+    }
+  }
+
   let href = "";
   if (day && time) {
-    if (props.calLink) {
-      const q = new URLSearchParams({ date: iso(day), month: `${day.y}-${pad(day.m)}`, duration: String(duration) });
-      href = `https://cal.com/${props.calLink.replace(/^\/+/, "")}?${q}`;
+    if (calLink && calConfig) {
+      href = `https://cal.com/${calLink}?${new URLSearchParams(calConfig)}`;
     } else if (props.email) {
       const subject = `${props.callTitle}: ${dayLabel} ${day.d} at ${time} (${props.gmt})`;
       const body = `Hi ${props.name.split(" ")[0]},\n\nCould we do a ${duration}-minute ${props.callTitle.toLowerCase()} on ${iso(day)} at ${time} ${props.gmt}?\n\nWhat I'm building:\n`;
@@ -261,7 +321,7 @@ export default function BookingWidget(props: BookingProps) {
               data-width="full"
               data-icon-position="end"
               href={href}
-              {...(props.calLink ? { target: "_blank", rel: "noopener" } : {})}
+              {...(calLink ? { target: "_blank", rel: "noopener", onClick: openCal } : {})}
             >
               <ArrowRight className="btn__icon" aria-hidden />
               <span className="btn__label">Confirm {time}</span>

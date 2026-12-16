@@ -21,11 +21,13 @@ const START_DELAY = 450; // let the card's entrance land first
 // A gradient beam flashes down a flow connector, top to bottom.
 const pulse = (line?: HTMLElement) =>
   line?.animate(
+    // With a 200%-tall gradient, 150% puts the streak above the line and
+    // -50% below it, so this runs top to bottom.
     [
-      { backgroundPosition: "0 -100%", opacity: 1 },
-      { backgroundPosition: "0 200%", opacity: 1 },
+      { backgroundPosition: "0 150%", opacity: 1 },
+      { backgroundPosition: "0 -50%", opacity: 1 },
     ],
-    { duration: 420, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::after" },
+    { duration: 520, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::after" },
   );
 
 const rowsOf = (el: Element) => [...el.querySelectorAll<HTMLElement>(".srow")];
@@ -65,9 +67,9 @@ const scenes: Record<string, (el: HTMLElement) => Scene> = {
       reset: () => select(0),
       steps: [
         [0, () => select(0)],
-        [650, () => pulse(lines[0])],
+        [520, () => pulse(lines[0])],
         [960, () => select(1)],
-        [2050, () => pulse(lines[1])],
+        [1920, () => pulse(lines[1])],
         [2360, () => select(2)],
       ],
       loop: 3500,

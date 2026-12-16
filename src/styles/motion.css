@@ -1,0 +1,57 @@
+/* Section entrances. Markup opts in with data-reveal; src/scripts/motion.ts
+   adds data-in when the element scrolls into view (once, never again).
+   - data-reveal="lead"  : the one thing to notice in a group, travels furthest
+   - data-reveal         : support, a shorter rise
+   - data-reveal="fade"  : decoration, opacity only
+   Delays come from --reveal-delay: either set in markup (the hero) or by the
+   script from the order elements arrive in the viewport together.
+   Content is only hidden once <html data-motion> is set by the inline head
+   script, so without JS (or if the script never runs) nothing stays hidden. */
+
+[data-reveal] {
+  --reveal-rise: 10px;
+}
+[data-reveal="lead"] {
+  --reveal-rise: 18px;
+}
+[data-reveal="fade"] {
+  --reveal-rise: 0px;
+}
+
+html[data-motion] [data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+
+html[data-motion] [data-reveal][data-in="animate"] {
+  animation: reveal var(--duration-reveal) var(--ease-out) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-rise), 0);
+  }
+}
+
+/* Reduced motion: no movement, no stagger. Keep a short fade so content
+   doesn't pop in. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] [data-reveal][data-in="animate"] {
+    animation-name: reveal-fade;
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media print {
+  html[data-motion] [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

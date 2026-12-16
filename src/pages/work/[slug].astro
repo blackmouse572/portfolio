@@ -62,17 +62,17 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
   <Nav active="works" />
   <main>
     <section class="container cs-top">
-      <div class="cs-top__bar">
+      <div class="cs-top__bar" data-reveal="fade" style="--reveal-delay:0ms">
         <Button href="/#works" variant="ghost" size="sm" icon="arrow-left">All work</Button>
         <span class="mono-label">Case study · {pad2(index + 1)} / {pad2(total)}</span>
       </div>
       <div class="cs-head">
         <div>
-          <span class="mono-label">{p.tags.join(" · ")}</span>
-          <h1 class="cs-head__title">{p.title}</h1>
-          <p class="cs-head__summary">{p.summary}</p>
+          <span class="mono-label" data-reveal="fade" style="--reveal-delay:0ms">{p.tags.join(" · ")}</span>
+          <h1 class="cs-head__title" data-reveal="lead" style="--reveal-delay:0ms">{p.title}</h1>
+          <p class="cs-head__summary" data-reveal style="--reveal-delay:100ms">{p.summary}</p>
         </div>
-        <dl class="cs-facts">
+        <dl class="cs-facts" data-reveal style="--reveal-delay:180ms">
           {facts.map((f, i) => <FactRow label={f.label} last={i === facts.length - 1 && !links.length}>{f.value}</FactRow>)}
           {
             links.length > 0 && (
@@ -91,20 +91,20 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
     </section>
 
     <section class="container" aria-label="Cover">
-      <NestedCard>
+      <NestedCard data-reveal="lead" style="--reveal-delay:240ms">
         <div class="cs-hero">
           <Stage pattern={heroPattern} scale={heroPattern === "ascii" ? "lg" : "md"}>
             <ProjectCover project={project} size="hero" />
           </Stage>
         </div>
       </NestedCard>
-      <div class="cs-caption mono-label">
+      <div class="cs-caption mono-label" data-reveal="fade">
         <span>Fig. 1 — {p.cover.windowTitle ?? p.title}</span>
         <span>{projectYears(p)}</span>
       </div>
       {
         p.outcomes.length > 0 && (
-          <NestedCard class="outcomes-card">
+          <NestedCard class="outcomes-card" data-reveal>
             <div class="outcomes">
               <span class="mono-label">{outcomesLabel(p.outcomes)}</span>
               {p.outcomes.map((o) => (
@@ -143,13 +143,13 @@ const heroPattern = p.cover.layout === "agent-chat" ? p.cover.pattern : "ascii";
     </section>
 
     <section class="container next" id="next" aria-labelledby="next-title">
-      <div class="next__head">
+      <div class="next__head" data-reveal="lead">
         <h2 class="next__title" id="next-title">Next project</h2>
         <span class="mono-label">{pad2(((index + 1) % total) + 1)} / {pad2(total)}</span>
       </div>
       <div class="next-grid">
-        <div><WorkCard project={next} /></div>
-        <div>
+        <div data-reveal><WorkCard project={next} /></div>
+        <div data-reveal>
           <NestedCard height="fill">
             <div class="cta-card">
               <div class="cta-card__media">

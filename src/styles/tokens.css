@@ -75,6 +75,13 @@
   --tracking-display: -0.03em;
   --tracking-tight: -0.01em;
   --tracking-mono: 0.04em;
+
+  /* Motion (Emil Kowalski's curves): strong ease-out for things entering,
+     strong ease-in-out for things moving on screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 120ms;
+  --duration-reveal: 600ms;
 }
 
 [data-theme="dark"] {

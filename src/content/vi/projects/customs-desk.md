@@ -9,12 +9,12 @@ summary: >-
   chứng chỉ duyệt. Mình theo dự án từ lúc ngồi quan sát nhân viên làm việc đến
   khi ra giao diện thí điểm.
 tags:
-  - Forward-deployed
+  - AI agent
   - Logistics
   - Hải quan
 start: 2026
 ongoing: false
-role: Forward-deployed engineer và thiết kế sản phẩm
+role: Kỹ sư làm cùng đội khách hàng, kiêm thiết kế sản phẩm
 client: Một công ty giao nhận quy mô vừa tại một cảng container lớn ở Việt Nam
 stack:
   - LLM agents
@@ -52,4 +52,4 @@ Agent lo phần đọc và đối chiếu, còn quyết định là của ngư�
 
 ## Vai trò của mình
 
-Forward-deployed engineer và thiết kế sản phẩm, từ lúc ngồi cạnh quan sát đội chứng từ cho đến giao diện thí điểm và design system của nó.
+Mình làm kỹ sư ngay trong đội khách hàng, kiêm thiết kế sản phẩm, từ lúc ngồi quan sát đội chứng từ đến giao diện thí điểm và design system của nó.

@@ -3,7 +3,7 @@
     "name": "Jaden Nguyen",
     "nativeName": "Nguyễn Tuấn Ngọc",
     "initials": "jn",
-    "role": "Kỹ sư phần mềm",
+    "role": "Kỹ sư xây phần mềm cho doanh nghiệp",
     "location": "Việt Nam",
     "timezone": "Asia/Ho_Chi_Minh",
     "github": "blackmouse572",
@@ -17,8 +17,8 @@
   },
   "seo": {
     "url": "https://blackmouse572.github.io",
-    "title": "Jaden Nguyen · Kỹ sư AI agent và full-stack tại Việt Nam",
-    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack và forward-deployed tại Việt Nam. Anh làm AI agent, MCP server và ứng dụng React, NestJS từ năm 2020.",
+    "title": "Jaden Nguyen · Xây AI agent và phần mềm cho doanh nghiệp",
+    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack ở Việt Nam. Anh xây AI agent, tự động hóa quy trình và ứng dụng web cho doanh nghiệp, từ bản đầu tiên đến khi vận hành thực tế, từ năm 2020.",
     "keywords": [
       "Nguyễn Tuấn Ngọc",
       "Jaden Nguyen",
@@ -37,11 +37,11 @@
     ]
   },
   "hero": {
-    "badge": "Full-stack · AI agent · Forward-deployed",
-    "headline": "Mình làm sản phẩm AI",
-    "headlineMuted": "và đưa chúng vào chạy thật.",
-    "intro": "Mình là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Mình làm AI agent, MCP server và các ứng dụng React, NestJS đi kèm, cho các đội ở Mỹ, Nhật và Việt Nam.",
-    "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ với NestJS, React và n8n.",
+    "badge": "AI agent · Tự động hóa quy trình · Ứng dụng web",
+    "headline": "Mình xây phần mềm",
+    "headlineMuted": "giải quyết bài toán thực tế của doanh nghiệp.",
+    "intro": "Mình là Jaden, kỹ sư full-stack chuyên xây dựng sản phẩm AI và hệ thống phần mềm từ đầu đến khi vận hành thực tế.\n\nTừ AI agent, tự động hóa quy trình đến ứng dụng web, mình giúp đội ngũ biến những công việc phức tạp thành phần mềm dễ sử dụng và đáng tin cậy.",
+    "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ.",
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
@@ -76,7 +76,7 @@
     ],
     "waysEyebrow": "Hai cách hợp tác",
     "waysTitle": "Một dự án sáu tuần, hoặc làm cùng đội của bạn.",
-    "waysBody": "Xây sản phẩm theo phạm vi cố định, hoặc làm forward-deployed engineer ngay trong đội, tại chỗ hay remote.",
+    "waysBody": "Làm trọn một sản phẩm theo phạm vi cố định, hoặc vào làm cùng đội của bạn, tại chỗ hay từ xa.",
     "included": [
       "Demo hằng tuần và video Loom hướng dẫn",
       "Codebase có type, test và CI/CD",
@@ -88,7 +88,7 @@
   },
   "works": {
     "title": "Những sản phẩm mình đã thiết kế và làm ra.",
-    "description": "Một AI agent mã nguồn mở do mình sáng lập, hai agent forward-deployed cho logistics và bán lẻ, một ứng dụng chia sẻ file mình thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
+    "description": "Một AI agent mã nguồn mở do mình sáng lập, hai agent mình làm cùng đội khách hàng cho logistics và bán lẻ, một ứng dụng chia sẻ file mình thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
   },
   "booking": {
     "title": "Chọn giờ rồi kể mình nghe bài toán.",

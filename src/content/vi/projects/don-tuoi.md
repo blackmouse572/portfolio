@@ -9,12 +9,12 @@ summary: >-
   trên điện thoại trước giờ chốt. Thí điểm mô phỏng 20 cửa hàng: hao hụt hàng
   tươi giảm từ 9,8% xuống 6,4%, hết hàng buổi tối giảm một nửa.
 tags:
-  - Forward-deployed
+  - AI agent
   - Bán lẻ
   - Dự báo
 start: 2026
 ongoing: false
-role: Forward-deployed engineer và thiết kế sản phẩm
+role: Kỹ sư làm cùng đội khách hàng, kiêm thiết kế sản phẩm
 client: Một chuỗi tiện lợi 85 cửa hàng ở TP.HCM và Bình Dương
 stack:
   - LLM agents
@@ -54,4 +54,4 @@ Một agent đề xuất đơn hàng tươi sống cho ngày mai, theo từng c�
 
 ## Vai trò của mình
 
-Forward-deployed engineer và thiết kế sản phẩm.
+Kỹ sư làm cùng đội khách hàng, kiêm thiết kế sản phẩm.

@@ -44,7 +44,7 @@ Tôi là người đóng góp, không phải người duy trì dự án. Tôi nh
 
 DashBeam làm được rất nhiều thứ: tìm thiết bị gần, ghép nối, thiết bị tin cậy, link chia sẻ, mã và QR, tin nhắn, gửi tiếp khi bị ngắt tới nhiều người nhận. Bản thiết kế mới phải gói tất cả vào ba màn hình nhìn là hiểu, dùng giống nhau trên desktop và điện thoại, và luôn trả lời rõ câu "đang gửi cho ai, và đã tới chưa" ở mọi bước.
 
-## Tôi đã xây gì
+## Tôi đã làm gì
 
 Tôi bắt đầu bằng một design system trên [canvas Doop](https://doop.design/c/Y7rvzKe9dC): token sáng và tối, font Geist với sáu vai trò chữ, icon Gravity UI và một bộ component, từ Button, Badge đến ListRow và IncomingCard. Nguyên tắc tôi luôn quay về: chữ đen trên nền trắng, màu chỉ dùng để báo trạng thái, và luôn đi kèm một chữ.
 
@@ -70,7 +70,7 @@ Trên màn hình rộng từ 640px, ứng dụng dùng một thanh rail 60px. Tr
 
 ![Send trên mobile với các nhóm thiết bị, và Receive trên mobile với menu Accept đang mở](/images/projects/dashbeam/mobile-send-receive.webp "Send và Receive trên mobile, thiết kế song song với desktop (dữ liệu mẫu).")
 
-Chế độ tối dùng cùng bộ token với một theme thứ hai, không bao giờ là một bộ màu riêng.
+Chế độ tối chỉ là theme thứ hai trên cùng bộ token, không có bộ màu riêng.
 
 ![Hộp thư Receive ở chế độ tối](/images/projects/dashbeam/receive-dark.webp "Cùng màn hình đó với theme tối.")
 

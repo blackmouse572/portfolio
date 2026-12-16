@@ -18,7 +18,7 @@
   "seo": {
     "url": "https://blackmouse572.github.io",
     "title": "Jaden Nguyen · Kỹ sư AI agent và full-stack tại Việt Nam",
-    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack và forward-deployed tại Việt Nam. Anh xây AI agent, MCP server và ứng dụng React, NestJS từ năm 2020.",
+    "description": "Jaden Nguyen (Nguyễn Tuấn Ngọc) là kỹ sư full-stack và forward-deployed tại Việt Nam. Anh làm AI agent, MCP server và ứng dụng React, NestJS từ năm 2020.",
     "keywords": [
       "Nguyễn Tuấn Ngọc",
       "Jaden Nguyen",
@@ -38,16 +38,16 @@
   },
   "hero": {
     "badge": "Full-stack · AI agent · Forward-deployed",
-    "headline": "Tôi xây sản phẩm AI-native",
-    "headlineMuted": "và đưa chúng vào vận hành thật.",
-    "intro": "Tôi là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Tôi xây AI agent, MCP server cùng các ứng dụng React và NestJS bao quanh chúng, cho các đội ở Mỹ, Nhật và Việt Nam.",
+    "headline": "Tôi làm sản phẩm AI",
+    "headlineMuted": "và đưa chúng vào chạy thật.",
+    "intro": "Tôi là Jaden, kỹ sư full-stack, làm phần mềm chạy thật từ năm 2020. Tôi làm AI agent, MCP server và các ứng dụng React, NestJS đi kèm, cho các đội ở Mỹ, Nhật và Việt Nam.",
     "nowText": "Đang xây Ecbot, một AI agent bán hàng mã nguồn mở, và làm nền tảng hồ sơ visa Mỹ với NestJS, React và n8n.",
     "nowDate": "2026-12-01",
     "llmProviders": ["Claude", "Gemini", "OpenAI", "DeepSeek"]
   },
   "process": {
-    "title": "Bốn bước. Sáu tuần. Không bất ngờ.",
-    "description": "Một gói việc có phạm vi rõ ràng, với một kỹ sư làm ngay trong đội của bạn. Tuần này làm gì, tuần sau ra mắt gì, bạn luôn nắm được.",
+    "title": "Từ cuộc gọi đầu tiên đến bản chạy thật trong sáu tuần.",
+    "description": "Một kỹ sư, phạm vi cố định, làm ngay trong đội của bạn. Tuần nào bạn cũng biết tôi đang làm gì và sắp giao gì.",
     "steps": [
       {
         "title": "Tìm hiểu",
@@ -58,13 +58,13 @@
       {
         "title": "Định hình",
         "when": "Tuần 1",
-        "body": "Cùng vẽ ra dữ liệu, các tích hợp và những bước dùng AI, cắt phạm vi cho bản v1 và thống nhất thế nào là ‘xong’.",
+        "body": "Hai bên cùng vẽ ra dữ liệu, các tích hợp và những bước dùng AI, cắt phạm vi cho bản v1 và thống nhất thế nào là ‘xong’.",
         "output": "Kiến trúc và phạm vi v1"
       },
       {
         "title": "Xây dựng",
         "when": "Tuần 2–4",
-        "body": "Làm full-stack với React và NestJS (hoặc Go), có bản preview và buổi demo mỗi tuần.",
+        "body": "Tôi làm full-stack với React và NestJS (hoặc Go), tuần nào cũng có bản preview và buổi demo.",
         "output": "Phần mềm chạy được mỗi tuần"
       },
       {
@@ -87,14 +87,14 @@
     ]
   },
   "works": {
-    "title": "Những thứ tôi đã thiết kế và xây dựng.",
+    "title": "Những sản phẩm tôi đã thiết kế và làm ra.",
     "description": "Một AI agent mã nguồn mở do tôi sáng lập, hai agent forward-deployed cho logistics và bán lẻ, một ứng dụng chia sẻ file tôi thiết kế lại từ đầu đến cuối, và một công cụ cho coding agent."
   },
   "booking": {
-    "title": "Chọn giờ. Mang vấn đề tới.",
-    "description": "Một cuộc gọi 30 phút, không cần chuẩn bị gì. Bạn sẽ có phạm vi sơ bộ và mốc thời gian ngay trong buổi, kèm báo giá bằng văn bản ngay sau đó.",
+    "title": "Chọn giờ rồi kể tôi nghe bài toán.",
+    "description": "Một cuộc gọi 30 phút, không cần chuẩn bị gì. Bạn sẽ có phạm vi sơ bộ và mốc thời gian ngay trong buổi, và nhận báo giá bằng văn bản ít lâu sau.",
     "callTitle": "Cuộc gọi trao đổi",
-    "callBody": "Kể tôi nghe bạn đang làm gì và đang vướng ở đâu. Một đường link hay vài ảnh chụp màn hình là đủ.",
+    "callBody": "Bạn đang làm gì, đang vướng ở đâu? Gửi một đường link hay vài ảnh chụp màn hình là đủ.",
     "meeting": "Google Meet",
     "durations": [15, 30, 45],
     "defaultDuration": 30,
@@ -105,7 +105,7 @@
   },
   "caseStudy": {
     "ctaTitle": "Bạn đang gặp bài toán tương tự?",
-    "ctaBody": "Gửi tôi vài dòng mô tả. Tôi sẽ trả lời bằng kế hoạch, mốc thời gian và báo giá, trước khi bạn phải cam kết điều gì."
+    "ctaBody": "Gửi tôi vài dòng mô tả. Tôi gửi lại kế hoạch, mốc thời gian và báo giá khi bạn chưa phải cam kết gì."
   },
   "cv": {
     "summary": "",

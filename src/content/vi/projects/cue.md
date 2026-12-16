@@ -29,10 +29,10 @@ cover:
   phoneSide: left
 ---
 
-## Nó là gì
+## cue là gì
 
 cue là CLI và SDK biến một đoạn script YAML ngắn thành video demo hoặc video bằng chứng, có con trỏ ảo, zoom mượt, chú thích và phụ đề.
 
-## Làm cho coding agent
+## Dành cho coding agent
 
 cue đi kèm một agent skill, để các coding agent như Claude Code hay Codex quay lại những gì chúng vừa thay đổi và đính kèm video vào pull request. Mã nguồn mở trên [GitHub](https://github.com/blackmouse572/cue).

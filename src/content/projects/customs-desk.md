@@ -29,7 +29,7 @@ cover:
   windowMeta: '2026'
   screen: https://doop.design/a/KiXftSlXQT.png
   screenAlt: >-
-    The Customs Desk review screen: the agent's notes on a shipment next to the
+    The Customs Desk review screen: the agent’s notes on a shipment next to the
     packing list it is checking.
   focus: right
   zoom: '120'
@@ -46,7 +46,7 @@ An agent that reads invoices, packing lists, bills of lading and certificates of
 
 ![The Customs Desk shipment queue](https://doop.design/a/6vlBWuw0tJ.png "The shipment queue: the decisions waiting on the declarant, the agent’s live runs, and every open shipment with its next deadline.")
 
-The agent does the reading and cross-checking; people make the calls. When the packing list and the bill of lading disagree, it asks which figure to declare, and it never files on its own.
+The agent does the reading and cross-checking, and people make the calls. When the packing list and the bill of lading disagree, it asks which figure to declare, and it never files on its own.
 
 ![The Customs Desk filing screen](https://doop.design/a/LwioqUMUrE.png "The filing gate: the agent drafts all 46 fields of the declaration, then the declarant confirms the HS code and submits. Filing can’t be undone, so it waits for a person.")
 

@@ -46,11 +46,11 @@ cover:
 
 Một chuỗi tiện lợi 85 cửa hàng ở TP.HCM và Bình Dương, nơi hàng tươi sống chiếm khoảng 28% doanh thu.
 
-## Tôi đã xây gì
+## Tôi đã làm gì
 
 Một agent đề xuất đơn hàng tươi sống cho ngày mai, theo từng cửa hàng và từng mặt hàng, dựa trên doanh số, thời tiết, ngày lĩnh lương và khuyến mãi. Cửa hàng trưởng duyệt trên điện thoại trước giờ chốt đơn.
 
-Đi kèm là trợ lý giảm giá lúc 18:00, dashboard thí điểm, và các luồng xử lý có guardrail cùng một bước để con người duyệt.
+Đi kèm còn có trợ lý giảm giá lúc 18:00, dashboard thí điểm và các luồng xử lý có guardrail, với một bước để người duyệt.
 
 ## Vai trò của tôi
 

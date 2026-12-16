@@ -44,7 +44,7 @@
   },
   "hero": {
     "badge": "Full-stack · AI agents · Forward-deployed",
-    "headline": "I build AI-native products",
+    "headline": "I build AI products",
     "headlineMuted": "and ship them to production.",
     "intro": "I’m Jaden, a full-stack engineer shipping since 2020. I build AI agents, MCP servers and the React and NestJS apps around them, for teams in the US, Japan and Vietnam.",
     "nowText": "Building Ecbot, an open-source AI sales agent, and shipping a US visa platform with NestJS, React and n8n.",
@@ -57,8 +57,8 @@
     ]
   },
   "process": {
-    "title": "Four steps. Six weeks. No surprises.",
-    "description": "A fixed-scope engagement with one engineer who builds inside your team. You always know what happens this week, and what ships next.",
+    "title": "From first call to production in six weeks.",
+    "description": "One engineer and a fixed scope, working inside your team. Each week you know what I’m building and what ships next.",
     "steps": [
       {
         "title": "Discover",
@@ -75,7 +75,7 @@
       {
         "title": "Build",
         "when": "Weeks 2–4",
-        "body": "Full-stack builds in React and NestJS (or Go), with a preview deploy and a demo every week.",
+        "body": "I build the full stack in React and NestJS (or Go), with a preview deploy and a demo every week.",
         "output": "Working software every week"
       },
       {
@@ -102,7 +102,7 @@
     "description": "An open-source AI agent I founded, two forward-deployed agents for logistics and retail, a file-sharing app I redesigned end to end, and a tool for coding agents."
   },
   "booking": {
-    "title": "Pick a time. Bring the problem.",
+    "title": "Pick a time and bring the problem.",
     "description": "A 30-minute intro call, no prep needed. You’ll leave with a rough scope and a timeline, and get a written estimate soon after.",
     "callTitle": "Intro call",
     "callBody": "Tell me what you’re building and where it hurts. A link or a few screenshots is plenty.",

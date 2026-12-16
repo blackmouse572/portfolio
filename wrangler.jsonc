@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-08",
+  // Static Astro build: no Worker script, Cloudflare serves the files in dist/.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Needed by `wrangler preview`, which Cloudflare runs for PR/branch builds.
+  "previews": {}
+}

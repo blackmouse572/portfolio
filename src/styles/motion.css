@@ -55,3 +55,199 @@ html[data-motion] [data-reveal][data-in="animate"] {
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   "How it works" scenes (src/scripts/scenes.ts). The markup is the finished
+   state; the script only runs when motion is allowed, so these rules mostly
+   style the in-between states it sets. */
+
+/* Status rows: a glyph slot that holds the icon or a ring (pending/running). */
+.srow__glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.srow__glyph > * {
+  grid-area: 1 / 1;
+}
+.srow__ring {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+}
+.srow {
+  transition:
+    color 200ms ease,
+    box-shadow 250ms var(--ease-out);
+}
+.srow__icon,
+.srow__ring {
+  transition:
+    opacity 200ms ease,
+    transform 250ms var(--ease-out);
+}
+.srow__meta {
+  transition: color 200ms ease;
+}
+.srow[data-state="pending"] {
+  color: var(--color-muted);
+}
+.srow[data-state="pending"] .srow__icon {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.srow[data-state="pending"] .srow__ring {
+  opacity: 0.3;
+}
+.srow[data-running] .srow__icon {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.srow[data-running] .srow__ring {
+  opacity: 0.8;
+  border-right-color: transparent;
+  animation: srow-spin 800ms linear infinite;
+}
+@keyframes srow-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Running work shimmers (a light band sweeps across the label). The row that
+   is "now" in the terminal keeps shimmering while it's on screen. */
+[data-scene-live] .srow[data-running] .srow__text,
+[data-scene-live][data-scene="terminal"] .srow[data-state="active"] .srow__text {
+  --shimmer-ink: var(--color-foreground);
+  background: linear-gradient(
+      100deg,
+      var(--shimmer-ink) 40%,
+      color-mix(in oklch, var(--shimmer-ink), transparent 70%) 50%,
+      var(--shimmer-ink) 60%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+/* Nothing loops off screen. */
+[data-scene-live]:not([data-visible]) * {
+  animation-play-state: paused !important;
+}
+
+/* Discover: the 09:00 slot gets picked. */
+[data-scene="discover"] .mini__accent {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: -1px -5px;
+  border-radius: 4px;
+  transition:
+    color 200ms ease,
+    background-color 300ms ease,
+    transform 250ms var(--ease-out);
+}
+[data-scene="discover"][data-phase="start"] .mini__accent {
+  color: var(--color-muted);
+  transform: scale(0.96);
+}
+[data-scene="discover"][data-phase="done"] .mini__accent {
+  background-color: color-mix(in oklch, var(--color-accent), transparent 88%);
+}
+
+/* Define: the selected chip moves down the flow, a dot travels each link. */
+.flow .chip {
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 250ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+[data-scene-live] .flow .chip[data-state="selected"] {
+  animation: chip-receive 320ms var(--ease-out);
+}
+@keyframes chip-receive {
+  from {
+    transform: scale(0.97);
+  }
+}
+.flow__line {
+  position: relative;
+}
+.flow__line::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 6px 1px color-mix(in oklch, var(--color-accent), transparent 40%);
+  opacity: 0;
+}
+
+/* Build: "Running checks" shimmers with a pulsing LED, then passes. */
+.checks .badge__label {
+  display: grid;
+}
+.checks .badge__label > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms ease,
+    transform 250ms var(--ease-out);
+}
+.checks [data-when="running"] {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+[data-scene="build"][data-phase="running"] .checks [data-when="running"] {
+  opacity: 1;
+  transform: none;
+  --shimmer-ink: var(--color-muted);
+  background: linear-gradient(
+      100deg,
+      var(--shimmer-ink) 40%,
+      color-mix(in oklch, var(--shimmer-ink), transparent 75%) 50%,
+      var(--shimmer-ink) 60%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+[data-scene="build"][data-phase="running"] .checks [data-when="done"] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.checks .badge__led {
+  transition: transform 250ms var(--ease-out);
+}
+[data-scene="build"][data-phase="running"] .checks .badge__led {
+  animation: led-pulse 1s ease-in-out infinite alternate;
+}
+[data-scene="build"][data-phase="done"] .checks .badge__led {
+  animation: led-pass 400ms var(--ease-out);
+}
+@keyframes led-pulse {
+  to {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+@keyframes led-pass {
+  40% {
+    transform: scale(1.35);
+  }
+}

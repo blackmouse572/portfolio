@@ -105,7 +105,7 @@ const firstStepDate = (() => {
                   <div class="showcase__term">
                     <NestedCard>
                       <WindowBar title={`${profile.github || "dev"}@dev — ~/new-project`} meta="zsh" />
-                      <div class="term-rows">
+                      <div class="term-rows" data-scene="terminal">
                         <StatusRow state="command" icon="terminal" text="jaden start --client you" />
                         <StatusRow state="done" icon="check" text="Reading your brief…" meta="day 1" />
                         <StatusRow state="done" icon="check" text="Modelling the data and APIs…" meta="day 2" />
@@ -146,7 +146,7 @@ const firstStepDate = (() => {
                 <StepCard step={s.step} when={s.when} title={s.title} body={s.body} icon={s.icon} output={s.output}>
                   {i === 0 && (
                     <Stage pattern="grid">
-                      <div style="width:216px">
+                      <div style="width:216px" data-scene="discover">
                         <NestedCard elevation="floating">
                           <div class="mini mini__row">
                             <Monogram size="sm" />
@@ -165,7 +165,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 1 && (
                     <Stage pattern="ascii">
-                      <div class="flow" aria-hidden="true">
+                      <div class="flow" aria-hidden="true" data-scene="define">
                         <span class="chip" data-state="default"><span class="chip__led" /><span class="chip__label">Ingest data</span></span>
                         <span class="flow__line" />
                         <span class="chip" data-state="selected"><span class="chip__led" /><span class="chip__label">AI agent</span></span>
@@ -176,7 +176,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 2 && (
                     <Stage pattern="dither">
-                      <div style="width:212px" aria-hidden="true">
+                      <div style="width:212px" aria-hidden="true" data-scene="build">
                         <NestedCard elevation="floating">
                           <div class="mini">
                             <div class="pr__head"><span>Sprint 2</span><span class="mini__accent">PR #14</span></div>
@@ -184,7 +184,7 @@ const firstStepDate = (() => {
                               <span class="btn" data-variant="primary" data-size="sm"><span class="btn__label">Merge</span></span>
                               <span class="btn" data-variant="secondary" data-size="sm"><span class="btn__label">Preview</span></span>
                             </div>
-                            <div style="margin-top:10px"><Badge tone="accent">All checks passed</Badge></div>
+                            <div style="margin-top:10px"><Badge tone="accent" class="checks"><span data-when="running">Running checks</span><span data-when="done">All checks passed</span></Badge></div>
                           </div>
                         </NestedCard>
                       </div>
@@ -192,7 +192,7 @@ const firstStepDate = (() => {
                   )}
                   {i === 3 && (
                     <Stage pattern="mesh">
-                      <div style="width:228px" aria-hidden="true">
+                      <div style="width:228px" aria-hidden="true" data-scene="deploy">
                         <NestedCard elevation="floating">
                           <WindowBar title="main — deploy" />
                           <div class="scene__rows">

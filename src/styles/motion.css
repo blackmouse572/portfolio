@@ -239,39 +239,50 @@ html[data-motion] [data-reveal][data-in="animate"] {
   transform: none;
 }
 
-.flow__line {
-  position: relative;
-}
+/* The beam: a short accent gradient that flashes down the connector, from
+   the node under one chip to the node above the next (scenes.ts plays it). */
 .flow__line::after {
   content: "";
   position: absolute;
-  left: -2px;
-  top: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 6px 1px color-mix(in oklch, var(--color-accent), transparent 40%);
+  left: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: linear-gradient(
+      180deg,
+      transparent,
+      var(--color-accent) 45%,
+      color-mix(in oklch, var(--color-accent), white 45%) 55%,
+      transparent
+    )
+    0 -100% / 100% 200% no-repeat;
+  box-shadow: 0 0 4px color-mix(in oklch, var(--color-accent), transparent 50%);
   opacity: 0;
 }
 
-/* Build: "Running checks" shimmers with a pulsing LED, then passes. */
+/* Build: the badge's text swaps through two stacked slots (new text rises in,
+   old text leaves upward, with a little blur). While something runs, the text
+   shimmers and the LED pulses. Autoplay runs the checks; clicking Merge or
+   Preview runs those instead. */
 .checks .badge__label {
   display: grid;
 }
-.checks .badge__label > span {
+.checks [data-slot] {
   grid-area: 1 / 1;
   transition:
-    opacity 200ms ease,
-    transform 250ms var(--ease-out);
+    opacity 250ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    filter 300ms var(--ease-out);
 }
-.checks [data-when="running"] {
+.checks [data-slot]:not([data-on]) {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(6px);
+  filter: blur(2px);
 }
-[data-scene="build"][data-phase="running"] .checks [data-when="running"] {
-  opacity: 1;
-  transform: none;
+.checks [data-slot][data-out] {
+  transform: translateY(-6px);
+}
+[data-scene="build"][data-phase="running"] .checks [data-slot][data-on] {
   --shimmer-ink: var(--color-muted);
   background: linear-gradient(
       100deg,
@@ -285,10 +296,6 @@ html[data-motion] [data-reveal][data-in="animate"] {
   color: transparent;
   animation: shimmer 1.8s linear infinite;
 }
-[data-scene="build"][data-phase="running"] .checks [data-when="done"] {
-  opacity: 0;
-  transform: translateY(4px);
-}
 .checks .badge__led {
   transition: transform 250ms var(--ease-out);
 }
@@ -298,6 +305,10 @@ html[data-motion] [data-reveal][data-in="animate"] {
 [data-scene="build"][data-phase="done"] .checks .badge__led {
   animation: led-pass 400ms var(--ease-out);
 }
+[data-scene-live][data-scene="build"] .pr__btns .btn {
+  cursor: pointer;
+}
+
 @keyframes led-pulse {
   to {
     opacity: 0.35;

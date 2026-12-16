@@ -7,20 +7,25 @@
 // motion, so a replay or an interruption just retargets.
 
 type Step = [at: number, run: () => void];
-type Scene = { reset: () => void; steps: Step[]; loop?: number };
+type Scene = {
+  reset: () => void;
+  steps: Step[];
+  loop?: number;
+  /** Wire up clicks; call cancel() to stop the autoplay timeline. */
+  bind?: (cancel: () => void) => void;
+};
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const START_DELAY = 450; // let the card's entrance land first
 
-// A dot travels down a flow link.
+// A gradient beam flashes down a flow connector, top to bottom.
 const pulse = (line?: HTMLElement) =>
   line?.animate(
     [
-      { transform: "translateY(-4px)", opacity: 0 },
-      { opacity: 1, offset: 0.3 },
-      { transform: "translateY(14px)", opacity: 0 },
+      { backgroundPosition: "0 -100%", opacity: 1 },
+      { backgroundPosition: "0 200%", opacity: 1 },
     ],
-    { duration: 320, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::after" },
+    { duration: 420, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::after" },
   );
 
 const rowsOf = (el: Element) => [...el.querySelectorAll<HTMLElement>(".srow")];
@@ -60,19 +65,51 @@ const scenes: Record<string, (el: HTMLElement) => Scene> = {
       reset: () => select(0),
       steps: [
         [0, () => select(0)],
-        [700, () => pulse(lines[0])],
+        [650, () => pulse(lines[0])],
         [960, () => select(1)],
-        [2100, () => pulse(lines[1])],
+        [2050, () => pulse(lines[1])],
         [2360, () => select(2)],
       ],
       loop: 3500,
     };
   },
-  // Checkpoints: checks run, then pass.
+  // Checkpoints: checks run, then pass. Merge and Preview run their own
+  // status in the same badge when clicked.
   build(el) {
+    const slots = [...el.querySelectorAll<HTMLElement>(".checks [data-slot]")];
+    let on = slots.findIndex((s) => s.hasAttribute("data-on"));
+    const say = (text: string, phase: "running" | "done") => {
+      el.dataset.phase = phase;
+      if (slots[on].textContent === text) return;
+      const cur = slots[on];
+      const next = slots[1 - on];
+      next.textContent = text;
+      cur.removeAttribute("data-on");
+      cur.dataset.out = "";
+      window.setTimeout(() => cur.removeAttribute("data-out"), 300);
+      next.dataset.on = "";
+      on = 1 - on;
+    };
+    const actions: Record<string, [string, string]> = {
+      Merge: ["Merging into main…", "Merged into main"],
+      Preview: ["Deploying preview…", "Preview is live"],
+    };
     return {
-      reset: () => (el.dataset.phase = "running"),
-      steps: [[1500, () => (el.dataset.phase = "done")]],
+      reset: () => say("Running checks", "running"),
+      steps: [[1500, () => say("All checks passed", "done")]],
+      bind(cancel) {
+        let timer = 0;
+        el.querySelectorAll<HTMLElement>(".pr__btns .btn").forEach((btn) => {
+          const action = actions[btn.textContent?.trim() ?? ""];
+          if (!action) return;
+          btn.addEventListener("click", () => {
+            cancel();
+            clearTimeout(timer);
+            say(action[0], "running");
+            timer = window.setTimeout(() => say(action[1], "done"), 1400);
+          });
+        });
+      },
     };
   },
   // Deploy log: tests run and pass, then the release goes live.
@@ -121,8 +158,11 @@ function mount(el: HTMLElement, scene: Scene) {
     { threshold: 0.6 },
   ).observe(el);
 
+  if (scene.bind) scene.bind(() => ((played = true), stop()));
+
   // Replay on hover, for mouse users, once the last run has finished.
-  if (!scene.loop) {
+  // Scenes you can click don't replay: your click owns the state.
+  if (!scene.loop && !scene.bind) {
     const card = el.closest(".nest, .showcase") ?? el;
     card.addEventListener("pointerenter", (e) => {
       if ((e as PointerEvent).pointerType === "mouse" && !playing && played) play(150);

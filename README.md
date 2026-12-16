@@ -100,3 +100,7 @@ src/
 ## Deploying
 
 `bun run build` produces a static site, so any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). Set `seo.url` in `site.json` to the final domain (see above). Keystatic only runs in development; to edit from a hosted `/keystatic`, switch its storage to `github` mode and add a server adapter.
+
+## Agentation (dev and previews only)
+
+[Agentation](https://www.agentation.com) adds a feedback toolbar (bottom right) for annotating the UI and copying notes for a coding agent. It is on in `bun run dev` and on Cloudflare preview builds (any branch other than `main`, read from `WORKERS_CI_BRANCH`), and off in production: the build replaces `__AGENTATION__` with `false`, so the package never reaches the production bundle. Override with `PUBLIC_AGENTATION=true` or `false`, and set `PRODUCTION_BRANCH` if production moves off `main`.

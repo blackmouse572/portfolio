@@ -324,3 +324,53 @@ html[data-motion] [data-reveal][data-in="animate"] {
     transform: scale(1.35);
   }
 }
+
+/* Image zoom (src/scripts/zoom.ts). */
+.zoomable {
+  cursor: zoom-in;
+}
+.zoomable:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  cursor: zoom-out;
+  outline: none;
+}
+.zoom__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklch, var(--color-background), transparent 8%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.zoom__img {
+  position: fixed;
+  max-width: none;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--color-border), transparent 20%),
+    0 24px 60px -20px rgba(15, 15, 20, 0.35);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.zoom__cap {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  width: min(720px, calc(100vw - 64px));
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-3);
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-muted);
+  text-align: center;
+  text-wrap: pretty;
+}

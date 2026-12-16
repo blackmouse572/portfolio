@@ -92,11 +92,11 @@
   },
   "booking": {
     "title": "Chọn giờ rồi kể mình nghe bài toán.",
-    "description": "Một cuộc gọi 30 phút, không cần chuẩn bị gì. Bạn sẽ có phạm vi sơ bộ và mốc thời gian ngay trong buổi, và nhận báo giá bằng văn bản ít lâu sau.",
+    "description": "Bạn chưa cần chuẩn bị tài liệu hay mô tả kỹ thuật. Chỉ cần kể mình nghe vấn đề bạn đang gặp. Mình sẽ cùng bạn xác định hướng giải quyết và xem liệu mình có thể giúp được không.",
     "callTitle": "Cuộc gọi trao đổi",
     "callBody": "Bạn đang làm gì, đang vướng ở đâu? Gửi một đường link hay vài ảnh chụp màn hình là đủ.",
     "meeting": "Google Meet",
-    "durations": [15, 30, 45],
+    "durations": [30],
     "defaultDuration": 30,
     "times": ["09:00", "09:30", "10:00", "10:30", "14:00", "15:30", "16:00"],
     "workdays": ["1", "2", "3", "4", "5"],

@@ -107,11 +107,7 @@
     "callTitle": "Intro call",
     "callBody": "Tell me what you’re building and where it hurts. A link or a few screenshots is plenty.",
     "meeting": "Google Meet",
-    "durations": [
-      15,
-      30,
-      45
-    ],
+    "durations": [30],
     "defaultDuration": 30,
     "times": [
       "09:00",

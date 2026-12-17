@@ -204,6 +204,7 @@ const siteFields = {
       github: fields.text({ label: "GitHub username" }),
       email: fields.text({ label: "Email", description: "Empty hides the Copy email button." }),
       linkedin: fields.url({ label: "LinkedIn URL" }),
+      x: fields.url({ label: "X (Twitter) URL", description: "e.g. https://x.com/handle. Empty hides it." }),
       cv: fields.text({
         label: "CV file (override)",
         description: "Leave empty to use the CV generated at build time from this content (/cv.pdf). Set a path like /files/cv.pdf in public/ to use your own file instead.",

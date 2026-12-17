@@ -70,7 +70,8 @@ async function CvDocument(locale: Locale) {
     profile.email && { label: profile.email, href: `mailto:${profile.email}` },
     { label: bare(home), href: home },
     githubUrl && { label: bare(githubUrl), href: githubUrl },
-    profile.linkedin && { label: bare(profile.linkedin), href: profile.linkedin },
+    profile.linkedin && { label: bare(profile.linkedin).replace(/^www\./, ""), href: profile.linkedin },
+    profile.x && { label: bare(profile.x), href: profile.x },
     profile.location && { label: profile.location },
   ].filter(Boolean) as { label: string; href?: string }[];
 

@@ -30,18 +30,23 @@ const github = profile.github ? `https://github.com/${profile.github}` : "";
         </div>
         <div class="sfoot__cta-actions">
           {github && (
-            <Button href={github} external variant="ghost" icon="arrow-up-right" iconPosition="end">
+            <Button href={github} external variant="ghost" icon="logo-github">
               GitHub
+            </Button>
+          )}
+          {profile.linkedin && (
+            <Button href={profile.linkedin} external variant="ghost" icon="logo-linkedin">
+              LinkedIn
+            </Button>
+          )}
+          {profile.x && (
+            <Button href={profile.x} external variant="ghost" icon="logo-x">
+              X
             </Button>
           )}
           {profile.email && (
             <Button variant="secondary" size="lg" icon="envelope" data-copy-email={profile.email} data-copied-label={t.footer.copied}>
               {t.footer.copyEmail}
-            </Button>
-          )}
-          {!profile.email && profile.linkedin && (
-            <Button href={profile.linkedin} external variant="secondary" size="lg" icon="arrow-up-right" iconPosition="end">
-              LinkedIn
             </Button>
           )}
         </div>
@@ -60,6 +65,7 @@ const github = profile.github ? `https://github.com/${profile.github}` : "";
       <a href={localePath(locale, "/#experience")}>{t.nav.experience}</a>
       {github && <a href={github} target="_blank" rel="noopener">GitHub</a>}
       {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+      {profile.x && <a href={profile.x} target="_blank" rel="noopener">X</a>}
     </nav>
     <span class="sfoot__legal">
       © {CURRENT_YEAR}

@@ -17,7 +17,10 @@ export const ogImagePath = (slug: string) => `/og/${slug}.png`;
 export const githubUrl = profile.github ? `https://github.com/${profile.github}` : "";
 
 /** Profiles that are the same person, for `sameAs` and llms.txt. */
-export const sameAs = [githubUrl, profile.linkedin].filter(Boolean) as string[];
+export const sameAs = [githubUrl, profile.linkedin, profile.x].filter(Boolean) as string[];
+
+/** "@handle" from the X URL, for twitter:creator. */
+export const xHandle = profile.x ? `@${profile.x.replace(/\/+$/, "").split("/").pop()}` : "";
 
 /** Skills, from the stacks in experience and projects plus the LLM providers. */
 export function knowsAbout(projects: Project[]): string[] {

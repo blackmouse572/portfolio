@@ -91,6 +91,9 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
     <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
     <!-- Headings are set in Geist Serif: fetch it early so the largest text doesn't swap late. -->
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <!-- Google Search can't use SVG favicons: serve ICO and PNG (multiples of 48px) alongside it. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
